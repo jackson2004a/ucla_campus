@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-30T06:25:27.354Z",
+  "totalRawMB": 109.62,
+  "totalOptimizedMB": 15.91,
+  "models": [
+    {
+      "id": "island_tree_01",
+      "role": "Mature spreading broadleaf campus tree (hero & flanking treeline)",
+      "sourceUrl": "https://polyhaven.com/a/island_tree_01",
+      "apiUrl": "https://api.polyhaven.com/files/island_tree_01",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "outputFile": "assets/models/island_tree_01.glb",
+      "rawBytes": 66337268,
+      "optimizedBytes": 7649392,
+      "originalTriangles": 1599403,
+      "optimizedTriangles": 38202,
+      "simplifyRatio": 0.025
+    },
+    {
+      "id": "island_tree_02",
+      "role": "Second distinct broadleaf campus tree silhouette (asymmetry & canopy variety)",
+      "sourceUrl": "https://polyhaven.com/a/island_tree_02",
+      "apiUrl": "https://api.polyhaven.com/files/island_tree_02",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "outputFile": "assets/models/island_tree_02.glb",
+      "rawBytes": 46172406,
+      "optimizedBytes": 7013676,
+      "originalTriangles": 1072213,
+      "optimizedTriangles": 31248,
+      "simplifyRatio": 0.03
+    },
+    {
+      "id": "shrub_03",
+      "role": "Mediterranean planting-bed shrub (replaces boxy hedge cards)",
+      "sourceUrl": "https://polyhaven.com/a/shrub_03",
+      "apiUrl": "https://api.polyhaven.com/files/shrub_03",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "outputFile": "assets/models/shrub_03.glb",
+      "rawBytes": 1628793,
+      "optimizedBytes": 1442672,
+      "originalTriangles": 8287,
+      "optimizedTriangles": 2066,
+      "simplifyRatio": 0.25
+    },
+    {
+      "id": "grass_medium_02",
+      "role": "3D campus grass tufts for curb edges, lawn borders & tree-well soil transitions",
+      "sourceUrl": "https://polyhaven.com/a/grass_medium_02",
+      "apiUrl": "https://api.polyhaven.com/files/grass_medium_02",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "outputFile": "assets/models/grass_medium_02.glb",
+      "rawBytes": 801474,
+      "optimizedBytes": 578328,
+      "originalTriangles": 7842,
+      "optimizedTriangles": 1724,
+      "simplifyRatio": 0.22
+    }
+  ]
+}

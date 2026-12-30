@@ -1,0 +1,415 @@
+{
+  "generatedAt": "2026-12-30T05:47:15.239Z",
+  "project": "UCLA Powell Library North Entrance — Physically Scaled Architectural Study",
+  "units": "meters (1 Three.js world unit = 1.0 meter)",
+  "osm": {
+    "wayId": 422876626,
+    "license": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/)",
+    "attribution": "© OpenStreetMap contributors",
+    "measuredDimensionsMeters": {
+      "totalWidthEastWest": 67.46,
+      "totalDepthNorthSouth": 76.31,
+      "osmElevationMeters": 174.2,
+      "osmPeakHeightMeters": 38.8
+    }
+  },
+  "wikimediaReferences": [
+    {
+      "key": "powell_front",
+      "title": "File:Powell Library, UCLA (front view).jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Powell_Library,_UCLA_(front_view).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Powell_Library%2C_UCLA_%28front_view%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "originalSize": {
+        "width": 640,
+        "height": 480
+      },
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "en:User:Destitute",
+      "localFile": "assets/refs/powell_front_ref.jpg",
+      "bytes": 146401,
+      "sha256": "cae85279207ff385404c9e9b8054d8dafa3d8013e6af0cb3a1f135508ec23c2b"
+    },
+    {
+      "key": "powell_facade",
+      "title": "File:Facade of Powell Library - UCLA Campus - Los Angeles, CA - USA (6914433915).jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Facade_of_Powell_Library_-_UCLA_Campus_-_Los_Angeles,_CA_-_USA_(6914433915).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Facade_of_Powell_Library_-_UCLA_Campus_-_Los_Angeles%2C_CA_-_USA_%286914433915%29.jpg/1920px-Facade_of_Powell_Library_-_UCLA_Campus_-_Los_Angeles%2C_CA_-_USA_%286914433915%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalSize": {
+        "width": 3648,
+        "height": 2736
+      },
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "author": "Adam Jones from Kelowna, BC, Canada",
+      "localFile": "assets/refs/powell_facade_ref.jpg",
+      "bytes": 978745,
+      "sha256": "46fab850824360c0123e3f78f26c251095c178f21b351c69209cee3fbcb0727b"
+    },
+    {
+      "key": "powell_angle",
+      "title": "File:Powell Library, angle view, UCLA campus.jpg",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Powell_Library,_angle_view,_UCLA_campus.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Powell_Library%2C_angle_view%2C_UCLA_campus.jpg/1920px-Powell_Library%2C_angle_view%2C_UCLA_campus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "originalSize": {
+        "width": 2580,
+        "height": 1932
+      },
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "author": "legge_e_mare",
+      "localFile": "assets/refs/powell_angle_ref.jpg",
+      "bytes": 871906,
+      "sha256": "232abd02712ab1621a0354346bd2df3f8137bb640ec0a0a7c9163a23ce333759"
+    }
+  ],
+  "polyHavenPBR": [
+    {
+      "key": "brick_wall",
+      "polyHavenId": "mixed_brick_wall",
+      "pageUrl": "https://polyhaven.com/a/mixed_brick_wall",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mixed_brick_wall/mixed_brick_wall_diff_1k.jpg",
+          "path": "assets/textures/brick_wall/diffuse.jpg",
+          "bytes": 919324,
+          "sha256": "1eb497b35a79fef16d53186e8fc2a419c2233585c15eb8900193c6a9e0dd85eb",
+          "cached": true
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mixed_brick_wall/mixed_brick_wall_nor_gl_1k.jpg",
+          "path": "assets/textures/brick_wall/nor_gl.jpg",
+          "bytes": 1155142,
+          "sha256": "38f185283c21ffe8a9c1b01f5a47a62a16f1c69c8ff3d5fcc0a43b121e42e839",
+          "cached": true
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mixed_brick_wall/mixed_brick_wall_rough_1k.jpg",
+          "path": "assets/textures/brick_wall/rough.jpg",
+          "bytes": 306860,
+          "sha256": "b5ea4ee7e0a6b8ec67e5486a1a3d573aebb02cd24e5646c224c8b12a05098178",
+          "cached": true
+        }
+      }
+    },
+    {
+      "key": "cast_stone",
+      "polyHavenId": "large_sandstone_blocks_01",
+      "pageUrl": "https://polyhaven.com/a/large_sandstone_blocks_01",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_sandstone_blocks_01/large_sandstone_blocks_01_diff_1k.jpg",
+          "path": "assets/textures/cast_stone/diffuse.jpg",
+          "bytes": 611293,
+          "sha256": "2607cbd22d9f34aa13febe348cd9eb8f952fbcba3997b9393b1bc5ae19e7c5f3",
+          "cached": true
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_sandstone_blocks_01/large_sandstone_blocks_01_nor_gl_1k.jpg",
+          "path": "assets/textures/cast_stone/nor_gl.jpg",
+          "bytes": 949976,
+          "sha256": "1cd19847cb8b822037c5d45d15b9ed7ffa16141aa6ea1045541935e5b4fcee82",
+          "cached": true
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_sandstone_blocks_01/large_sandstone_blocks_01_rough_1k.jpg",
+          "path": "assets/textures/cast_stone/rough.jpg",
+          "bytes": 320886,
+          "sha256": "a1bcaf92ea9cf0930dcd8a610be47146cf0522b82950720748e0fb75a50485bb",
+          "cached": true
+        }
+      }
+    },
+    {
+      "key": "limestone_plaster",
+      "polyHavenId": "concrete_wall_004",
+      "pageUrl": "https://polyhaven.com/a/concrete_wall_004",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Dario Barresi",
+        "Charlotte Baglioni"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_diff_1k.jpg",
+          "path": "assets/textures/limestone_plaster/diffuse.jpg",
+          "bytes": 531968,
+          "sha256": "446261c8d9ae49e5ca9858fe590a71a53cbd3c3b5fcf54f6adcc5c14a649c14f",
+          "cached": true
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_nor_gl_1k.jpg",
+          "path": "assets/textures/limestone_plaster/nor_gl.jpg",
+          "bytes": 993350,
+          "sha256": "91fb0da4686d6735e6091974c235c0eefd26fd27840547cbfe03b1e6fcde3544",
+          "cached": true
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_rough_1k.jpg",
+          "path": "assets/textures/limestone_plaster/rough.jpg",
+          "bytes": 233170,
+          "sha256": "ca10ef32dd1cc81c87fbb6a711ede7fde317a4caa0b4f574cc8203b642c05d03",
+          "cached": true
+        }
+      }
+    },
+    {
+      "key": "brick_paving",
+      "polyHavenId": "herringbone_pavement_02",
+      "pageUrl": "https://polyhaven.com/a/herringbone_pavement_02",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_pavement_02/herringbone_pavement_02_diff_1k.jpg",
+          "path": "assets/textures/brick_paving/diffuse.jpg",
+          "bytes": 811024,
+          "sha256": "99ecedd33858f0668027476388793d33241251bd1383bf842532859386aa7582",
+          "cached": true
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_pavement_02/herringbone_pavement_02_nor_gl_1k.jpg",
+          "path": "assets/textures/brick_paving/nor_gl.jpg",
+          "bytes": 872270,
+          "sha256": "fa3eac09bda1437531d55ce30c1a26167308a364539d97ad39c631337aff3fda",
+          "cached": true
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_pavement_02/herringbone_pavement_02_rough_1k.jpg",
+          "path": "assets/textures/brick_paving/rough.jpg",
+          "bytes": 325542,
+          "sha256": "b495f8e78fe2d0a4e02db076789425d55b5146917d9ccf8abbfcb2bf33bdd6df",
+          "cached": true
+        }
+      }
+    },
+    {
+      "key": "stone_paving",
+      "polyHavenId": "concrete_pavement_02",
+      "pageUrl": "https://polyhaven.com/a/concrete_pavement_02",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement_02/concrete_pavement_02_diff_1k.jpg",
+          "path": "assets/textures/stone_paving/diffuse.jpg",
+          "bytes": 1052909,
+          "sha256": "e129ee6b59b6ed7f65b4c4c5ba9eb583d13d040ec26bef5d5d4e0080fe342e7a",
+          "cached": true
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement_02/concrete_pavement_02_nor_gl_1k.jpg",
+          "path": "assets/textures/stone_paving/nor_gl.jpg",
+          "bytes": 1212387,
+          "sha256": "26c09320b3373da7f55edb8165562f16d36c07161c9c715787a09daf5910450c",
+          "cached": true
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavement_02/concrete_pavement_02_rough_1k.jpg",
+          "path": "assets/textures/stone_paving/rough.jpg",
+          "bytes": 541803,
+          "sha256": "966ee3d1a6d343e5e72d5536fde7c04ecd32e6e95efc879a102effc527f5b679",
+          "cached": true
+        }
+      }
+    },
+    {
+      "key": "oak_door",
+      "polyHavenId": "oak_wood_planks",
+      "pageUrl": "https://polyhaven.com/a/oak_wood_planks",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Dimitrios Savva"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_wood_planks/oak_wood_planks_diff_1k.jpg",
+          "path": "assets/textures/oak_door/diffuse.jpg",
+          "bytes": 696814,
+          "sha256": "f715ed3e4346e94f971ef8dd61221ff6cc774886c20f65381e01e1dc0bb0a634",
+          "cached": true
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_wood_planks/oak_wood_planks_nor_gl_1k.jpg",
+          "path": "assets/textures/oak_door/nor_gl.jpg",
+          "bytes": 392213,
+          "sha256": "b4272cb2818f8f33f2620a2dc093c962f34920e9d485a4e132eb6d69de1ba950",
+          "cached": true
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_wood_planks/oak_wood_planks_rough_1k.jpg",
+          "path": "assets/textures/oak_door/rough.jpg",
+          "bytes": 845590,
+          "sha256": "10ced559145df3c537bf1ccef6dc767ef6c47e134c21a9650bab261fa95ecacf",
+          "cached": true
+        }
+      }
+    },
+    {
+      "key": "clay_roof",
+      "polyHavenId": "clay_roof_tiles_02",
+      "pageUrl": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Amal Kumar"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_diff_1k.jpg",
+          "path": "assets/textures/clay_roof/diffuse.jpg",
+          "bytes": 903929,
+          "sha256": "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25",
+          "cached": true
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_1k.jpg",
+          "path": "assets/textures/clay_roof/nor_gl.jpg",
+          "bytes": 990101,
+          "sha256": "1548d3ebce335a4590d9e421556c4189a7b63852c793a568c71b9e533f8b62d5",
+          "cached": true
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_rough_1k.jpg",
+          "path": "assets/textures/clay_roof/rough.jpg",
+          "bytes": 341520,
+          "sha256": "6d7596c4f3644ac50237381aeadf58f9b68a6dddeb66b6eef4f64462dcbbf82f",
+          "cached": true
+        }
+      }
+    },
+    {
+      "key": "tree_bark",
+      "polyHavenId": "bark_brown_02",
+      "pageUrl": "https://polyhaven.com/a/bark_brown_02",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+          "path": "assets/textures/tree_bark/diffuse.jpg",
+          "bytes": 659592,
+          "sha256": "920fa0bed0c9d78c1d530e99795113afd532d7db746de440f4a85d7c83ed0f1a",
+          "cached": true
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg",
+          "path": "assets/textures/tree_bark/nor_gl.jpg",
+          "bytes": 1015623,
+          "sha256": "0d5e691e8ad8bcd093a3587887fda2a6b4a948b5708a4f256f7919584c6eb857",
+          "cached": true
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_rough_1k.jpg",
+          "path": "assets/textures/tree_bark/rough.jpg",
+          "bytes": 337946,
+          "sha256": "68125592de36e15bae7aa6db85c4d135aeb7e5653199ba226483a70f6d69837d",
+          "cached": true
+        }
+      }
+    },
+    {
+      "key": "lawn_grass",
+      "polyHavenId": "grass_ground",
+      "pageUrl": "https://polyhaven.com/a/grass_ground",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+          "path": "assets/textures/lawn_grass/diffuse.jpg",
+          "bytes": 876584,
+          "sha256": "a79cc5ed65af0f80261b39a383b64a8c5272c5144d724deb43dbc29f0e4cd19b",
+          "cached": false
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg",
+          "path": "assets/textures/lawn_grass/nor_gl.jpg",
+          "bytes": 1310516,
+          "sha256": "7000e2ccd479bb7b66dcdf4faef7b47554324566886314ca620cbf03e274e826",
+          "cached": false
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_rough_1k.jpg",
+          "path": "assets/textures/lawn_grass/rough.jpg",
+          "bytes": 328190,
+          "sha256": "111341f948b7e073edf7ac6add8777e1bf10df8959400df3863243e89bbc8c08",
+          "cached": false
+        }
+      }
+    },
+    {
+      "key": "mulch_ground",
+      "polyHavenId": "leafy_grass",
+      "pageUrl": "https://polyhaven.com/a/leafy_grass",
+      "license": "CC0 1.0 Universal (Public Domain)",
+      "authors": [
+        "Charlotte Baglioni"
+      ],
+      "resolution": "1k",
+      "maps": {
+        "Diffuse": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+          "path": "assets/textures/mulch_ground/diffuse.jpg",
+          "bytes": 1195394,
+          "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+          "cached": false
+        },
+        "nor_gl": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+          "path": "assets/textures/mulch_ground/nor_gl.jpg",
+          "bytes": 1466049,
+          "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6",
+          "cached": false
+        },
+        "Rough": {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg",
+          "path": "assets/textures/mulch_ground/rough.jpg",
+          "bytes": 511385,
+          "sha256": "0c2a1d91aacb8e54a496051b59854e51e456fe858abeade778e308359ef16463",
+          "cached": false
+        }
+      }
+    }
+  ],
+  "polyHavenHDRI": {
+    "key": "sky_hdri",
+    "polyHavenId": "kloofendal_48d_partly_cloudy_puresky",
+    "pageUrl": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "license": "CC0 1.0 Universal (Public Domain)",
+    "authors": [
+      "Greg Zaal",
+      "Jarod Guest"
+    ],
+    "resolution": "1k",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+    "path": "assets/hdri/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+    "bytes": 1435119,
+    "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798",
+    "cached": true
+  }
+}

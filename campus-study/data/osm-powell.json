@@ -1,0 +1,780 @@
+{
+  "source": "OpenStreetMap via Overpass API",
+  "license": "ODbL 1.0 (https://opendatacommons.org/licenses/odbl/)",
+  "attribution": "© OpenStreetMap contributors",
+  "queryUrl": "https://overpass-api.de/api/interpreter",
+  "fetchedAt": "2026-12-30T05:46:30.517Z",
+  "wayId": 422876626,
+  "tags": {
+    "amenity": "library",
+    "building": "yes",
+    "check_date": "2023-02-10",
+    "ele": "174.2",
+    "height": "38.8",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "lacounty:ain": "4363001903",
+    "lacounty:bld_id": "427763848808",
+    "name": "Powell Library",
+    "opening_hours": "Mo-Th 08:00-08:00; Fr 08:00-24:00; Sa 10:00-17:00; Su 10:00-08:00",
+    "operator:type": "university",
+    "payment:cards": "no",
+    "payment:credit_cards": "no",
+    "payment:debit_cards": "no",
+    "wheelchair": "yes",
+    "wikidata": "Q4405663",
+    "wikipedia": "en:Powell Library"
+  },
+  "originWgs84": {
+    "lat": 34.0716031,
+    "lon": -118.4421414
+  },
+  "buildingAxisRotationDeg": 0.361,
+  "measuredDimensionsMeters": {
+    "totalWidthEastWest": 67.46,
+    "totalDepthNorthSouth": 76.31,
+    "osmElevationMeters": 174.2,
+    "osmPeakHeightMeters": 38.8
+  },
+  "footprintLocalMeters": [
+    {
+      "x": -9.09,
+      "z": -1.676
+    },
+    {
+      "x": -9.08,
+      "z": -0.101
+    },
+    {
+      "x": -0.496,
+      "z": 0
+    },
+    {
+      "x": 0.325,
+      "z": -0.005
+    },
+    {
+      "x": 9.101,
+      "z": -0.105
+    },
+    {
+      "x": 9.183,
+      "z": -1.758
+    },
+    {
+      "x": 33.731,
+      "z": -1.769
+    },
+    {
+      "x": 33.704,
+      "z": -20.704
+    },
+    {
+      "x": 32.966,
+      "z": -20.71
+    },
+    {
+      "x": 33.05,
+      "z": -21.997
+    },
+    {
+      "x": 33.047,
+      "z": -28.464
+    },
+    {
+      "x": 32.986,
+      "z": -76.307
+    },
+    {
+      "x": 18.035,
+      "z": -76.312
+    },
+    {
+      "x": 18.108,
+      "z": -72.064
+    },
+    {
+      "x": 18.047,
+      "z": -59.74
+    },
+    {
+      "x": 13.405,
+      "z": -59.733
+    },
+    {
+      "x": 9.095,
+      "z": -59.728
+    },
+    {
+      "x": 9.044,
+      "z": -52.95
+    },
+    {
+      "x": -9.413,
+      "z": -52.945
+    },
+    {
+      "x": -9.454,
+      "z": -59.323
+    },
+    {
+      "x": -17.851,
+      "z": -59.314
+    },
+    {
+      "x": -17.773,
+      "z": -75.987
+    },
+    {
+      "x": -32.63,
+      "z": -75.982
+    },
+    {
+      "x": -32.651,
+      "z": -20.663
+    },
+    {
+      "x": -33.666,
+      "z": -20.656
+    },
+    {
+      "x": -33.731,
+      "z": -1.676
+    },
+    {
+      "x": -9.09,
+      "z": -1.676
+    }
+  ],
+  "northEdgesSample": [
+    {
+      "lenM": 1.58,
+      "angleDeg": 90
+    },
+    {
+      "lenM": 8.58,
+      "angleDeg": 1
+    },
+    {
+      "lenM": 0.82,
+      "angleDeg": 0
+    },
+    {
+      "lenM": 8.78,
+      "angleDeg": -0.3
+    },
+    {
+      "lenM": 1.66,
+      "angleDeg": -86.8
+    },
+    {
+      "lenM": 24.55,
+      "angleDeg": 0.3
+    },
+    {
+      "lenM": 18.94,
+      "angleDeg": -89.7
+    },
+    {
+      "lenM": 0.74,
+      "angleDeg": -179.1
+    },
+    {
+      "lenM": 1.29,
+      "angleDeg": -85.9
+    },
+    {
+      "lenM": 1.02,
+      "angleDeg": 180
+    },
+    {
+      "lenM": 18.98,
+      "angleDeg": 90.6
+    },
+    {
+      "lenM": 24.64,
+      "angleDeg": 0.4
+    }
+  ],
+  "nearbyTreesLocalMeters": [
+    {
+      "id": 3238898117,
+      "x": 66.82,
+      "z": 14.45,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 9031189079,
+      "x": 69.33,
+      "z": 47.27,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 9335924291,
+      "x": 16.76,
+      "z": 12.69,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 9335924292,
+      "x": 11.44,
+      "z": 14.45,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 10731600084,
+      "x": -70.95,
+      "z": -76.91,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 10731600086,
+      "x": -71.62,
+      "z": -48.74,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 10731600095,
+      "x": -73.37,
+      "z": 45.17,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 10731600097,
+      "x": -53.96,
+      "z": -12.59,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 14179734143,
+      "x": -46.92,
+      "z": -54.02,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 14179734144,
+      "x": -46.59,
+      "z": -65.12,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 14179734150,
+      "x": -17.29,
+      "z": 5.59,
+      "tags": {
+        "natural": "tree"
+      }
+    },
+    {
+      "id": 14179734161,
+      "x": -29.15,
+      "z": 19.77,
+      "tags": {
+        "natural": "tree"
+      }
+    }
+  ],
+  "nearbyWalkwaysCount": 52,
+  "nearbyWalkways": [
+    {
+      "id": 44630165,
+      "highway": "footway",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -45.81,
+          "z": 54.84
+        },
+        {
+          "x": -41.21,
+          "z": 54.77
+        }
+      ]
+    },
+    {
+      "id": 106515310,
+      "highway": "footway",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -49.25,
+          "z": 32.22
+        },
+        {
+          "x": -63.37,
+          "z": 32.02
+        }
+      ]
+    },
+    {
+      "id": 128137508,
+      "highway": "footway",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -50.34,
+          "z": -34.03
+        },
+        {
+          "x": -56.9,
+          "z": -34.34
+        }
+      ]
+    },
+    {
+      "id": 128137516,
+      "highway": "footway",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -39.78,
+          "z": 67.77
+        },
+        {
+          "x": -40.1,
+          "z": 65.19
+        },
+        {
+          "x": -41.3,
+          "z": 65.17
+        },
+        {
+          "x": -45.05,
+          "z": 64.15
+        },
+        {
+          "x": -45.95,
+          "z": 62.31
+        },
+        {
+          "x": -45.81,
+          "z": 54.84
+        },
+        {
+          "x": -45.8,
+          "z": 44.41
+        },
+        {
+          "x": -47.89,
+          "z": 35.77
+        },
+        {
+          "x": -49.25,
+          "z": 32.22
+        },
+        {
+          "x": -48.4,
+          "z": 28.3
+        },
+        {
+          "x": -45.78,
+          "z": 20.3
+        },
+        {
+          "x": -45.78,
+          "z": 8.79
+        },
+        {
+          "x": -45.78,
+          "z": 2.6
+        },
+        {
+          "x": -45.14,
+          "z": 1.17
+        },
+        {
+          "x": -40.76,
+          "z": 0.54
+        },
+        {
+          "x": -38.69,
+          "z": 0.53
+        }
+      ]
+    },
+    {
+      "id": 128137520,
+      "highway": "steps",
+      "name": null,
+      "surface": "concrete",
+      "points": [
+        {
+          "x": 0.28,
+          "z": 68.12
+        },
+        {
+          "x": 0.32,
+          "z": 63.62
+        },
+        {
+          "x": 0.25,
+          "z": 61.46
+        }
+      ]
+    },
+    {
+      "id": 179397901,
+      "highway": "steps",
+      "name": "Janss Steps",
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -75.36,
+          "z": 32.06
+        },
+        {
+          "x": -63.37,
+          "z": 32.02
+        }
+      ]
+    },
+    {
+      "id": 231693972,
+      "highway": "footway",
+      "name": null,
+      "surface": "concrete",
+      "points": [
+        {
+          "x": 0.37,
+          "z": 54.76
+        },
+        {
+          "x": 0.21,
+          "z": 9.07
+        }
+      ]
+    },
+    {
+      "id": 385385561,
+      "highway": "footway",
+      "name": null,
+      "surface": "concrete",
+      "points": [
+        {
+          "x": 0.21,
+          "z": 9.07
+        },
+        {
+          "x": 39.98,
+          "z": 8.82
+        },
+        {
+          "x": 49.98,
+          "z": 8.76
+        },
+        {
+          "x": 97.26,
+          "z": 8.76
+        },
+        {
+          "x": 120.66,
+          "z": 8.75
+        },
+        {
+          "x": 123.41,
+          "z": 8.74
+        }
+      ]
+    },
+    {
+      "id": 385385564,
+      "highway": "footway",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -45.78,
+          "z": 8.79
+        },
+        {
+          "x": -40.83,
+          "z": 8.74
+        }
+      ]
+    },
+    {
+      "id": 810616293,
+      "highway": "steps",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -40.83,
+          "z": 8.74
+        },
+        {
+          "x": -38.79,
+          "z": 8.72
+        }
+      ]
+    },
+    {
+      "id": 810616294,
+      "highway": "steps",
+      "name": null,
+      "surface": "concrete",
+      "points": [
+        {
+          "x": -41.21,
+          "z": 54.77
+        },
+        {
+          "x": -38.76,
+          "z": 54.75
+        }
+      ]
+    },
+    {
+      "id": 810616295,
+      "highway": "steps",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": 0.21,
+          "z": 9.07
+        },
+        {
+          "x": 0.32,
+          "z": 0.8
+        }
+      ]
+    },
+    {
+      "id": 810616297,
+      "highway": "footway",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": 0.25,
+          "z": 61.46
+        },
+        {
+          "x": 0.37,
+          "z": 54.76
+        }
+      ]
+    },
+    {
+      "id": 810616298,
+      "highway": "steps",
+      "name": null,
+      "surface": null,
+      "points": [
+        {
+          "x": 50.04,
+          "z": 65.78
+        },
+        {
+          "x": 50.09,
+          "z": 61.97
+        }
+      ]
+    },
+    {
+      "id": 810616299,
+      "highway": "footway",
+      "name": null,
+      "surface": "concrete",
+      "points": [
+        {
+          "x": 50.09,
+          "z": 61.97
+        },
+        {
+          "x": 50.03,
+          "z": 54.91
+        }
+      ]
+    },
+    {
+      "id": 810616300,
+      "highway": "footway",
+      "name": null,
+      "surface": "concrete",
+      "points": [
+        {
+          "x": 64.17,
+          "z": 54.9
+        },
+        {
+          "x": 64.01,
+          "z": 89.61
+        },
+        {
+          "x": 50.34,
+          "z": 89.92
+        }
+      ]
+    },
+    {
+      "id": 810616303,
+      "highway": "footway",
+      "name": null,
+      "surface": "concrete",
+      "points": [
+        {
+          "x": 49.65,
+          "z": -21.43
+        },
+        {
+          "x": 49.6,
+          "z": -25
+        },
+        {
+          "x": 49.56,
+          "z": -28.51
+        },
+        {
+          "x": 49.34,
+          "z": -45.33
+        },
+        {
+          "x": 48.92,
+          "z": -79.04
+        },
+        {
+          "x": 48.72,
+          "z": -100.13
+        },
+        {
+          "x": 48.65,
+          "z": -105.21
+        }
+      ]
+    },
+    {
+      "id": 810616305,
+      "highway": "footway",
+      "name": null,
+      "surface": "concrete",
+      "points": [
+        {
+          "x": -38.69,
+          "z": 0.53
+        },
+        {
+          "x": -39.08,
+          "z": -33.25
+        },
+        {
+          "x": -39.73,
+          "z": -79.29
+        },
+        {
+          "x": -39.73,
+          "z": -98.54
+        },
+        {
+          "x": -39.88,
+          "z": -103.9
+        },
+        {
+          "x": -39.75,
+          "z": -109.5
+        },
+        {
+          "x": -39.67,
+          "z": -120.33
+        },
+        {
+          "x": -39.66,
+          "z": -124.31
+        }
+      ]
+    },
+    {
+      "id": 810885850,
+      "highway": "footway",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -99.04,
+          "z": -84.97
+        },
+        {
+          "x": -93,
+          "z": -81.43
+        },
+        {
+          "x": -86.7,
+          "z": -76.06
+        },
+        {
+          "x": -67.37,
+          "z": -62.63
+        },
+        {
+          "x": -62.89,
+          "z": -58.7
+        },
+        {
+          "x": -60.29,
+          "z": -55.04
+        },
+        {
+          "x": -50.76,
+          "z": -38.82
+        },
+        {
+          "x": -50.07,
+          "z": -36.56
+        },
+        {
+          "x": -50.34,
+          "z": -34.03
+        }
+      ]
+    },
+    {
+      "id": 810885856,
+      "highway": "footway",
+      "name": null,
+      "surface": "paving_stones",
+      "points": [
+        {
+          "x": -107.21,
+          "z": -25.51
+        },
+        {
+          "x": -98.47,
+          "z": -34.28
+        },
+        {
+          "x": -67.37,
+          "z": -62.63
+        },
+        {
+          "x": -60.83,
+          "z": -73.81
+        }
+      ]
+    }
+  ]
+}
