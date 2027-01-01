@@ -1,0 +1,18 @@
+<section id="startMenu" hidden>
+ <div class="startTop"><div class="insignia"><svg viewBox="0 0 48 48"><path d="M4 41V13l8-6 8 6v9h8v-9l8-6 8 6v28zM9 40V28a3 3 0 016 0v12M33 40V28a3 3 0 016 0v12M21 40v-9a3 3 0 016 0v9M12 14v5M36 14v5" fill="none" stroke="currentColor" stroke-width="3"/></svg><div>ucla_campus<small>LOS ANGELES · 非官方校园模拟器</small></div></div>
+ <div class="row"><button data-op="sound" title="环境音" aria-label="环境音"><i data-i="sound"></i></button><button data-op="full" title="全屏" aria-label="全屏"><i data-i="full"></i></button><button data-op="options" title="设置" aria-label="设置"><i data-i="tune"></i></button></div></div>
+ <div class="startBody"><h2>Westwood<br><em>in autumn.</em></h2>
+ <div class="homeHi">欢迎回来，Bruins</div>
+ <label class="origin"><i data-i="pin"></i><select id="origin" aria-label="出发地点"></select><span>⌄</span></label>
+ <div class="rides" id="firstRide"></div>
+ <div class="row"><button id="begin">开始漫游　 →</button><button data-op="activities" class="moreGames"><i data-i="games"></i>全部活动</button></div>
+ <div class="quick">随时开玩　 /　 QUICK PLAY</div><div id="favorites"></div>
+ </div>
+ <div class="startBottom"><button data-op="character"><i data-i="person"></i>角色</button><button data-op="controls">操作</button><button data-op="about">关于</button><button data-op="tour">校园导览 ▶</button><span id="weather">Westwood, CA　☀　23°C</span></div>
+</section>
+<div id="worldUI">
+ <div id="bearing"></div>
+ <div id="tagLayer"></div>
+ <aside id="utility"><button id="dash" title="跑步 R"><i data-i="run"></i></button><button id="jump" title="跳跃"><i data-i="jump"></i></button><button id="more" title="暂停 Esc"><i data-i="pause"></i></button></aside>
+ <div id="contextBar"></div><div id="tourBar" hidden></div>
+</div>

@@ -1,0 +1,33 @@
+<div id="hud">
+<header><div class="name"><b>ucla_campus</b><h1 id="location">Royce Hall</h1>
+<button id="passport" class="tiny glass"><i data-i="stamp"></i><span id="progress">校园护照</span><em></em><i data-i="coin"></i><span id="balance"></span></button><button id="compareReal" class="tiny glass" hidden><i data-i="camera"></i>看实景 · V</button></div>
+<div class="actions glass">
+<button id="scenes" title="新场景 L"><i data-i="flag"></i>场景</button>
+<button id="atlas" title="校园地图 M"><i data-i="map"></i>地图</button>
+<button id="quests" title="校园活动 6"><i data-i="star"></i>活动</button>
+<button id="day" title="切换光照" aria-label="切换光照"><i data-i="sun"></i></button>
+<button id="about" aria-label="使用说明"><i data-i="info"></i></button>
+</div></header>
+<div id="guide" class="glass" hidden><i data-i="arrow" id="direction"></i><div><b id="goal"></b><small id="meters"></small></div><button id="follow">跟随</button><button id="end" aria-label="结束路线">×</button></div>
+<div id="challenge" hidden class="glass"><span id="objective"></span><button id="hint">线索</button></div>
+<button id="radar" aria-label="打开校园地图"><canvas id="mini" width="300" height="300"></canvas><b>N</b></button>
+<div id="modeInfo" class="glass" hidden></div>
+<button id="action" hidden></button>
+<nav id="dock" class="glass">
+<button id="walk" class="on"><i data-i="walk"></i>步行</button>
+<button id="bike" title="B"><i data-i="bike"></i>骑行</button>
+<button id="drone" title="U"><i data-i="drone"></i>航拍</button>
+<span></span><button id="camera" title="P"><i data-i="camera"></i>拍照</button>
+<button id="bag"><i data-i="bag"></i>背包</button>
+</nav>
+<div id="help">WASD 移动　·　拖动环顾　·　Shift 加速　·　空格跳跃　·　1–5 出行　·　6 活动</div>
+</div>
+<div id="joystick"><div id="knob"></div></div>
+<div id="flykeys" hidden><button id="up">↑</button><button id="down">↓</button></div>
+<div id="notice" role="status" hidden></div>
+<div id="capture" hidden><button id="exitCam" class="glass">×　退出取景</button><div id="finder"></div><div id="camTools" class="glass">
+<button id="lens">1×</button><button id="shutter" aria-label="按下快门"></button><button id="styleCam">原片</button></div></div>
+<footer><span>非官方 · 校园漫游</span><span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span></footer>
+<dialog id="sheet"><div id="sheetTop"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheetBody"></div></dialog>
+
+<div id="sprint" hidden class="glass"><b id="raceInfo">准备</b><button id="stop100">退出比赛</button></div>
