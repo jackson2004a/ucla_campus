@@ -58,7 +58,8 @@ function controls(){panel('操作指南',[
 ['生活','O 商店 · I 背包 · 空格吃喝 · K 收起 · E 互动 · J 钓鱼 · U 球桌旁打台球'],
 ['拍摄','U 无人机 · Q / E 升降 · P 取景 · 滚轮变焦 · 点按对焦 · L 取消或居中对焦 · Enter 保存'],
 ['海湾','W 开船 · A / D 转向 · T 换舷 · Z / X 收放帆 · R 自动调帆 · C 视角 · 空格停船 · M 航线'],
-['图书馆','M 选楼层 · 靠近门按 E · X 坐下或起身 · T 切换电脑与笔记本 · ← → 翻页 · E 写笔记'],
+['视角','C 键或右上角人像键 · 第一 / 第三人称。自习时用「看自己」切换。'],
+['图书馆','点击空椅或平面图选座 · M 选楼层 · 靠近门按 E · X 坐下或起身 · T 切换电脑与笔记本 · ← → 翻页 · E 写笔记'],
 ['菜单','Esc 暂停 / 返回 · H 帮助 · F 全屏']].map(([t,v])=>'<h3>'+t+'</h3><p>'+v+'</p>').join('')+button('知道了','back','gold'));bindOps()}
 function pause(){
  panel('暂停漫游','<div class="row">'+button('继续','back','gold')+button('返回首页','home')+button('环境设置','options')+'</div>'+[['games','游戏和活动','球类、水上、寻章与室内','activities'],['person','我的角色','更换装束、查看动作','character'],['map','地图与场景','地标 · 教室 · 航线','map'],['cup','餐饮与纪念品','浏览餐台或打开背包','food'],['info','操作指南','键盘与触控','controls'],['flag','关于','地图与照片来源','about']].map(([i,a,b,k])=>item(i,a,b,'data-op="'+k+'"')).join(''));ops.map=mapNow;ops.food=dining;bindOps()

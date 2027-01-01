@@ -28,12 +28,12 @@ function makeDesk(){
  piece(laptop,steel,0,.022,-.557,.166,.002,.082);
  piece(lid,steel,0,.168,0,.496,.339,.013);
  piece(lid,ink,0,.168,.007,.488,.331,.004);
- detailPlane(lid,simple(screenMap),0,.173,.011,.461,.284);
+ const monitor=detailPlane(lid,simple(screenMap),0,.173,.011,.461,.284);
  orb(lid,0x28363b,0,.327,.012,.006,.006,.002);
  const paper=lit(null,0xf2e6ca);
  piece(book,0x49594a,0,.009,-.681,.589,.014,.377);
  piece(book,paper,0,.023,-.681,.577,.026,.369);
- detailPlane(book,simple(pageMap),0,.037,-.681,.576,.366,-PI/2);
+ const writing=detailPlane(book,simple(pageMap),0,.037,-.681,.576,.366,-PI/2);
  piece(book,0x998c7d,0,.038,-.681,.002,.002,.365);
  const pen=group(book,.338,.018,-.65);pen.rotation.x=PI/2;pen.rotation.z=.12;
  cyl(pen,0x16416a,0,0,0,.018,.211,.018);cyl(pen,brass,0,-.079,0,.019,.016,.019);cyl(pen,ink,0,.111,0,.012,.025,.012);
@@ -41,7 +41,7 @@ function makeDesk(){
  piece(caseBox,0x182631,0,0,0,.248,.023,.261);
  detailPlane(caseBox,simple(photo('stSleeve')),0,.013,0,.225,.076,-PI/2);
  root.visible=false;
- return {root,laptop,book,screen,page,screenMap,pageMap}
+ return {root,laptop,book,monitor,writing,screen,page,screenMap,pageMap}
 }
 const readingPrompts=[
  ['建筑观察','望向阅览室中央的穹顶。','从地面到穹顶顶部约 19.2 米。','寻找拱门、木梁与八角星纹样。'],
@@ -117,7 +117,9 @@ function syncDesk(){
 function beginDesk(p){
  if(!p?.desk||interior?.i!==1)return;
  putAway();release();air=vy=0;
- seat.desk=true;seat.facing=p.a;seat.top=p.top;seat.originalZoom=zoom;
+ seat.point=p;saveData.desk=deskIndex(interior).bySeat.get(p).key;save();
+ $('studyLabel').textContent=deskTitle(interior,p);
+ seat.desk=true;syncPerspective();seat.facing=p.a;seat.top=p.top;seat.originalZoom=zoom;
  studyModel??=makeDesk();const o=studyModel.root;
  interior.scene.add(o);o.visible=true;o.position.set(p.x,p.top||.818,p.z);o.rotation.y=-p.a*rad;
  studyState.started=Date.now();setDeskMode(studyState.mode);
@@ -151,7 +153,7 @@ function writePage(){
 }
 function deskKeys(k){
  if(!seat?.desk||shot)return false;
- const use={KeyX:stand,Escape:stand,KeyT:()=>setDeskMode(studyState.mode==='laptop'?'book':'laptop'),KeyE:writePage,Enter:writePage,ArrowLeft:()=>turnPage(-1),ArrowRight:()=>turnPage(1),KeyM:floorPlan,KeyV:()=>seeCampus(),KeyH:controls};
+ const use={KeyC:flipPerspective,KeyX:stand,Escape:stand,KeyT:()=>setDeskMode(studyState.mode==='laptop'?'book':'laptop'),KeyE:writePage,Enter:writePage,ArrowLeft:()=>turnPage(-1),ArrowRight:()=>turnPage(1),KeyM:floorPlan,KeyR:chooseStudySeat,KeyV:()=>seeCampus(),KeyH:controls};
  if(use[k])use[k]();
  else if(['KeyW','KeyA','KeyS','KeyD'].includes(k)){stand();return false}
  return true
@@ -161,4 +163,3 @@ $('deskBook').onclick=()=>setDeskMode('book');
 $('deskPrev').onclick=()=>turnPage(-1);$('deskNext').onclick=()=>turnPage(1);
 $('deskWrite').onclick=writePage;$('deskStand').onclick=stand;
 setInterval(()=>{if(seat?.desk)$('deskTime').textContent=studyDuration()},1000)
-

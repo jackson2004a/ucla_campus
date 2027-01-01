@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ucla_campus · Westwood in autumn</title><meta name="theme-color" content="#152d43"><meta name="description" content="秋日 UCLA 校园单机漫游：步行、骑车、逛图书馆、航拍、玩球和扬帆出海。">
-<meta name="campus-version" content="powell-f6f27a6a32">
+<meta name="campus-version" content="powell-72d40f82d6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%2310253d' rx='14' width='64' height='64'/%3E%3Cpath d='M9 15L22 49L32 26L42 49L55 15' fill='none' stroke='%23ffda76' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:title" content="ucla_campus · Westwood in autumn">
 <meta property="og:description" content="逛 UCLA 的 40 个地标，在 Powell 图书馆选一张书桌，写下今天的笔记。">
@@ -250,6 +250,56 @@ body.studying #studyBar:not([hidden]){box-shadow:0 6px 19px #0c151b42}
  body.studying #hud header{display:none}
 }
 
+#chairHint,#studyLabel{position:fixed;z-index:21;pointer-events:none;color:#ffefd2;background:#10283af2;border:1px solid #f4d39147;box-shadow:0 4px 12px #10233726;border-radius:12px;font:600 13px system-ui;padding:9px 14px}
+#chairHint{transform:translateX(-50%);white-space:nowrap}
+#studyLabel{display:none;right:24px;top:24px;background:#112934c9}
+.studying #studyLabel{display:block}
+#chairGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(238px,1fr);gap:21px;align-items:center;margin:4px 0 8px}
+.roomPrint{border:1px solid #cdd8d5;background:#e3ebe6;padding:15px;border-radius:18px;color:#173847;min-width:0}
+.roomPrint .row{font-size:14px}
+#chairPlan{display:block;width:100%;height:auto;cursor:crosshair}
+.chartKey{display:flex;justify-content:center;gap:20px;font-size:12px}
+.chartKey span:before{content:"";display:inline-block;width:9px;height:9px;background:#237969;border-radius:50%;margin-right:5px}
+.chartKey span:first-child:before{background:#157ac4}
+.chartKey span:last-child:before{background:#f0b231;border:1px solid #825114}
+.chairChoice,.deskNumber,.chairs,.deskZones{display:flex;gap:8px;align-items:center;justify-content:center}
+.chairChoice{flex-direction:column;gap:13px;min-width:0}
+.deskZones{flex-wrap:wrap;gap:6px}
+#sheet .deskZones button,#sheet .chairs button,#sheet .deskNumber button{background:#e4eae8;color:#164158;line-height:1.3;text-align:center;font-weight:550;padding:8px 10px;font-size:13px;min-height:34px;border-radius:10px}
+#sheet .deskZones button[aria-pressed=true]{background:#185c5c;color:#fff}
+.deskNumber{gap:22px;color:#163554;font-size:15px}
+#sheet .deskNumber button{border-radius:50%;width:36px;height:36px;font-size:24px;line-height:16px;font-family:Georgia}
+#tableSeats{width:min(93%,282px);border-radius:18px;background:#f1ede4;padding:14px 12px}
+#sheet .chairs button{padding:10px 0;width:38px;border-radius:15px 15px 7px 7px;background:#fdfdf8;color:#1d4d4d;font:bold 17px Georgia;border:1px solid #bbcfc5;box-shadow:0 2px 0 #d0d6ce}
+#sheet .chairs:last-child button{border-radius:7px 7px 15px 15px}
+#sheet .chairs button[aria-pressed=true]{color:#112736;background:#ffda78;box-shadow:0 0 0 2px #805823;border-color:#fff2cb}
+#sheet .chairs button:hover,#sheet .deskZones button:hover{filter:brightness(.91)}
+.deskEdge{background:#315e50;border:5px solid #956846;box-shadow:0 3px 4px #53311c24;color:#f6ebc9;letter-spacing:.15em;text-align:center;border-radius:6px;margin:10px 0;padding:12px 5px;font:600 12px Georgia}
+#chairInfo{font-size:14px;color:#315468;font-weight:600}
+#sheet #toSeat{width:100%;padding:14px 12px}
+#seatHref{display:block;width:100%;border-radius:12px;border:1px solid #adbac4;background:#fff;padding:12px;margin:16px 0;user-select:text;color:#23394c}
+#studyBar #deskLink{color:#f7d891}
+@media(max-width:840px){#studyBar:not([hidden]){width:max-content;max-width:95vw;flex-wrap:wrap;gap:4px}#studyBar button{font-size:13px;padding:10px 8px}.studying #studyLabel{top:12px;right:12px;font-size:12px}}
+@media(max-width:675px){
+ #chairGrid{grid-template-columns:1fr;gap:12px}.roomPrint{padding:10px 12px}
+ #chairPlan{max-width:min(95%,35vh);margin:auto}.chairChoice{gap:9px}.deskEdge{padding:6px 1px}
+ #sheet .deskZones button{padding:6px 8px;font-size:12px}
+ #tableSeats{padding:4px 11px}.deskEdge{margin:7px 0}.chartKey{font-size:11px}
+}
+@media(max-height:550px){.studying #studyLabel{display:none}#studyBar:not([hidden]){gap:3px}#studyBar button{padding:8px}}
+
+
+#hud #perspective[aria-pressed=true]{background:#fce7b3;color:#12283e}
+#studyBar:not([hidden]){max-width:96vw;width:max-content;flex-wrap:wrap}
+@media(max-width:1010px){#studyBar button{padding:10px 8px}#studyBar:not([hidden]){gap:4px}}
+@media(max-width:650px){
+ body.powell #hud header .name{max-width:46vw}body.powell #hud .actions button{padding:8px}
+ body.powell #hud .actions #quests,body.powell #hud .actions #scenes{display:none}
+ #hud .actions #perspective{display:flex}#studyBar button{padding:9px 7px}
+ #studyBar:not([hidden]){width:min(96vw,480px)}
+ #studyBar .study-clock{min-width:49px}
+}
+
 </style>
 </head>
 <body>
@@ -280,6 +330,7 @@ body.studying #studyBar:not([hidden]){box-shadow:0 6px 19px #0c151b42}
 <button id="scenes" title="新场景 L"><i data-i="flag"></i>场景</button>
 <button id="atlas" title="校园地图 M"><i data-i="map"></i>地图</button>
 <button id="quests" title="校园活动 6"><i data-i="star"></i>活动</button>
+<button id="perspective" aria-label="切换第三人称" title="第三人称 C"><i data-i="person"></i></button>
 <button id="day" title="切换光照" aria-label="切换光照"><i data-i="sun"></i></button>
 <button id="about" aria-label="使用说明"><i data-i="info"></i></button>
 </div></header>
@@ -306,11 +357,12 @@ body.studying #studyBar:not([hidden]){box-shadow:0 6px 19px #0c151b42}
 <dialog id="sheet"><div id="sheetTop"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheetBody"></div></dialog>
 
 <div id="sprint" hidden class="glass"><b id="raceInfo">准备</b><button id="stop100">退出比赛</button></div>
+<div id="chairHint" hidden></div><div id="studyLabel"></div>
 <aside id="studyBar" aria-label="自习书桌" hidden>
  <div class="study-clock"><b>POWELL</b><time id="deskTime">00:00</time></div>
  <div class="study-switch"><button id="deskLaptop">电脑</button><button id="deskBook">笔记本</button></div>
  <div class="study-pages"><button id="deskPrev" aria-label="上一页">‹</button><span id="deskPage">01 / 03</span><button id="deskNext" aria-label="下一页">›</button></div>
- <button id="deskWrite">写笔记</button><button id="deskStand">起身</button>
+ <button id="deskWrite">写笔记</button><button id="deskPerson">看自己</button><button id="deskSwap">换座</button><button id="deskLink">分享座位</button><button id="deskStand">起身</button>
 </aside>
 <dialog id="info"><h2>ucla_campus</h2><p>在 UCLA 核心区散步，看看两座地标怎样隔着草坪相望。从广场向西走，就能沿 Janss Steps 下坡。</p><p>WASD 移动，左右方向键转向，拖动环顾，Shift 加速，空格跳跃，1–5 切换出行，L 打开场景。手机用摇杆移动。<br>M 地图 · G 跟随 · B 骑行 · U 航拍 · P 相机 · E 互动 · 6 活动 · J 钓鱼 · Esc 返回。<br>到达地图上的目标可获得印章和金币，飞行不计打卡。进度和个人纪录保存在当前浏览器。</p><p>非官方校园游戏。餐饮、价格、活动和道具均为游戏设定。道路和楼宇轮廓来自公开地图，立面、楼高、地形与植被经过简化或估算。只开放核心区室外，部分小路未绘制。不能用作实地导航。</p>
 <small>地图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>，<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>。<a id="data" download="UCLA-core-ODbL.json">下载处理后的数据</a>。渲染使用 Three.js（MIT，许可附在文件内）。</small>
@@ -2752,7 +2804,7 @@ function startBall(){
 let paper=false;
 function vp(){
  let w=innerWidth,h=innerHeight;
- eye.aspect=w/h;eye.zoom=seat?.desk?Math.min(zoom,(studyState.mode==='book'?1.54:2.32)*eye.aspect):zoom;eye.fov=clamp((interior?.i===1?72:60)/Math.sqrt(eye.aspect/1.44),56,94)+(mode==='bike'?4:0);
+ eye.aspect=w/h;eye.zoom=seat?.desk&&pref.studyView?1:seat?.desk?Math.min(zoom,(studyState.mode==='book'?1.54:2.32)*eye.aspect):zoom;eye.fov=clamp((interior?.i===1?72:60)/Math.sqrt(eye.aspect/1.44),56,94)+(mode==='bike'?4:0);
  eye.updateProjectionMatrix();
  renderer.setPixelRatio(Math.min([1,1.65,2][pref.quality],devicePixelRatio,Math.sqrt([940000,2300000,4000000][pref.quality]/(w*h))));
  renderer.setSize(w,h,false)
@@ -2775,7 +2827,7 @@ function cam(){
  document.querySelector('.veil').hidden=shot;marks.visible=!shot;medallions.forEach(o=>o.visible=false);if(!shot)questHud()
 }
 $('camera').onclick=$('exitCam').onclick=cam;
-$('lens').onclick=()=>{zoom=zoom===1?1.5:zoom===1.5?2:zoom<8?zoom+1:1;$('lens').textContent=zoom+'×';eye.zoom=seat?.desk?Math.min(zoom,(studyState.mode==='book'?1.54:2.32)*eye.aspect):zoom;eye.updateProjectionMatrix()};
+$('lens').onclick=()=>{zoom=zoom===1?1.5:zoom===1.5?2:zoom<8?zoom+1:1;$('lens').textContent=zoom+'×';eye.zoom=seat?.desk&&pref.studyView?1:seat?.desk?Math.min(zoom,(studyState.mode==='book'?1.54:2.32)*eye.aspect):zoom;eye.updateProjectionMatrix()};
 $('styleCam').onclick=()=>{if(!saveData.unlocked)return notice('完成西木寻章解锁蓝金相纸');paper=!paper;$('styleCam').textContent=paper?'蓝金':'原片'};
 function snap(png=false){
  if(!shot||sheet.open)return;
@@ -3053,7 +3105,8 @@ function controls(){panel('操作指南',[
 ['生活','O 商店 · I 背包 · 空格吃喝 · K 收起 · E 互动 · J 钓鱼 · U 球桌旁打台球'],
 ['拍摄','U 无人机 · Q / E 升降 · P 取景 · 滚轮变焦 · 点按对焦 · L 取消或居中对焦 · Enter 保存'],
 ['海湾','W 开船 · A / D 转向 · T 换舷 · Z / X 收放帆 · R 自动调帆 · C 视角 · 空格停船 · M 航线'],
-['图书馆','M 选楼层 · 靠近门按 E · X 坐下或起身 · T 切换电脑与笔记本 · ← → 翻页 · E 写笔记'],
+['视角','C 键或右上角人像键 · 第一 / 第三人称。自习时用「看自己」切换。'],
+['图书馆','点击空椅或平面图选座 · M 选楼层 · 靠近门按 E · X 坐下或起身 · T 切换电脑与笔记本 · ← → 翻页 · E 写笔记'],
 ['菜单','Esc 暂停 / 返回 · H 帮助 · F 全屏']].map(([t,v])=>'<h3>'+t+'</h3><p>'+v+'</p>').join('')+button('知道了','back','gold'));bindOps()}
 function pause(){
  panel('暂停漫游','<div class="row">'+button('继续','back','gold')+button('返回首页','home')+button('环境设置','options')+'</div>'+[['games','游戏和活动','球类、水上、寻章与室内','activities'],['person','我的角色','更换装束、查看动作','character'],['map','地图与场景','地标 · 教室 · 航线','map'],['cup','餐饮与纪念品','浏览餐台或打开背包','food'],['info','操作指南','键盘与触控','controls'],['flag','关于','地图与照片来源','about']].map(([i,a,b,k])=>item(i,a,b,'data-op="'+k+'"')).join(''));ops.map=mapNow;ops.food=dining;bindOps()
@@ -3619,7 +3672,7 @@ function buildPowellRoom(){
     p.rotation.x=s*.128;
     detailPlane(o,cabinetFront,s*2.062,.416,0,1.518,.76,0,PI/2*s);
     piece(o,walnut,s*2.01,.411,0,.087,.802,1.562);
-    for(let l=-5;l<=5;l++)piece(o,honey,l*.365,.997,.305*s,.031,.181,.264)
+    for(let l=-5;l<=5;l++)piece(o,honey,l*.365,.997,.206*s,.031,.181,.048)
    }
    for(let i of [-1,1])piece(o,walnut,.68*i,1.017,0,.049,.426,1.52)
   }
@@ -4303,12 +4356,12 @@ function makeDesk(){
  piece(laptop,steel,0,.022,-.557,.166,.002,.082);
  piece(lid,steel,0,.168,0,.496,.339,.013);
  piece(lid,ink,0,.168,.007,.488,.331,.004);
- detailPlane(lid,simple(screenMap),0,.173,.011,.461,.284);
+ const monitor=detailPlane(lid,simple(screenMap),0,.173,.011,.461,.284);
  orb(lid,0x28363b,0,.327,.012,.006,.006,.002);
  const paper=lit(null,0xf2e6ca);
  piece(book,0x49594a,0,.009,-.681,.589,.014,.377);
  piece(book,paper,0,.023,-.681,.577,.026,.369);
- detailPlane(book,simple(pageMap),0,.037,-.681,.576,.366,-PI/2);
+ const writing=detailPlane(book,simple(pageMap),0,.037,-.681,.576,.366,-PI/2);
  piece(book,0x998c7d,0,.038,-.681,.002,.002,.365);
  const pen=group(book,.338,.018,-.65);pen.rotation.x=PI/2;pen.rotation.z=.12;
  cyl(pen,0x16416a,0,0,0,.018,.211,.018);cyl(pen,brass,0,-.079,0,.019,.016,.019);cyl(pen,ink,0,.111,0,.012,.025,.012);
@@ -4316,7 +4369,7 @@ function makeDesk(){
  piece(caseBox,0x182631,0,0,0,.248,.023,.261);
  detailPlane(caseBox,simple(photo('stSleeve')),0,.013,0,.225,.076,-PI/2);
  root.visible=false;
- return {root,laptop,book,screen,page,screenMap,pageMap}
+ return {root,laptop,book,monitor,writing,screen,page,screenMap,pageMap}
 }
 const readingPrompts=[
  ['建筑观察','望向阅览室中央的穹顶。','从地面到穹顶顶部约 19.2 米。','寻找拱门、木梁与八角星纹样。'],
@@ -4392,7 +4445,9 @@ function syncDesk(){
 function beginDesk(p){
  if(!p?.desk||interior?.i!==1)return;
  putAway();release();air=vy=0;
- seat.desk=true;seat.facing=p.a;seat.top=p.top;seat.originalZoom=zoom;
+ seat.point=p;saveData.desk=deskIndex(interior).bySeat.get(p).key;save();
+ $('studyLabel').textContent=deskTitle(interior,p);
+ seat.desk=true;syncPerspective();seat.facing=p.a;seat.top=p.top;seat.originalZoom=zoom;
  studyModel??=makeDesk();const o=studyModel.root;
  interior.scene.add(o);o.visible=true;o.position.set(p.x,p.top||.818,p.z);o.rotation.y=-p.a*rad;
  studyState.started=Date.now();setDeskMode(studyState.mode);
@@ -4426,7 +4481,7 @@ function writePage(){
 }
 function deskKeys(k){
  if(!seat?.desk||shot)return false;
- const use={KeyX:stand,Escape:stand,KeyT:()=>setDeskMode(studyState.mode==='laptop'?'book':'laptop'),KeyE:writePage,Enter:writePage,ArrowLeft:()=>turnPage(-1),ArrowRight:()=>turnPage(1),KeyM:floorPlan,KeyV:()=>seeCampus(),KeyH:controls};
+ const use={KeyC:flipPerspective,KeyX:stand,Escape:stand,KeyT:()=>setDeskMode(studyState.mode==='laptop'?'book':'laptop'),KeyE:writePage,Enter:writePage,ArrowLeft:()=>turnPage(-1),ArrowRight:()=>turnPage(1),KeyM:floorPlan,KeyR:chooseStudySeat,KeyV:()=>seeCampus(),KeyH:controls};
  if(use[k])use[k]();
  else if(['KeyW','KeyA','KeyS','KeyD'].includes(k)){stand();return false}
  return true
@@ -4436,7 +4491,6 @@ $('deskBook').onclick=()=>setDeskMode('book');
 $('deskPrev').onclick=()=>turnPage(-1);$('deskNext').onclick=()=>turnPage(1);
 $('deskWrite').onclick=writePage;$('deskStand').onclick=stand;
 setInterval(()=>{if(seat?.desk)$('deskTime').textContent=studyDuration()},1000)
-
 
 // Public areas only. Room locations follow the UCLA Library directory;
 // intermediate circulation and unmeasured walls are adapted to walking scale.
@@ -4466,11 +4520,11 @@ function roomVisit(r){
  }
 }
 function libraryMap(){
- panel('Powell Library · 楼层导览','<div class="row between"><span>当前：'+interior.level+'</span><button class="gold" id="pickStudy">就近自习</button></div><div id="shelves">'+Object.entries(powellStops).map(([k,[floor,name,desc,img]])=>'<button data-wing="'+k+'" aria-current="'+(interior.wing===k)+'" style="--shot:url('+texData[img]+')"><em>'+floor+'</em><b>'+name+'</b><small>'+desc+'</small></button>').join('')+'</div><div class="row"><button id="floorZoom" class="alt">本层平面</button><button id="backToQuad" class="alt">回到校园</button></div>',true);
+ panel('Powell Library · 楼层导览','<div class="row between"><span>当前：'+interior.level+'</span><button class="gold" id="pickStudy">就近自习</button></div><div id="shelves">'+Object.entries(powellStops).map(([k,[floor,name,desc,img]])=>'<button data-wing="'+k+'" aria-current="'+(interior.wing===k)+'" style="--shot:url('+texData[img]+')"><em>'+floor+'</em><b>'+name+'</b><small>'+desc+'</small></button>').join('')+'</div><div class="row"><button id="floorZoom" class="gold">平面选座</button><button id="backToQuad" class="alt">回到校园</button></div>',true);
  binds('data-wing',k=>goWing(k));
  $('backToQuad').onclick=()=>{leave();campusReturn()};
  $('pickStudy').onclick=()=>{leave();deskShortcut()};
- $('floorZoom').onclick=()=>floorPlan(true)
+ $('floorZoom').onclick=chooseStudySeat
 }
 function goWing(k,from=''){
  if(k==='out'){leave();campusReturn();return}
@@ -4495,7 +4549,7 @@ function libraryExtras(near,door){
  if(seat)extra('起身',stand,true);
  else if(near&&!near.desk)extra('坐下',()=>sitAt());
  if(!seat&&interior.books.some(p=>dist(here(),p)<2.5))extra('翻阅书架',()=>panel('西木札记',places.slice(0,8).map(p=>'<h3>'+p.name+'</h3><p>'+p.desc+'</p>').join('')));
- extra('换楼层 · M',libraryMap);if(door?.[0]!=='out')extra('出馆',campusReturn)
+ extra('选座',chooseStudySeat);extra('楼层 · M',libraryMap);if(door?.[0]!=='out')extra('出馆',campusReturn)
 }
 function powellInterior(k){
  const isHall=k==='hall',upper=k==='upper',circle=k==='dome',media=k==='media',lab=k==='lab';
@@ -4861,6 +4915,214 @@ function powellInterior(k){
  bakeDetails(root);
  return room
 }
+
+// Desk identity comes from real place in the room, not a parallel copy of the floor plan.
+const numberDesk=n=>String(n).padStart(2,'0');
+function studyZone(wing,p){
+ if(wing==='upper')return p.z<0?(p.x<0?'307 · CLICC A':'320B · CLICC B'):(p.x<0?'320 · CLICC C':'330 · 小组桌');
+ if(wing==='hall'){
+  if(Math.abs(p.x)>11)return '小组室 '+numberDesk(Math.round((p.z+11)/8)+(p.x<0?1:4));
+  return '夜间自习厅'
+ }
+ if(wing==='dome')return p.z>8?'期刊阅览区':'圆厅'
+ if(wing==='main')return p.top>.9?'独立书桌':p.z<0?'北侧长桌':'南侧长桌';
+ return wing==='lab'?'145 · 电脑区':'270 · 影音室'
+}
+function deskIndex(r){
+ if(r.arrangement)return r.arrangement;
+ const desks=r.seats.filter(p=>p.desk);
+ const tables=[];
+ for(let p of desks){
+  const z=p.z+(p.a===0?-1:1)*1.152;
+  const box=r.walls.find(([u,v,w,d])=>Math.abs(v-z)<.015&&Math.abs(u-p.x)<w&&d>.70);
+  let table=tables.find(t=>box&&t.box===box);
+  if(!table){
+   table={box,x:box?.[0]??p.x,z,zone:studyZone(r.wing,p),entries:[]};
+   tables.push(table)
+  }
+  table.entries.push(p)
+ }
+ tables.sort((a,b)=>a.z-b.z||a.x-b.x);
+ const bySeat=new Map();
+ for(const [i,t] of tables.entries()){
+  t.n=i+1;
+  t.entries.sort((a,b)=>a.z-b.z||a.x-b.x);
+  t.entries.forEach((p,k)=>bySeat.set(p,{table:t,key:r.wing+'-'+t.n+'-'+(k+1),tag:numberDesk(t.n)+' · '+String.fromCharCode(65+k)}))
+ }
+ return r.arrangement={tables,bySeat,desks}
+}
+function deskTitle(r,p){
+ const entry=deskIndex(r).bySeat.get(p);
+ return entry?entry.table.zone+'　'+entry.tag:''
+}
+function deskLanding(r,p){
+ // A remote seat change must return to the aisle on this side of the desk.
+ const normal=p.a===0?1:-1;
+ for(const depth of [.73,.57,.91,1.14,.48,.26,.05]){
+  for(let i=0;i<=22;i++){
+   const u=p.x+(i%2?-1:1)*Math.ceil(i/2)*.12,v=p.z+depth*normal;
+   if(Math.abs(u)>r.halfX-.63||Math.abs(v)>r.halfZ-.74)continue;
+   if(!r.walls.some(([a,b,w,d])=>Math.abs(u-a)<w+.035&&Math.abs(v-b)<d+.035))return [u,v]
+  }
+ }
+ return null
+}
+function chooseDesk(p){
+ const r=interior;
+ if(!r||r.i!==1||!p?.desk)return;
+ if(sheet.open)leave();
+ if(seat?.point===p)return;
+ if(seat)stand();
+ const landing=deskLanding(r,p);
+ if(landing){[x,z]=landing;yaw=p.a*rad;pitch=-.19}
+ sitAt(null,p)
+}
+function returnDesk(k){
+ if(typeof k!=='string')return false;
+ const wing=k.split('-')[0];
+ if(!Object.hasOwn(powellStops,wing)||!/^[a-z]+-\d{1,3}-[1-8]$/.test(k))return false;
+ if(interior?.wing!==wing)enterRoom(1,wing);
+ const {bySeat,desks}=deskIndex(interior);
+ const spot=desks.find(p=>bySeat.get(p).key===k);
+ if(!spot)return false;chooseDesk(spot);return true
+}
+function reserveDeskLink(){
+ if(!seat?.point)return;
+ const u=new URL(location.href);u.hash='';const release=u.searchParams.get('v');u.search='';
+ if(release)u.searchParams.set('v',release);
+ u.searchParams.set('game','study');u.searchParams.set('seat',deskIndex(interior).bySeat.get(seat.point).key);
+ panel('分享这个座位','<p id="placeCaption"></p><p>链接只包含座位位置。对方会在自己的单机校园入座，无法看到你的笔记。</p><input aria-label="座位链接" id="seatHref" readonly><div class="row"><button class="gold" id="copyChair">复制链接</button><button class="alt" id="returnChair">回到书桌</button></div>');
+ $('placeCaption').textContent=interior.level+' / '+deskTitle(interior,seat.point);
+ const field=$('seatHref');field.value=u.href;field.onclick=()=>field.select();
+ $('copyChair').onclick=async()=>{try{await navigator.clipboard.writeText(u.href);$('copyChair').textContent='已复制'}catch{field.focus();field.select();$('copyChair').textContent='已选中，请复制'}};
+ $('returnChair').onclick=leave
+}
+
+function chooseStudySeat(){
+ const r=interior;
+ if(r?.i!==1)return;
+ const {tables,bySeat,desks}=deskIndex(r);
+ const last=desks.find(p=>bySeat.get(p).key===saveData.desk);
+ let pick=seat?.point||last||desks.reduce((a,p)=>dist(a,here())<dist(p,here())?a:p);
+ const zones=[...new Set(tables.map(t=>t.zone))];
+ panel('挑一个座位','<div id="chairGrid"><div class="roomPrint"><div class="row between"><b>'+r.level+'</b><span>'+desks.length+' 席</span></div><canvas width="900" height="740" id="chairPlan" aria-label="图书馆选座平面图"></canvas><div class="chartKey"><span>我的位置</span><span>自习座</span><span>已选</span></div></div><div class="chairChoice"><div class="deskZones">'+zones.map((z,j)=>'<button zoneId="'+j+'">'+z+'</button>').join('')+'</div><div class="deskNumber"><button id="tableBack" aria-label="上一桌">‹</button><b id="tableName"></b><button id="tableForward" aria-label="下一桌">›</button></div><div id="tableSeats"></div><div id="chairInfo"></div><button class="gold" id="toSeat">入座自习</button><div class="row"><button id="seatsByFloor" class="alt">其他楼层</button>'+(last?'<button id="lastChair" class="alt">上次的座位</button>':'')+'</div></div></div>',true);
+ const cv=$('chairPlan'),q=cv.getContext('2d'),rot=r.halfZ/r.halfX>1.7;
+ const scale=Math.min(820/((rot?r.halfZ:r.halfX)*2),667/((rot?r.halfX:r.halfZ)*2));
+ const map=(u,v)=>[450+scale*(rot?v:u),370+scale*(rot?-u:v)];
+ function rect(u,v,w,d,c){
+  let [a,b]=map(u,v),dw=(rot?d:w)*scale,dh=(rot?w:d)*scale;
+  q.fillStyle=c;q.fillRect(a-dw,b-dh,2*dw,2*dh)
+ }
+ function dot(u,v,r,c){
+  q.fillStyle=c;q.beginPath();q.arc(...map(u,v),r,0,2*PI);q.fill()
+ }
+ function render(){
+  let {table:t,tag}=bySeat.get(pick);
+  q.clearRect(0,0,900,740);
+  rect(0,0,r.halfX+.22,r.halfZ+.22,'#9cb6af');rect(0,0,r.halfX,r.halfZ,'#f3eee1');
+  for(let [u,v,w,d] of r.walls)if(w>.56||d>.56)rect(u,v,w,d,'#c8b99e');
+  for(let b of tables)if(b.box)rect(b.x,b.z,b.box[2],b.box[3],b===t?'#b88438':'#90755b');
+  for(let p of desks)dot(p.x,p.z,Math.max(4,.335*scale),'#237969');
+  for(let [,,u,v]of r.doors||[['dome','',7.85,0]])rect(u,v,.644,.64,'#ce7457');
+  if(r.stairs)for(let i=0;i<14;i++)rect(r.stairs.x,r.stairs.start-i*.41,r.stairs.w/2,.124,'#859da8');
+  for(let p of t.entries)dot(p.x,p.z,Math.max(5,.428*scale),'#f0b231');
+  dot(x,z,13,'#fffeef');dot(x,z,9,'#157ac4');
+  q.lineWidth=4;q.strokeStyle='#5b3d1d';q.beginPath();q.arc(...map(pick.x,pick.z),14,0,PI*2);q.stroke();
+  $('tableName').textContent='第 '+numberDesk(t.n)+' 桌';
+  for(const b of body.querySelectorAll('[zoneId]'))b.setAttribute('aria-pressed',zones[+b.getAttribute('zoneId')]===t.zone);
+  let chairs='';
+  for(let side of [180,0]){
+   let choices=t.entries.filter(p=>p.a===side);
+   if(side===0)chairs+='<div class="deskEdge">POWELL　 /　 '+numberDesk(t.n)+'</div>';
+   if(!choices.length)continue;
+   chairs+='<div class="chairs">'+choices.map(p=>{
+    const j=t.entries.indexOf(p),name=String.fromCharCode(65+j);
+    return '<button placeId="'+j+'" aria-pressed="'+(pick===p)+'" aria-label="座位 '+name+'">'+name+'</button>'
+   }).join('')+'</div>'
+  }
+  $('tableSeats').innerHTML=chairs;
+  $('chairInfo').textContent=t.zone+'　/　'+tag+'　'+(pick.a?'朝南':'朝北');
+  buttons('placeId',j=>{pick=t.entries[j];render()});
+  $('toSeat').textContent=pick===seat?.point?'回到书桌':'入座自习 · '+tag;
+  $('tableBack').onclick=()=>change(-1);$('tableForward').onclick=()=>change(1)
+ }
+ function change(step){
+  const t=bySeat.get(pick).table,group=tables.filter(b=>b.zone===t.zone);
+  const b=group[(group.indexOf(t)+step+group.length)%group.length];
+  pick=b.entries[Math.min(b.entries.length-1,t.entries.indexOf(pick))];render()
+ }
+ cv.onclick=e=>{
+  const b=cv.getBoundingClientRect(),u=(e.clientX-b.left)*900/b.width,v=(e.clientY-b.top)*740/b.height;
+  let d=43;
+  for(let p of desks){
+   const [a,b]=map(p.x,p.z),t=Math.hypot(u-a,v-b);
+   if(t<d){d=t;pick=p}
+  }
+  render()
+ };
+ buttons('zoneId',i=>{pick=tables.find(t=>t.zone===zones[i]).entries[0];render()});
+ if(last)$('lastChair').onclick=()=>{pick=last;render()};
+ $('toSeat').onclick=()=>chooseDesk(pick);$('seatsByFloor').onclick=libraryMap;
+ render()
+}
+// Intersect the camera ray with chairs before accepting a click. Respect partition walls.
+const pickRay=new T.Raycaster();
+function chairAtPointer(e){
+ if(interior?.i!==1||shot||seat||sheet.open)return null;
+ pickRay.setFromCamera({x:2*e.clientX/innerWidth-1,y:1-2*e.clientY/innerHeight},eye);
+ const ray=pickRay.ray,hit=new T.Vector3(),box=new T.Box3();
+ let best=8.2,spot=null;
+ for(const p of deskIndex(interior).desks){
+  const s=p.a===0?1:-1;
+  for(let [a,b,d,h] of [[.53,p.z,.287,.105],[.81,p.z+.22*s,.075,.271]]){
+   box.min.set(p.x-.275,a-h,b-d);box.max.set(p.x+.275,a+h,b+d);
+   if(!ray.intersectBox(box,hit))continue;
+   const len=ray.origin.distanceTo(hit);
+   if(len<best){best=len;spot=p}
+  }
+ }
+ if(!spot)return null;
+ for(let [a,b,w,d] of interior.walls){
+  const partition=Math.max(w,d)>2.52&&Math.min(w,d)<.42;
+  if(!partition&&Math.max(w,d)<.67)continue;
+  box.min.set(a-w+.187,0,b-d+.187);box.max.set(a+w-.187,partition?4.14:.818,b+d-.187);
+  if(ray.intersectBox(box,hit)&&ray.origin.distanceTo(hit)<best-.08)return null
+ }
+ return spot
+}
+function pageTouch(e){
+ if(!seat?.desk||!studyModel)return;
+ const book=studyState.mode==='book';
+ const screen=book?studyModel.writing:studyModel.monitor;
+ pickRay.setFromCamera({x:2*e.clientX/innerWidth-1,y:1-2*e.clientY/innerHeight},eye);
+ const hit=pickRay.intersectObject(screen,false)[0]?.uv;
+ if(!hit)return setDeskMode(studyState.mode);
+ if(book){
+  if(hit.x<.1||hit.x>.942)return turnPage(hit.x<.1?-1:1)
+ }else if(hit.x<.247){
+  let row=Math.floor(((1-hit.y)*740-148)/91);
+  if(row>=0&&row<3)turnPage(row-studyState.page);
+  return
+ }
+ writePage()
+}
+let hoverAt=0;
+view.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||performance.now()-hoverAt<58)return;
+ hoverAt=performance.now();
+ if(interior?.i!==1||e.buttons||shot||seat){view.style.removeProperty('cursor');return}
+ const p=chairAtPointer(e);view.style.cursor=p?'pointer':'';
+ const tip=$('chairHint');tip.hidden=!p;
+ if(p){
+  tip.style.left=clamp(e.clientX,111,innerWidth-111)+'px';tip.style.top=clamp(e.clientY-48,12,innerHeight-82)+'px';
+  tip.textContent=deskTitle(interior,p)+'  ·  入座'
+ }
+});
+function clearChairHint(){$('chairHint').hidden=true;view.style.removeProperty('cursor')}
+view.addEventListener('pointerleave',clearChairHint);
+view.addEventListener('pointerdown',clearChairHint);
+$('deskSwap').onclick=chooseStudySeat;
+$('deskLink').onclick=reserveDeskLink;
 
 const courses=[
  [[0,70],[36,21],[17,-33],[-43,-12],[-35,62]],
@@ -5393,6 +5655,184 @@ function playPool(){
  sync();game={draw,key}
 }
 
+// A small articulated walker, in metres. The local forward direction is -Z.
+const trailCamera={avatar:null,px:0,pz:0,travel:0,reach:0,shoulder:0,visible:false};
+const coatPaint=lit(null,wardrobe[pref.avatar]),rimPaint=lit(null,0xcbc8b8);
+function makeWalker(){
+ const root=new T.Group(),hips=group(root),chest=group(hips),head=group(chest,0,.635,-.013),pack=group(chest,0,.318,.145);
+ const indigo=lit(null,0x26374b),skin=lit(null,0xaa7150),stitch=lit(null,0x102c45),hair=lit(null,0x231c1a),brass=lit(null,0xa98b51),rubber=lit(null,0x22252a),sock=lit(null,0xedeae1),sole=lit(null,0xc7c4b4);
+ const limb=(p,m,x,y,z,rt,rb,h)=>piece(p,m,x,y,z,1,1,1,new T.CylinderGeometry(rt,rb,h,18));
+ const bar=(p,m,a,b,d)=>{
+  const v=new T.Vector3(...a),q=new T.Vector3(...b).sub(v);v.addScaledVector(q,.5);
+  const rod=cyl(p,m,v.x,v.y,v.z,d,q.length(),d);
+  rod.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.normalize());return rod
+ };
+ orb(hips,indigo,0,.019,0,.36,.211,.26);
+ limb(chest,coatPaint,0,.272,0,.212,.178,.451).scale.z=.719;
+ orb(chest,coatPaint,0,.47,.014,.485,.212,.305);
+ orb(chest,coatPaint,0,.116,0,.376,.188,.281);
+ cyl(chest,stitch,0,.076,0,.384,.04,.286);
+ cyl(chest,skin,0,.578,0,.126,.136,.131);
+ orb(chest,coatPaint,0,.543,.083,.336,.152,.289);
+ orb(chest,indigo,0,.569,.11,.251,.076,.199);
+ orb(head,skin,0,.069,-.022,.208,.275,.247);
+ orb(head,hair,0,.119,.011,.227,.213,.247);
+ orb(head,hair,0,.05,.073,.192,.156,.117);
+ for(let side of [-1,1])orb(head,skin,side*.103,.039,-.009,.036,.065,.042);
+ orb(head,stitch,0,.183,0,.258,.147,.271);
+ orb(head,stitch,0,.151,-.142,.229,.02,.148);
+ piece(head,brass,0,.17,.133,.053,.017,.007);
+ // Padded daypack, shoulder straps, zipper tape and side pockets.
+ orb(pack,stitch,0,0,.023,.369,.516,.215);
+ piece(pack,indigo,0,-.05,.082,.298,.284,.112);
+ orb(pack,stitch,0,-.106,.147,.275,.178,.064);
+ piece(pack,brass,0,-.01,.15,.236,.006,.009);
+ piece(pack,brass,.083,-.024,.159,.012,.036,.009);
+ piece(pack,0xad8053,0,.106,.126,.072,.057,.014).rotation.z=PI/4;
+ for(let side of [-1,1]){
+  orb(pack,indigo,side*.167,-.088,.061,.067,.184,.126);
+  bar(pack,stitch,[.12*side,.194,-.001],[.19*side,-.086,-.059],.04);
+  bar(pack,stitch,[.11*side,.204,-.042],[.153*side,.22,-.232],.035);
+  bar(chest,stitch,[.153*side,.538,-.087],[.15*side,.19,-.089],.031)
+ }
+ const arms=[],legs=[];
+ for(let sign of [-1,1]){
+  const upper=group(chest,.229*sign,.465,0),elbow=group(upper,0,-.299,0);
+  orb(upper,coatPaint,0,-.014,0,.147,.148,.156);
+  limb(upper,coatPaint,0,-.154,0,.071,.056,.305);
+  limb(upper,0xe5c880,0,-.17,0,.071,.069,.019);
+  orb(elbow,coatPaint,0,0,0,.108,.122,.115);
+  limb(elbow,coatPaint,0,-.121,0,.06,.046,.245);
+  cyl(elbow,stitch,0,-.238,0,.098,.033,.094);
+  orb(elbow,skin,0,-.302,0,.085,.151,.084);
+  const thigh=group(hips,sign*.104,0,0),shin=group(thigh,0,-.436,0),shoe=group(shin,0,-.424,0);
+  limb(thigh,indigo,0,-.22,0,.098,.074,.446);
+  orb(shin,indigo,0,0,0,.146,.155,.155);
+  limb(shin,indigo,0,-.193,.006,.078,.055,.39);
+  cyl(shin,sock,0,-.391,0,.109,.073,.117);
+  orb(shoe,sock,0,-.01,-.056,.154,.108,.277);
+  orb(shoe,sole,0,-.047,-.06,.163,.055,.29);
+  piece(shoe,coatPaint,sign*.067,-.004,-.041,.021,.026,.112);
+  arms.push({upper,elbow,sign});legs.push({thigh,shin,shoe,sign})
+ }
+ const bike=group(root),ring=new T.TorusGeometry(.318,.026,8,44),wheel=[];
+ for(let z of [-.585,.538]){
+  const axle=group(bike,0,.351,z);
+  piece(axle,rubber,0,0,0,1,1,1,ring).rotation.y=PI/2;
+  for(let i=0;i<9;i++)bar(axle,rimPaint,[0,Math.cos(i*PI/9)*.314,Math.sin(i*PI/9)*.314],[0,-Math.cos(i*PI/9)*.314,-Math.sin(i*PI/9)*.314],.006);
+  wheel.push(axle)
+ }
+ for(let [a,b]of [[[0,.35,.535],[0,.36,0]],[[0,.35,.535],[0,.871,.124]],[[0,.36,0],[0,.947,.122]],[[0,.36,0],[0,.84,-.455]],[[0,.87,.123],[0,.84,-.455]],[[0,.35,-.584],[0,1.09,-.423]]])bar(bike,coatPaint,a,b,.047);
+ bar(bike,stitch,[-.309,1.076,-.42],[.309,1.076,-.42],.033);
+ orb(bike,stitch,0,.933,.122,.171,.086,.246);
+ const ao=canvas(80,80),c=ao.getContext('2d'),v=c.createRadialGradient(40,40,2,40,40,39);
+ v.addColorStop(0,'#0a071499');v.addColorStop(1,'#0a071400');c.fillStyle=v;c.fillRect(0,0,80,80);
+ const shade=detailPlane(root,new T.MeshBasicMaterial({map:texture(ao),transparent:true,depthWrite:false}),0,.018,0,1.25,.93,-PI/2);
+ root.traverse(o=>{if(o.isMesh&&o!==shade)o.castShadow=true});
+ return {root,hips,chest,head,pack,legs,arms,bike,wheel,shade}
+}
+
+function followEnabled(){
+ return seat?.desk?!!pref.studyView:!!pref.followCam
+}
+function flipPerspective(){
+ if(shot||gesture||trip||drone||sea||rod||sprint)return;
+ const k=seat?.desk?'studyView':'followCam';
+ pref[k]=!pref[k];save();vp();idleView='';lastPaint=-1000;trailCamera.reach=0;
+ if(seat?.desk)setDeskMode(studyState.mode);
+ syncPerspective();
+ if(!seat?.desk)notice(pref[k]?'第三人称 · C 回到第一人称':'第一人称 · C 切换视角')
+}
+function syncPerspective(){
+ $('perspective').setAttribute('aria-pressed',!!pref.followCam);
+ $('perspective').title=pref.followCam?'第一人称 C':'第三人称 C';
+ $('deskPerson').textContent=pref.studyView?'看桌面':'看自己'
+}
+function poseWalker(a,walk,cycle,sitting,dt){
+ const {hips,chest,head,pack,legs,arms,bike,wheel,shade}=a,ph=trailCamera.travel;
+ const writing=seat?.desk&&studyState.mode==='book';
+ const lean=sitting?seat?.desk?-.19:-.055:cycle?-.39:walk?-.087:-.019;
+ const still=sitting||cycle||!walk,wave=still?0:Math.sin(ph);
+ coatPaint.color.setHex(wardrobe[pref.avatar]||wardrobe[0]);
+ hips.position.set(0,sitting?(seat?.desk ? .58 : .55):cycle?1.003:.938+.028*Math.abs(wave),cycle?.105:sitting?-.019:0);
+ chest.rotation.set(lean,.072*wave,.026*wave);
+ head.rotation.x=seat?.desk?(writing?-.49:-.18):cycle?.27:.015;
+ pack.visible=!sitting;
+ bike.visible=cycle;
+ bike.scale.y=mode==='low'?.903:1;
+ for(let w of wheel)w.rotation.x=-ph;
+ for(const {thigh,shin,shoe,sign} of legs){
+  const crank=ph+sign*PI/2;
+  const up=sitting?1.403:cycle?.845+Math.sin(crank)*.456:wave*.492*sign+(air?.4:0);
+  const down=sitting?-1.503:cycle?-1.12+Math.cos(crank)*.47:-.056-Math.max(0,-Math.cos(ph)*sign)*.53*(walk?1:0);
+  thigh.rotation.x=up;shin.rotation.x=down;shoe.rotation.x=-up-down+(cycle?.19:0)
+ }
+ for(const {upper,elbow,sign} of arms){
+  upper.rotation.z=sign*(seat?.desk?-.16:cycle?.061:.092);
+  const bend=seat?.desk ? .95 : sitting?.62:cycle?1.31:.13-.413*sign*wave;
+  upper.rotation.x=bend-lean;
+  elbow.rotation.x=seat?.desk?(writing&&sign>0?.653:.607)+(seat.top-.82)*3:sitting?.23:cycle?-.314:.19+.12*Math.abs(wave);
+  elbow.rotation.z=seat?.desk?-.133*sign:0
+ }
+ shade.visible=!sitting&&!air;shade.scale.set(cycle?1.26:1.045,cycle?2.53:1.075,1)
+}
+// A collision probe travels from shoulder to lens. Use the actual walking outlines, not a second campus mesh.
+function followReach(r,x0,z0,dx,dz,baseY,rider){
+ const length=Math.hypot(dx,dz),n=Math.ceil(length/.14);
+ for(let i=1;i<=n;i++){
+  const t=i/n,u=x0+dx*t,v=z0+dz*t;
+  if(r){
+   if(Math.abs(u)>(r.halfX||16)-.42||Math.abs(v)>(r.halfZ||13)-.46)return Math.max(0,(i-2)/n);
+   if(r.walls.some(([a,b,w,d,y])=>{
+    if(Math.abs(u-a)>w+.052||Math.abs(v-b)>d+.052||Math.abs(y-baseY)>2.86)return false;
+    if(w<.51&&d<.51)return false;
+    const table=w<2.95&&d<1.09&&d>.638;
+    return !table
+   }))return Math.max(0,(i-2)/n)
+  }else if(blocked(u,v)||height(u,v)>baseY+1.08||u<west||u>east||v<north||v>south)return Math.max(0,(i-2)/n)
+ }
+ return 1
+}
+function cameraFollow(dt){
+ const c=trailCamera;
+ c.visible=false;
+ if(c.avatar)c.avatar.root.visible=false;
+ const step=Math.hypot(x-c.px,z-c.pz),walk=step>.0001&&step<1.4;
+ c.px=x;c.pz=z;
+ $('perspective').hidden=!!(seat?.desk||shot||gesture||trip||drone||sea||rod||sprint);
+ if(!followEnabled()||shot||drone||sea||gesture||rod||trip||sprint||inHome){c.reach=0;return}
+ const cycle=cycling()&&!walkingBike(),sitting=!!seat;
+ const ground=interior?floorY():height(x,z)+landingRise(x,z)+.107;
+ const a=c.avatar??=makeWalker(),o=a.root,desk=seat?.desk;
+ const angle=desk?seat.facing*rad:yaw;
+ const aim=desk?angle+clamp(wrap(yaw-angle),-1.91,1.91):yaw;
+ const back=desk?1.86:seat?2.69:interior?2.68:cycle?4.51:3.07;
+ const side=desk?1.02:interior?.23:.148;
+ let dx=-Math.sin(aim)*back+Math.cos(aim)*side,dz=Math.cos(aim)*back+Math.sin(aim)*side;
+ let room=followReach(interior,x,z,dx,dz,ground,cycle);
+ if(desk&&room<.89){
+  let bx=dx-2*Math.cos(aim)*side,bz=dz-2*Math.sin(aim)*side,r=followReach(interior,x,z,bx,bz,ground,cycle);
+  if(r>room){dx=bx;dz=bz;room=r}
+ }
+ c.reach=!c.reach||room<c.reach?room:Math.min(room,c.reach+dt*2.84);
+ const reach=c.reach;
+ if(reach*back<.83)return;
+ if(o.parent!==activeScene())activeScene().add(o);
+ o.visible=c.visible=true;o.position.set(x,ground+air,z);o.rotation.y=-angle;
+ if(walk)c.travel+=step*(cycle?2.93:4.64);
+ poseWalker(a,walk,cycle,sitting,dt);
+ const delta=desk?pitch-(studyState.mode==='book'?-1.165:seat.top>.9?-.202:-.365):pitch;
+ const rise=desk?.92:cycle?1.35:interior?.847:1.062;
+ const floor=interior?floorY(x+dx*reach,z+dz*reach):height(x+dx*reach,z+dz*reach);
+ const h=ground+air+(sitting?1.202:1.508)+reach*(rise-Math.tan(clamp(delta,-.58,.55))*back);
+ eye.position.set(x+dx*reach,Math.max(h,floor+.59),z+dz*reach);
+ const ahead=desk?.418:interior?.568:1.07;
+ eye.lookAt(x+Math.sin(angle)*ahead,ground+air+(desk?.937:sitting?1.096:1.326)+.45*delta,z-Math.cos(angle)*ahead);
+ if(hand.visible)hand.visible=false
+}
+$('perspective').onclick=$('deskPerson').onclick=flipPerspective;
+syncPerspective();
+
 function landingRise(x,z){
  let h=0;
  for(const [xc,zc,d,w,up,span] of [[5.5,-24.37,1,9.2,.87,2.04],[5.5,38.16,-1,9.2,1.305,3.06],[-171.6,47.56,-1,13.42,1.475,3.47],[97.46,-26.41,1,2.94,1.43,3.58],[103.29,39.27,-1,3.3,1.67,3.97]]){
@@ -5416,6 +5856,10 @@ view.addEventListener('pointerdown',e=>tap=[e.clientX,e.clientY]);
 view.addEventListener('pointerup',e=>{
  if(!tap||Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>6)return;
  if(shot){focusAt({x:e.clientX/innerWidth,y:e.clientY/innerHeight});return}
+ if(interior?.i===1){
+  if(seat?.desk)return pageTouch(e);
+  const p=chairAtPointer(e);if(p)chooseDesk(p);return
+ }
  if(drone||sprint||rod||interior||trip)return;
  let dir=new T.Vector3(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2,.4).unproject(eye).sub(eye.position).normalize();
  if(dir.y>-.02)return;
@@ -5444,10 +5888,11 @@ function keyboard(e){
  if(e.altKey||e.metaKey||e.ctrlKey||$('info').open)return;
  if(sheet.open){
   if(game)game.key(e);
-  if(k==='KeyM'&&$('bigmap')&&document.activeElement!==$('q'))leave();
+  if(k==='KeyM'&&($('bigmap')||$('chairGrid')||$('shelves'))&&document.activeElement!==$('q'))leave();
   return
  }
  if(e.repeat)return;
+ if(interior?.i===1)clearChairHint();
  if(deskKeys(k)){e.preventDefault();return}
  if(k==='Space')e.preventDefault();
  if(k==='KeyF')return toggleScreen();
@@ -5499,7 +5944,7 @@ function keyboard(e){
    if(k==='KeyE'&&!drone&&ctxAction)return ctxAction();
    if(k==='KeyX')return sitAt();
    if(k==='KeyR')return cycling()?fx(1120,.52,.13,1410):$('dash').click();
-   if(k==='KeyC')return ctxAction&&saveData.tour&&$('action').textContent.startsWith('收集')?ctxAction():journal();
+   if(k==='KeyC')return ctxAction&&saveData.tour&&$('action').textContent.startsWith('收集')?ctxAction():flipPerspective();
    if(k==='Space'&&!cycling()&&!air&&!drone&&!seat)vy=5.5
   }
  }
@@ -5613,14 +6058,15 @@ function frame(t){
   animatePerson(a,s,['wave','twist','up','walk'][gesture.i]);eye.rotation.x=-.22;
   if(s>6)stopAct()
  }
+ cameraFollow(dt);
  sky.position.copy(eye.position);
  me.visible=!!drone&&!shot;if(drone){me.position.set(drone.x,height(drone.x,drone.z)+.1,drone.z);me.rotation.y=-drone.yaw}
- bars.visible=mode==='bike'&&!shot&&!walkingBike()&&!sea&&!interior;pedal.visible=mode==='low'&&!shot&&!walkingBike();
+ bars.visible=!trailCamera.visible&&mode==='bike'&&!shot&&!walkingBike()&&!sea&&!interior;pedal.visible=!trailCamera.visible&&mode==='low'&&!shot&&!walkingBike();
  const half=Math.tan(eye.fov*rad*.5)*.86;
  bars.scale.setScalar(Math.min(1,eye.aspect*half*1.49));bars.position.set(0,-.7*half,-.86);
  pedal.position.set(0,-half*.69,-.82);
  for(let i=0;i<2;i++)pedal.children[i].position.z=Math.sin(clock*6+i*PI)*.14;
- if(carry){hand.visible=!shot;hand.position.set(Math.min(.28,half*eye.aspect*.52),-half*.44+Math.max(0,.26-(clock-(hand.userData.last??-3))),-.61)}
+ if(carry){hand.visible=!shot&&!trailCamera.visible;hand.position.set(Math.min(.28,half*eye.aspect*.52),-half*.44+Math.max(0,.26-(clock-(hand.userData.last??-3))),-.61)}
  if(!sea&&!interior){
   medallions.forEach((o,i)=>{if(o.visible){let p=hunts[i];o.rotation.y=Math.atan2(x-p.x,z-p.z)+.39*Math.sin(clock*2);o.position.y=height(p.x,p.z)+1.24+.105*Math.sin(clock*3.5)}});
   animatePlaces(t);
@@ -5638,13 +6084,13 @@ function frame(t){
   }
  }
  if(eye.parent!==activeScene())activeScene().add(eye);
- const viewState=interior?[interior.i,interior.wing,x,z,air,yaw,pitch,!!seat,zoom,shot,pref.light,pref.quality,view.width,view.height,carry?.[0]].join(':'):'';
+ const viewState=interior?[interior.i,interior.wing,x,z,air,yaw,pitch,trailCamera.visible,trailCamera.reach,pref.avatar,!!seat,zoom,shot,pref.light,pref.quality,view.width,view.height,carry?.[0]].join(':'):'';
  if(!interior||idleView!==viewState||t-lastPaint>1200||carry&&clock-hand.userData.last<.36){
   if(interior?.update)interior.update();
   renderer.render(activeScene(),eye);idleView=viewState;lastPaint=t
  }
  if(t-prev>100&&(!interior||t-lastPaint<135||t-prev>450)){
-  $('help').textContent=sea?(rod?'空格抛竿 / 收线　·　L 拟饵　·　J 收竿':'W 前进　·　A / D 掌舵　·　G 导航　·　C 视角　·　T 换舷　·　Z / X 调帆'):interior?.i===1?'WASD 移动　·　X 自习　·　E 通行　·　M 换楼层　·　V 实拍':interior?'WASD 移动　·　X 坐下　·　M 楼层图　·　回车出门':matchMedia('(pointer:coarse)').matches?'左侧摇杆移动 · 滑动环顾 · 点小地图选地点':'WASD 移动　·　拖动环顾　·　Shift 加速　·　空格跳跃　·　1–5 出行　·　6 活动';
+  $('help').textContent=sea?(rod?'空格抛竿 / 收线　·　L 拟饵　·　J 收竿':'W 前进　·　A / D 掌舵　·　G 导航　·　C 视角　·　T 换舷　·　Z / X 调帆'):interior?.i===1?'WASD 移动　·　点椅子自习　·　E 通行　·　M 楼层　·　C 视角　·　V 实拍':interior?'WASD 移动　·　X 坐下　·　M 楼层图　·　回车出门':matchMedia('(pointer:coarse)').matches?'左侧摇杆移动 · 滑动环顾 · 点小地图选地点':'WASD 移动　·　拖动环顾　·　Shift 加速　·　空格跳跃　·　1–5 出行　·　6 活动';
   if(!sea&&!interior)refresh();
   else{
    $('location').textContent=sea?'Marina del Rey':places[interior.i].name+' · '+(interior.level||(floorY()>4?'2F':'1F'));
@@ -5683,11 +6129,13 @@ function initial(){
  const src=new URL(location.href),q=src.searchParams;
  const i=+location.hash.slice(7)-1,mode=q.get('mode'),l=['morning','afternoon','sunset','night'].indexOf(q.get('light'));
  if(l>=0)pref.light=l;
+ if(q.get('camera')==='third'){pref.followCam=true;syncPerspective()}
  const place=places.find(p=>tidy(p.name)===tidy(q.get('start')||''));
  const vista=places.find(p=>tidy(p.name)===tidy(q.get('view')||''));
  const custom=Number(Object.keys(photoStops).find(k=>tidy(photoStops[k][0])===tidy(q.get('view')||'')));
  if(places[i])travel(i);else if(custom)walkToView(custom);else if(vista)courtView(vista.i);else if(place)travel(place.i);else visit(0);
  lighting();vp();season();questHud();save();icons();
+ if(q.get('game')==='study'&&q.has('seat')&&returnDesk(q.get('seat')))return;
  if(q.has('room')){
   const d=directory.find(p=>q.get('room').startsWith(p.name));if(d){relocate(d.x,d.z,d.a,d.b);notice(q.get('room'))}
  }else if(mode==='kayak'||mode==='sail')launch(mode);

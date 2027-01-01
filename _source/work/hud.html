@@ -5,6 +5,7 @@
 <button id="scenes" title="新场景 L"><i data-i="flag"></i>场景</button>
 <button id="atlas" title="校园地图 M"><i data-i="map"></i>地图</button>
 <button id="quests" title="校园活动 6"><i data-i="star"></i>活动</button>
+<button id="perspective" aria-label="切换第三人称" title="第三人称 C"><i data-i="person"></i></button>
 <button id="day" title="切换光照" aria-label="切换光照"><i data-i="sun"></i></button>
 <button id="about" aria-label="使用说明"><i data-i="info"></i></button>
 </div></header>
@@ -31,9 +32,10 @@
 <dialog id="sheet"><div id="sheetTop"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheetBody"></div></dialog>
 
 <div id="sprint" hidden class="glass"><b id="raceInfo">准备</b><button id="stop100">退出比赛</button></div>
+<div id="chairHint" hidden></div><div id="studyLabel"></div>
 <aside id="studyBar" aria-label="自习书桌" hidden>
  <div class="study-clock"><b>POWELL</b><time id="deskTime">00:00</time></div>
  <div class="study-switch"><button id="deskLaptop">电脑</button><button id="deskBook">笔记本</button></div>
  <div class="study-pages"><button id="deskPrev" aria-label="上一页">‹</button><span id="deskPage">01 / 03</span><button id="deskNext" aria-label="下一页">›</button></div>
- <button id="deskWrite">写笔记</button><button id="deskStand">起身</button>
+ <button id="deskWrite">写笔记</button><button id="deskPerson">看自己</button><button id="deskSwap">换座</button><button id="deskLink">分享座位</button><button id="deskStand">起身</button>
 </aside>

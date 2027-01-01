@@ -1,7 +1,7 @@
 let paper=false;
 function vp(){
  let w=innerWidth,h=innerHeight;
- eye.aspect=w/h;eye.zoom=seat?.desk?Math.min(zoom,(studyState.mode==='book'?1.54:2.32)*eye.aspect):zoom;eye.fov=clamp((interior?.i===1?72:60)/Math.sqrt(eye.aspect/1.44),56,94)+(mode==='bike'?4:0);
+ eye.aspect=w/h;eye.zoom=seat?.desk&&pref.studyView?1:seat?.desk?Math.min(zoom,(studyState.mode==='book'?1.54:2.32)*eye.aspect):zoom;eye.fov=clamp((interior?.i===1?72:60)/Math.sqrt(eye.aspect/1.44),56,94)+(mode==='bike'?4:0);
  eye.updateProjectionMatrix();
  renderer.setPixelRatio(Math.min([1,1.65,2][pref.quality],devicePixelRatio,Math.sqrt([940000,2300000,4000000][pref.quality]/(w*h))));
  renderer.setSize(w,h,false)
@@ -24,7 +24,7 @@ function cam(){
  document.querySelector('.veil').hidden=shot;marks.visible=!shot;medallions.forEach(o=>o.visible=false);if(!shot)questHud()
 }
 $('camera').onclick=$('exitCam').onclick=cam;
-$('lens').onclick=()=>{zoom=zoom===1?1.5:zoom===1.5?2:zoom<8?zoom+1:1;$('lens').textContent=zoom+'×';eye.zoom=seat?.desk?Math.min(zoom,(studyState.mode==='book'?1.54:2.32)*eye.aspect):zoom;eye.updateProjectionMatrix()};
+$('lens').onclick=()=>{zoom=zoom===1?1.5:zoom===1.5?2:zoom<8?zoom+1:1;$('lens').textContent=zoom+'×';eye.zoom=seat?.desk&&pref.studyView?1:seat?.desk?Math.min(zoom,(studyState.mode==='book'?1.54:2.32)*eye.aspect):zoom;eye.updateProjectionMatrix()};
 $('styleCam').onclick=()=>{if(!saveData.unlocked)return notice('完成西木寻章解锁蓝金相纸');paper=!paper;$('styleCam').textContent=paper?'蓝金':'原片'};
 function snap(png=false){
  if(!shot||sheet.open)return;

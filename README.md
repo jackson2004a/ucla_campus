@@ -1,12 +1,19 @@
 # ucla_campus · Westwood in autumn
 
-[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-f6f27a6a32) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-f6f27a6a32&game=study) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-f6f27a6a32&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-f6f27a6a32)
+[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-72d40f82d6) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-72d40f82d6&game=study) · [主厅 18-D](https://jackson2004a.github.io/ucla_campus/?v=powell-72d40f82d6&game=study&seat=main-18-4) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-72d40f82d6&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-72d40f82d6)
 
 ![Powell 图书馆实机画面](UCLA-Study-Views.jpg)
 
 仓库根目录的 `index.html` 是 GitHub Pages 单机版，可下载后直接打开。源码在 `_source/work/`。在 `_source/` 运行 `python3 work/game-build.py` 可以生成同版本离线文件；网页版另有图标、分享信息与版本标记。
 
 用支持 WebGL 2 的桌面浏览器打开 UCLA-Walk.html。离线单机、无需账号。可两人使用一台设备轮流玩部分活动。浏览器保存护照、金币、背包、衣橱、寻章和最佳成绩；隐私窗口、文件路径变化或清除浏览器数据可能影响存档。
+
+## 第三人称、选座与座位链接
+
+- 在校园、馆内或自行车上，按 **C** 或点右上角的角色图标切换镜头；如果后方空间不够，镜头会临时收近。寻章时站在徽章旁，C 仍优先收集。
+- 在 Powell 直接点椅子，或点「选座」从平面图挑区域、桌号和座位。坐下后按 **C** 或点「看自己」查看动作；「看桌面」回到近景。点电脑左侧页签翻页，点正文写笔记。
+- 「分享座位」生成当前位置的单机链接，打开后在同一张椅子入座。链接不传递笔记、角色和进度。示例：`?game=study&seat=main-18-4`。座号为游戏编号。
+- `game-seating.js` 根据实体桌椅生成座位图，`game-follow.js` 控制人物、镜头和遮挡。
 
 ## 先去 Powell 自习
 

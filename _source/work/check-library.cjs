@@ -4,7 +4,7 @@ const html=fs.readFileSync('outputs/UCLA-Walk.html','utf8');
 const T={};new Function('exports','module',html.split('<script>')[1].split('</script>')[0])(T,{exports:T});
 const code=html.split('<script>').at(-1).split('</script>')[0];
 const part=(a,b)=>code.slice(code.indexOf(a),code.indexOf(b,code.indexOf(a)+a.length));
-const lib=part('const uniBox=','const hand=')+fs.readFileSync('work/game-powell.js','utf8')+fs.readFileSync('work/game-floors.js','utf8')+part('function floorY','function campusReturn');
+const lib=part('const uniBox=','const hand=')+fs.readFileSync('work/game-powell.js','utf8')+fs.readFileSync('work/game-floors.js','utf8')+fs.readFileSync('work/game-seating.js','utf8').split('const pickRay=')[0]+part('function floorY','function campusReturn');
 const textures=new Set(Object.keys(JSON.parse(part('const texData=','const loaded=').split('texData=')[1].trim().slice(0,-1))));
 const noop=()=>{},ctx=new Proxy({createLinearGradient:()=>ctx,createRadialGradient:()=>ctx},{get:(o,k)=>o[k]||noop});
 const canvas=(w,h)=>({width:w,height:h,getContext:()=>ctx});
@@ -17,11 +17,11 @@ let x,z,interior,seat;
 return k=>{
  interior=k==='main'?buildPowellRoom():powellInterior(k);
  interior.update();
- return {r:interior,entrances:powellDeskRooms.filter(r=>r[0]===k&&r.length>3),go:(a,b,u,v)=>{x=a;z=b;roomStep(u,v);return x===u&&z===v},door:(u,v)=>{x=u;z=v;return libraryDoor()?.[0]},floorY}
+ return {r:interior,deskIndex,deskLanding,entrances:powellDeskRooms.filter(r=>r[0]===k&&r.length>3),go:(a,b,u,v)=>{x=a;z=b;roomStep(u,v);return x===u&&z===v},door:(u,v)=>{x=u;z=v;return libraryDoor()?.[0]},floorY}
 }`)(T,canvas,photo);
 let total=0;
 for(let k of ['hall','lab','dome','main','media','upper']){
- const {r,go,door,floorY,entrances}=build(k),[a,b]=r.spawn;
+ const {r,go,door,floorY,deskIndex,deskLanding,entrances}=build(k),[a,b]=r.spawn;
  const desk=r.seats.filter(p=>p.desk);
  total+=desk.length;
  assert(go(a,b,a,b),'Blocked spawn in '+k);
@@ -41,7 +41,13 @@ for(let k of ['hall','lab','dome','main','media','upper']){
   assert(go(u,v,u,v),'Blocked arrival for Powell '+number);
   assert(visited.has(Math.round((u-a)*5)+1024*Math.round((v-b)*5)),'No route to '+number)
  }
+ const {tables,bySeat}=deskIndex(r);
+ assert.equal(new Set([...bySeat.values()].map(e=>e.key)).size,desk.length);
+ for(let t of tables)assert(t.box&&t.entries.length<=8,k+' orphan desk '+t.n);
  for(let p of desk){
+  const aisle=deskLanding(r,p);
+  assert(aisle&&go(...aisle,...aisle),'Blocked exit next to '+bySeat.get(p).key);
+  assert(q.some(([i,j])=>Math.hypot(a+i/5-aisle[0],b+j/5-aisle[1])<.275),'Isolated arrival '+bySeat.get(p).key);
   for(let dx=-8;dx<=8;dx++)for(let dz=-8;dz<=8;dz++){
    let x=Math.round((p.x-a)*5)+dx,z=Math.round((p.z-b)*5)+dz;
    if(!visited.has(x+z*1024))continue;

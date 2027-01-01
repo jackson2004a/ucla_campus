@@ -21,6 +21,10 @@ view.addEventListener('pointerdown',e=>tap=[e.clientX,e.clientY]);
 view.addEventListener('pointerup',e=>{
  if(!tap||Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>6)return;
  if(shot){focusAt({x:e.clientX/innerWidth,y:e.clientY/innerHeight});return}
+ if(interior?.i===1){
+  if(seat?.desk)return pageTouch(e);
+  const p=chairAtPointer(e);if(p)chooseDesk(p);return
+ }
  if(drone||sprint||rod||interior||trip)return;
  let dir=new T.Vector3(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2,.4).unproject(eye).sub(eye.position).normalize();
  if(dir.y>-.02)return;
@@ -49,10 +53,11 @@ function keyboard(e){
  if(e.altKey||e.metaKey||e.ctrlKey||$('info').open)return;
  if(sheet.open){
   if(game)game.key(e);
-  if(k==='KeyM'&&$('bigmap')&&document.activeElement!==$('q'))leave();
+  if(k==='KeyM'&&($('bigmap')||$('chairGrid')||$('shelves'))&&document.activeElement!==$('q'))leave();
   return
  }
  if(e.repeat)return;
+ if(interior?.i===1)clearChairHint();
  if(deskKeys(k)){e.preventDefault();return}
  if(k==='Space')e.preventDefault();
  if(k==='KeyF')return toggleScreen();
@@ -104,7 +109,7 @@ function keyboard(e){
    if(k==='KeyE'&&!drone&&ctxAction)return ctxAction();
    if(k==='KeyX')return sitAt();
    if(k==='KeyR')return cycling()?fx(1120,.52,.13,1410):$('dash').click();
-   if(k==='KeyC')return ctxAction&&saveData.tour&&$('action').textContent.startsWith('收集')?ctxAction():journal();
+   if(k==='KeyC')return ctxAction&&saveData.tour&&$('action').textContent.startsWith('收集')?ctxAction():flipPerspective();
    if(k==='Space'&&!cycling()&&!air&&!drone&&!seat)vy=5.5
   }
  }
@@ -218,14 +223,15 @@ function frame(t){
   animatePerson(a,s,['wave','twist','up','walk'][gesture.i]);eye.rotation.x=-.22;
   if(s>6)stopAct()
  }
+ cameraFollow(dt);
  sky.position.copy(eye.position);
  me.visible=!!drone&&!shot;if(drone){me.position.set(drone.x,height(drone.x,drone.z)+.1,drone.z);me.rotation.y=-drone.yaw}
- bars.visible=mode==='bike'&&!shot&&!walkingBike()&&!sea&&!interior;pedal.visible=mode==='low'&&!shot&&!walkingBike();
+ bars.visible=!trailCamera.visible&&mode==='bike'&&!shot&&!walkingBike()&&!sea&&!interior;pedal.visible=!trailCamera.visible&&mode==='low'&&!shot&&!walkingBike();
  const half=Math.tan(eye.fov*rad*.5)*.86;
  bars.scale.setScalar(Math.min(1,eye.aspect*half*1.49));bars.position.set(0,-.7*half,-.86);
  pedal.position.set(0,-half*.69,-.82);
  for(let i=0;i<2;i++)pedal.children[i].position.z=Math.sin(clock*6+i*PI)*.14;
- if(carry){hand.visible=!shot;hand.position.set(Math.min(.28,half*eye.aspect*.52),-half*.44+Math.max(0,.26-(clock-(hand.userData.last??-3))),-.61)}
+ if(carry){hand.visible=!shot&&!trailCamera.visible;hand.position.set(Math.min(.28,half*eye.aspect*.52),-half*.44+Math.max(0,.26-(clock-(hand.userData.last??-3))),-.61)}
  if(!sea&&!interior){
   medallions.forEach((o,i)=>{if(o.visible){let p=hunts[i];o.rotation.y=Math.atan2(x-p.x,z-p.z)+.39*Math.sin(clock*2);o.position.y=height(p.x,p.z)+1.24+.105*Math.sin(clock*3.5)}});
   animatePlaces(t);
@@ -243,13 +249,13 @@ function frame(t){
   }
  }
  if(eye.parent!==activeScene())activeScene().add(eye);
- const viewState=interior?[interior.i,interior.wing,x,z,air,yaw,pitch,!!seat,zoom,shot,pref.light,pref.quality,view.width,view.height,carry?.[0]].join(':'):'';
+ const viewState=interior?[interior.i,interior.wing,x,z,air,yaw,pitch,trailCamera.visible,trailCamera.reach,pref.avatar,!!seat,zoom,shot,pref.light,pref.quality,view.width,view.height,carry?.[0]].join(':'):'';
  if(!interior||idleView!==viewState||t-lastPaint>1200||carry&&clock-hand.userData.last<.36){
   if(interior?.update)interior.update();
   renderer.render(activeScene(),eye);idleView=viewState;lastPaint=t
  }
  if(t-prev>100&&(!interior||t-lastPaint<135||t-prev>450)){
-  $('help').textContent=sea?(rod?'空格抛竿 / 收线　·　L 拟饵　·　J 收竿':'W 前进　·　A / D 掌舵　·　G 导航　·　C 视角　·　T 换舷　·　Z / X 调帆'):interior?.i===1?'WASD 移动　·　X 自习　·　E 通行　·　M 换楼层　·　V 实拍':interior?'WASD 移动　·　X 坐下　·　M 楼层图　·　回车出门':matchMedia('(pointer:coarse)').matches?'左侧摇杆移动 · 滑动环顾 · 点小地图选地点':'WASD 移动　·　拖动环顾　·　Shift 加速　·　空格跳跃　·　1–5 出行　·　6 活动';
+  $('help').textContent=sea?(rod?'空格抛竿 / 收线　·　L 拟饵　·　J 收竿':'W 前进　·　A / D 掌舵　·　G 导航　·　C 视角　·　T 换舷　·　Z / X 调帆'):interior?.i===1?'WASD 移动　·　点椅子自习　·　E 通行　·　M 楼层　·　C 视角　·　V 实拍':interior?'WASD 移动　·　X 坐下　·　M 楼层图　·　回车出门':matchMedia('(pointer:coarse)').matches?'左侧摇杆移动 · 滑动环顾 · 点小地图选地点':'WASD 移动　·　拖动环顾　·　Shift 加速　·　空格跳跃　·　1–5 出行　·　6 活动';
   if(!sea&&!interior)refresh();
   else{
    $('location').textContent=sea?'Marina del Rey':places[interior.i].name+' · '+(interior.level||(floorY()>4?'2F':'1F'));
@@ -288,11 +294,13 @@ function initial(){
  const src=new URL(location.href),q=src.searchParams;
  const i=+location.hash.slice(7)-1,mode=q.get('mode'),l=['morning','afternoon','sunset','night'].indexOf(q.get('light'));
  if(l>=0)pref.light=l;
+ if(q.get('camera')==='third'){pref.followCam=true;syncPerspective()}
  const place=places.find(p=>tidy(p.name)===tidy(q.get('start')||''));
  const vista=places.find(p=>tidy(p.name)===tidy(q.get('view')||''));
  const custom=Number(Object.keys(photoStops).find(k=>tidy(photoStops[k][0])===tidy(q.get('view')||'')));
  if(places[i])travel(i);else if(custom)walkToView(custom);else if(vista)courtView(vista.i);else if(place)travel(place.i);else visit(0);
  lighting();vp();season();questHud();save();icons();
+ if(q.get('game')==='study'&&q.has('seat')&&returnDesk(q.get('seat')))return;
  if(q.has('room')){
   const d=directory.find(p=>q.get('room').startsWith(p.name));if(d){relocate(d.x,d.z,d.a,d.b);notice(q.get('room'))}
  }else if(mode==='kayak'||mode==='sail')launch(mode);

@@ -26,11 +26,11 @@ function roomVisit(r){
  }
 }
 function libraryMap(){
- panel('Powell Library · 楼层导览','<div class="row between"><span>当前：'+interior.level+'</span><button class="gold" id="pickStudy">就近自习</button></div><div id="shelves">'+Object.entries(powellStops).map(([k,[floor,name,desc,img]])=>'<button data-wing="'+k+'" aria-current="'+(interior.wing===k)+'" style="--shot:url('+texData[img]+')"><em>'+floor+'</em><b>'+name+'</b><small>'+desc+'</small></button>').join('')+'</div><div class="row"><button id="floorZoom" class="alt">本层平面</button><button id="backToQuad" class="alt">回到校园</button></div>',true);
+ panel('Powell Library · 楼层导览','<div class="row between"><span>当前：'+interior.level+'</span><button class="gold" id="pickStudy">就近自习</button></div><div id="shelves">'+Object.entries(powellStops).map(([k,[floor,name,desc,img]])=>'<button data-wing="'+k+'" aria-current="'+(interior.wing===k)+'" style="--shot:url('+texData[img]+')"><em>'+floor+'</em><b>'+name+'</b><small>'+desc+'</small></button>').join('')+'</div><div class="row"><button id="floorZoom" class="gold">平面选座</button><button id="backToQuad" class="alt">回到校园</button></div>',true);
  binds('data-wing',k=>goWing(k));
  $('backToQuad').onclick=()=>{leave();campusReturn()};
  $('pickStudy').onclick=()=>{leave();deskShortcut()};
- $('floorZoom').onclick=()=>floorPlan(true)
+ $('floorZoom').onclick=chooseStudySeat
 }
 function goWing(k,from=''){
  if(k==='out'){leave();campusReturn();return}
@@ -55,7 +55,7 @@ function libraryExtras(near,door){
  if(seat)extra('起身',stand,true);
  else if(near&&!near.desk)extra('坐下',()=>sitAt());
  if(!seat&&interior.books.some(p=>dist(here(),p)<2.5))extra('翻阅书架',()=>panel('西木札记',places.slice(0,8).map(p=>'<h3>'+p.name+'</h3><p>'+p.desc+'</p>').join('')));
- extra('换楼层 · M',libraryMap);if(door?.[0]!=='out')extra('出馆',campusReturn)
+ extra('选座',chooseStudySeat);extra('楼层 · M',libraryMap);if(door?.[0]!=='out')extra('出馆',campusReturn)
 }
 function powellInterior(k){
  const isHall=k==='hall',upper=k==='upper',circle=k==='dome',media=k==='media',lab=k==='lab';

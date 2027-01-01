@@ -320,7 +320,7 @@ function buildPowellRoom(){
     p.rotation.x=s*.128;
     detailPlane(o,cabinetFront,s*2.062,.416,0,1.518,.76,0,PI/2*s);
     piece(o,walnut,s*2.01,.411,0,.087,.802,1.562);
-    for(let l=-5;l<=5;l++)piece(o,honey,l*.365,.997,.305*s,.031,.181,.264)
+    for(let l=-5;l<=5;l++)piece(o,honey,l*.365,.997,.206*s,.031,.181,.048)
    }
    for(let i of [-1,1])piece(o,walnut,.68*i,1.017,0,.049,.426,1.52)
   }
