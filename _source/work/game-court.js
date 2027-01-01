@@ -289,6 +289,11 @@ function dicksonCourt(){
  dd.steps(0,8.59,5,.71);
 
 
+ // Daytime paving in front of Powell, taken from the unobstructed center strip.
+ const walkNorth=simple(photo('stPowTile',3,4));
+ const ptile=(x,z)=>[x,height(x,z)+.128,z];
+ const pa=ptile(1.04,18.21),pb=ptile(1.04,35.18),pc=ptile(10.21,35.18),pd=ptile(10.21,18.21);
+ tri(walkNorth,pa,pb,pc,[0,0,0,1,1,1]);tri(walkNorth,pc,pd,pa,[1,1,1,0,0,0]);
  // Low masonry, two hedges cut back from each stair, and the tiled thresholds.
  const gardens=(front,x,z,dir,width,u,stair,h)=>{
   front.wall('pwBase',0,.08,.203,width,h-.07,Math.round(width/.91),1,0xb8ada0);

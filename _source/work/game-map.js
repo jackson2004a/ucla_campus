@@ -1,7 +1,10 @@
-const base=canvas(2040,2400),g=base.getContext('2d'),X=x=>(690+x)*2,Z=z=>(380+z)*2;
-const panels=[['中心',-68,49,497],['运动区',-467,139,534],['北区',54,-187,550],['南区',25,330,640],['植物园',124,678,396],['全景',-181,220,1550]];
+const base=canvas(2560,2860),g=base.getContext('2d'),X=x=>(820+x)*2,Z=z=>(510+z)*2;
+const panels=[['中心',-68,49,497],['运动区',-467,139,534],['北区',54,-187,550],['南区',-57,365,751],['植物园',74,703,530],['全景',-183,202,1840],['艺术区',160,-337,420],['宿舍区',-627,116,709],['东区',264,38,518]];
 function region(p){
- if(p.x<-282)return 1;
+ if(p.x<-613)return 7;
+ if(p.x>268&&p.z<245)return 8;
+ if(p.z<-319&&p.x>0)return 6;
+ if(p.x<-282&&p.z<249)return 1;
  if(p.z>548)return 4;
  if(p.z<-102||p.i===29)return 2;
  if(p.z>204||p.x>117)return 3;
@@ -98,6 +101,6 @@ function passport(){
 $('atlas').onclick=$('radar').onclick=()=>openMap();$('passport').onclick=passport;
 function stamp(p){
  if(checks(p.i)||drone)return;
- saveData.visits.push(p.i);saveData.coins+=5;save();notice(saveData.visits.length===places.length?'校园护照已集齐 · 32 / 32':'打卡 '+p.name+'　+5 金币')
+ saveData.visits.push(p.i);saveData.coins+=5;save();notice(saveData.visits.length===places.length?'校园护照已集齐 · '+places.length+' / '+places.length:'打卡 '+p.name+'　+5 金币')
 }
 

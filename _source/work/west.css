@@ -58,3 +58,53 @@
 .sitePhoto{display:block;width:100%;max-height:66vh;object-fit:contain;margin-bottom:9px;border-radius:10px}
 @media(max-width:850px){#compareReal{position:fixed;right:21px;top:145px}}
 @media(max-width:650px){#compareReal{position:static;margin-top:5px;height:27px;font-size:11px;padding:0 9px}#guide:not([hidden]){top:141px}#challenge{top:208px}}
+
+#studyBar:not([hidden]){position:fixed;z-index:24;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:9px 12px;color:#fbf2dd;background:#142431f2;border:1px solid #e4cf9f47;box-shadow:0 9px 32px #0b142754;backdrop-filter:blur(18px);border-radius:19px}
+#studyBar button{background:transparent;color:inherit;font:600 14px system-ui;padding:12px;border-radius:11px;line-height:1.15}
+#studyBar button:hover{background:#ffffff24}
+#studyBar button[aria-pressed=true]{color:#162c3b;background:#efe7d7}
+#studyBar #deskWrite{color:#132d45;background:#ffda75}
+.study-switch,.study-pages{display:flex;align-items:center;background:#ffffff0b;border-radius:13px;padding:2px}
+.study-clock{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:0 10px 0 4px}
+.study-clock b{font:600 10px Georgia;letter-spacing:1.8px;color:#f7d88b}
+#deskTime,#deskPage{font:500 14px ui-monospace,monospace}
+#studyBar .study-pages button{font-size:21px;padding:7px 12px}
+body.studying :is(#contextBar,#utility,#bearing,#dock,#action,#help,#joystick,#guide,#radar,#challenge,#modeInfo,#tagLayer,#notice,#passport){display:none!important}
+body.studying #hud header{opacity:.88}
+.writing textarea{display:block;width:100%;max-height:50vh;margin:16px 0;padding:18px 20px;border:1px solid #d6cab4;line-height:1.8;border-radius:9px;background:#fffaed;color:#1b3546;font:17px/1.9 system-ui;resize:vertical;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+.writing small{color:#416079}
+#shelves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:13px;margin:16px 0}
+#shelves button{text-align:left;display:flex;flex-direction:column;justify-content:end;padding:16px;border-radius:13px;color:white;min-height:144px;background:linear-gradient(transparent 6%,#0a1f31bd 58%,#071d2e),var(--shot) center/cover}
+#shelves button[aria-current=true]{box-shadow:inset 0 0 0 3px #ffce63}
+#shelves b{font-size:18px}#shelves small{color:#faf4e2;margin:3px 0 0;font-size:12px;white-space:normal}
+#shelves em{margin:0 0 auto;font:bold 12px ui-monospace,monospace;border-radius:5px;padding:5px 9px;background:#142636db;color:#ffe19b}
+@media(max-width:610px){
+ #studyBar:not([hidden]){flex-wrap:wrap;width:max-content;max-width:94vw;gap:4px;padding:7px;bottom:max(14px,env(safe-area-inset-bottom))}
+ #studyBar button{font-size:13px;padding:10px 9px}.study-clock{padding:0 4px}.study-clock b{font-size:9px}#deskPage{font-size:11px}
+ #studyBar .study-pages button{padding:5px 10px}#shelves{grid-template-columns:repeat(2,1fr)}#shelves button{min-height:136px;padding:11px}#shelves b{font-size:15px}
+}
+
+
+body.powell :is(#dock,#passport,#bearing,#utility,#challenge){display:none!important}
+body.powell #contextBar{bottom:max(52px,env(safe-area-inset-bottom));gap:7px;padding:7px;background:#162634c9;border:1px solid #fff2;border-radius:28px;backdrop-filter:blur(14px)}
+body.powell #location{font-size:clamp(17px,2.12vw,30px);letter-spacing:-.025em}
+body.powell #hud header .name{background:linear-gradient(110deg,#0c1723b3,transparent);padding:12px 24px 12px 15px;margin:-10px;border-radius:12px;max-width:min(60vw,610px)}
+body.powell #hud header .name>b{color:#f3dfb7}
+body.powell #notice{bottom:124px}
+body.powell #radar{width:117px;height:117px;bottom:34px}
+body.studying #hud header .name{max-width:250px;margin:-10px;padding:12px 15px}
+body.studying #location{font:500 14px/1.5 system-ui;letter-spacing:0;margin:3px 0}
+body.studying :is(.actions,#compareReal,footer){display:none!important}
+body.studying #studyBar:not([hidden]){box-shadow:0 6px 19px #0c151b42}
+@media(max-width:830px){
+ body.powell #hud header .name{max-width:52vw;padding-right:5px;margin:-5px}
+ body.powell #location{font-size:15px;line-height:1.18}
+ body.powell #contextBar{bottom:max(12px,env(safe-area-inset-bottom));padding:4px;gap:3px}
+ body.powell #contextBar button{font-size:12px;padding:9px}
+ body.powell #help,body.studying #hud header{display:none}
+ body.powell #radar{display:none}
+}
+@media(max-height:490px){
+ body.studying #studyBar:not([hidden]){bottom:6px;transform:translateX(-50%) scale(.82)}
+ body.studying #hud header{display:none}
+}

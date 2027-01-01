@@ -1,11 +1,41 @@
 # ucla_campus · Westwood in autumn
 
-[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=campus65-326f026a69) · [Powell Library](https://jackson2004a.github.io/ucla_campus/?v=campus65-326f026a69&view=PowellLibrary) · [研究图书馆夜景](https://jackson2004a.github.io/ucla_campus/?v=campus65-326f026a69&view=YoungLibraryEntrance&light=night) · [建筑取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html)
+[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-f6f27a6a32) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-f6f27a6a32&game=study) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-f6f27a6a32&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-f6f27a6a32)
 
-仓库根目录的 `index.html` 是 GitHub Pages 单机版，可下载后直接打开。源码在 `_source/work/`。在 `_source/` 运行 `python3 work/game-build.py` 可以构建同版本的离线文件；线上版本多了网站图标、分享信息和版本标记。
+![Powell 图书馆实机画面](UCLA-Study-Views.jpg)
 
+仓库根目录的 `index.html` 是 GitHub Pages 单机版，可下载后直接打开。源码在 `_source/work/`。在 `_source/` 运行 `python3 work/game-build.py` 可以生成同版本离线文件；网页版另有图标、分享信息与版本标记。
 
 用支持 WebGL 2 的桌面浏览器打开 UCLA-Walk.html。离线单机、无需账号。可两人使用一台设备轮流玩部分活动。浏览器保存护照、金币、背包、衣橱、寻章和最佳成绩；隐私窗口、文件路径变化或清除浏览器数据可能影响存档。
+
+## 先去 Powell 自习
+
+首页点 **图书馆自习** 直接坐到二层长桌。也可以从户外走到 Powell 的北门按 **E** 进入一层。走到桌椅旁按 **X** 坐下，或点「就近自习」；再次按 X、Esc 或直接走动就能起身。专注时间只累计当前游戏内坐在自习桌前的时间。
+
+| 按键 | 在馆内做什么 |
+| --- | --- |
+| M | 楼层导览，选择房间或查看本层平面 |
+| E / Enter | 靠近门、到楼梯平台时通行；坐下后打开笔记 |
+| T | 切换笔记本电脑与纸质笔记本 |
+| ← / → | 上一页 / 下一页（自习时） |
+| V | 对照实地照片与拍摄来源 |
+
+电脑和纸质本共享三页笔记，每页可写 420 个字符。输入时自动保存在当前设备的同一浏览器、同一站点或本地文件下；不会上传。临时窗口或浏览器限制可能导致本次关闭后不保留，以编辑框中的提示为准。
+
+| 楼层 | 可以探索的空间 | 直达参数 |
+| --- | --- | --- |
+| 1F | Night Powell、6 间小组室，CLICC 145 电脑与设备区 | `?game=library&wing=hall` 或 `lab` |
+| 2F | 主阅览室、圆厅与 Rose Gilbert 期刊区、270 影音室 | `?game=library&wing=main`、`dome` 或 `media` |
+| 3F | 307、320B、320、330，单人桌、双人桌与小组桌 | `?game=library&wing=upper` |
+
+在外面按 **M** 搜索「Powell 307」「Powell 330」「圆厅」等，点击「进入」即可到达。
+
+453 个可用座位是游戏内数量。三层教室按 25、26、32、28 席布置。一层与二层桌数、部分位置、楼梯转场、通道尺寸和摆设为步行体验调整。按馆方公布的读者空间取舍，未制作员工区、设备间或其他未证实的楼层。
+
+- 楼层用途来自 [Powell Library](https://www.library.ucla.edu/visit/locations/powell-library/)、[CLICC 教室配置](https://www.library.ucla.edu/help/services-resources/clicc-classrooms/)、[CLICC 服务](https://www.library.ucla.edu/about/programs/campus-library-instructional-computing-commons-clicc/)和[影音室 270](https://www.library.ucla.edu/help/services-resources/instructional-media-lab/)。二层圆厅按馆方建筑指南的 45 英尺与 28 个高窗建模。
+- 室内原片和实际裁片见附带的取材册。室内图与设备部分来源：[夜间自习厅与小组室](https://facilities.ucla.edu/sites/default/files/media/images/powell%20stairway.jpg)、[圆厅 · 高窗、星饰与吊灯](https://static.library.ucla.edu/craftassetsprod/images/_fullscreen/powell-ceiling.jpg)、[主阅览室 · 绿色自习桌](https://static.library.ucla.edu/craftassetsprod/images/_fullscreen/For-Hub-Powell-2504162025_04_17_UCLA_Library_resized.jpg)、[270 · 影音室](https://static.library.ucla.edu/craftassetsprod/images/_fullscreen/COM_IMCS-hero.jpg)、[307 · CLICC 教室 A](https://static.library.ucla.edu/craftassetsprod/images/_fullscreen/CLICC-Classroom-A-photo-by-Kelly-Ma.jpg)、[CLICC · 设备](https://static.library.ucla.edu/craftassetsprod/images/_fullscreen/CLICC-Laptop-on-Desk.jpg)、[145 · CLICC 服务](https://static.library.ucla.edu/craftassetsprod/images/_fullscreen/CLICC-250417UCLA_Library444_resized.jpg)、[影音设备](https://static.library.ucla.edu/craftassetsprod/FTVA/_fullscreen/2504162025_04_17_UCLA_Library_postprocessed407.jpg)、[楼梯砖带](https://facilities.ucla.edu/sites/default/files/media/images/powell%20stairs.jpg)、[设备架](https://static.library.ucla.edu/craftassetsprod/FTVA/2504162025_04_17_UCLA_Library_postprocessed432.png)。摄影版权归原作者及机构；桌面的文字界面为游戏制作。
+- 庭院取材还包括 [Powell 正面](https://static.library.ucla.edu/craftassetsprod/images/_fullscreen/UCLA-POWELL-LIBRARY_Colins-Lozada-_-Moore-Ruble-Yudell.png) 与 [Royce 柱廊](https://static.library.ucla.edu/craftassetsprod/images/_fullscreen/Powell-from-Royce.jpg)。高分辨率或近期实拍优先，资料时间不详的不会按下载时间标注。
+- 新增艺术区、东区、宿舍区分图，共 40 站。地图边界由 969 × 1,153 米扩至 1,206 × 1,370 米，约增 48%，这是矩形范围而非新增建筑面积。原有打卡编号不变。
 
 ## 从图书馆看中央庭院
 
@@ -13,8 +43,8 @@
 
 - Powell 门楼、窗洞、花窗、两翼、八角塔及后侧屋顶，取材于 [Hon Hoang · 2026 年 6 月 15 日](https://assets.alumni.ucla.edu/2026-site/uploads/2026/07/ZHH_5995-HDR.jpg) 和 [UCLA Social Sciences · 斜航拍](https://socialsciences.ucla.edu/wp-content/uploads/2025/07/DicksonPlazaaerial_hero.jpg)。[Royce 侧景](https://humanities.ucla.edu/wp-content/uploads/2015/09/2024-04-UCLA-lawn-and-Royce-Hall-for-web.jpg) 的 EXIF 日期为 2024 年 4 月 2 日，正面保留 UCOP 2018 年照片，并叠加 UCLA Humanities 和 UCLA Alumni 发布的拱廊和塔楼照片。
 - [Haines](https://anthro.ucla.edu/wp-content/uploads/2025/03/haines-scaled.jpg) 和 [Kaplan](https://humanities.ucla.edu/wp-content/uploads/2023/10/2023-10-Kaplan-Hall-by-Sean-Brenner-scaled-1.jpg) 依据各自的外景照分段建模。其他照片来自 UCLA 各学院、UCLA Recreation、ASUCLA、UCLA Capital Programs 等。IPAM 新图摄影：Terence Tao。文件名或网页上传月份不等于实拍时间。
-- 地图包含 265 个地面轮廓（245 个地图记录和一栋按航片补绘的楼），含 112 个未命名轮廓及校界附近建筑。屋顶映射 [USDA NAIP 2024-05-06 原图](https://planetarycomputer.microsoft.com/dataset/naip)，影像编号 `ca_m_3411861_nw_11_060_20240506`；部分坡顶在航片底面上另建，使用实拍瓦片。航片会有树冠、阴影和高楼视差，未做激光扫描。
-- 80 栋有对应楼宇的地面照片局部，包含门窗、正立面、侧墙或入口；另 166 个轮廓用 UCLA 其他建筑的实拍材质补面。并非逐面测绘，旧照、日期未核实的资料和共用材质均见 `UCLA-Photo-Sources.csv`。同目录的独立 `UCLA-Photo-Atlas.html` 可离线检索航片位置和墙面示例，访问原图链接需要联网。
+- 地图包含 246 个地面轮廓（245 个地图记录和一栋按航片补绘的楼），含 112 个未命名轮廓及校界附近建筑。屋顶映射 [USDA NAIP 2024-05-06 原图](https://planetarycomputer.microsoft.com/dataset/naip)，影像编号 `ca_m_3411861_nw_11_060_20240506`；部分坡顶在航片底面上另建，使用实拍瓦片。航片会有树冠、阴影和高楼视差，未做激光扫描。
+- 83 栋有对应楼宇的地面照片局部，包含门窗、正立面、侧墙或入口；另 163 个轮廓用 UCLA 其他建筑的实拍材质补面。并非逐面测绘，旧照、日期未核实的资料和共用材质均见 `UCLA-Photo-Sources.csv`。同目录的独立 `UCLA-Photo-Atlas.html` 可离线检索航片位置和墙面示例，访问原图链接需要联网。
 - 主要文件：`work/game-exterior.js` 负责楼顶地理投影和通用墙体，`work/game-court.js` 负责现场特征和细节；`work/campus-profiles.json` 对应每个轮廓的墙面材质及重复间距，`work/campus.json` 是离线实拍贴图。
 
 ### 从西侧看图书馆
@@ -32,25 +62,25 @@
 
 ### 物理楼、夜景和新增外墙
 
-- L 能直接切到 65 个地面视角。标有「建筑」的 33 个取景位不增加护照数量，32 个原有打卡目标、室内存档保持兼容。部分新增机位位于狭窄过道或场地倾斜处。
+- L 能直接切到 73 个地面视角。标有「建筑」的 33 个取景位不增加护照数量，32 个原有打卡目标、已有存档保持兼容。部分新增机位位于狭窄过道或场地倾斜处。
 - 右上角的光照按钮依次切换清晨、午后、黄昏、夜晚。建议从图书馆的庭院机位观看。夜间拱窗和门厅按 [David Esquivel / UCLA，2026 年 8 月 10 日的照片](https://newsroom.ucla.edu/stories/what-ucla-did-during-summer-vacation-at-night) 剪裁，立面照明和夜空为游戏模拟。按 V 打开日景或夜景照片。预览参数：`?view=PowellLibrary&light=night`。
 - 物理与天文楼使用 [Ben Caffey 摄影](https://bencaffey.viewbook.com/album/physics-astronomy-building-ucla?p=1)、[实拍红砖立面](https://www.bielskiservices.com/school-building-restoration-category/33-ucla/529-ucla-physics-astronomy-building) 和 [UCLA Physics & Astronomy 2025–26 年报](https://www.pa.ucla.edu/annual-reports/Newsletter-2025-2026.pdf) 内页门厅照片，未使用封面插画。更多外景来自 [UCLA AAP](https://www.aap.ucla.edu/about-aap/aap-learning-pavilion/)、UCLA Education、[UCLA Athletics](https://uclabruins.com/facilities)、[Bielski](https://www.bielskiservices.com/projects/facade-maintenance/ucla)、UCLA Health、UCLA Dentistry。
 - `game-field.js` 负责新增的校舍和运动场馆立面，`game-summer.js` 负责夜间窗光，`game-gallery.js` 保存机位。`campus.json` 已内置照片和纹理，离线构建不下载来源网站的文件。
 
 ## Powell 主阅览室与校园建筑
 
-从首页点「全部活动 → Powell 主阅览室」，或使用预览地址 `/UCLA-Walk.html?game=library`。沿主通道走到中庭，拖动鼠标抬头看穹顶。按 X 坐下，按 V 对照多张 UCLA 实拍，M 打开室内图，Enter 返回室外。需要提高帧率时，可在「环境设置」选择流畅画质，关闭室内地板反射。
+从首页点「全部活动 → Powell 主阅览室」，或使用预览地址 `/UCLA-Walk.html?game=library`。沿主通道走到中庭，拖动鼠标抬头看穹顶。按 X 坐下，按 V 对照多张 UCLA 实拍，M 打开楼层导览，选择「回到校园」出馆。需要提高帧率时，可在「环境设置」选择流畅画质，关闭室内地板反射。
 
 - 主阅览室在二楼。长宽高依据 [UCLA Library 的建筑指南（第 2 页）](https://static.library.ucla.edu/craftassetsprod/documents/PowellArchitecture.pdf) 中的 212 × 56 英尺及穹顶顶高 63 英尺设定。灯罩、窗格、书脊、桌板、柜面材质取自真实照片，经裁切、校色和透视校正。地砖、八角星纹、木梁细节、家具排布和光照为游戏重建，未作现场扫描。按键进出主厅，未模拟从一层到二层的完整路线。
 - 参考与材质：[UCLA 招生办主阅览室](https://admission.ucla.edu/sites/default/files/slider-mid/04-library-interior%402x.jpg)、[UCLA Magazine 图集](https://newsroom.ucla.edu/magazine/memories-of-powell)、[UCLA 新闻室](https://newsroom.ucla.edu/search?q=powell+reading+room)、[UCLA Library](https://www.library.ucla.edu/visit/locations/powell-library/)。
 - 其他地标：[Royce Hall 官方摄影](https://roycehall.org/about/gallery/)、[Ackerman Union](https://www.asucla.ucla.edu/ucla/ucla-ackerman-union-1)、[ASUCLA 活动室照片](https://www.asucla.ucla.edu/ucla/ucla-ackerman-union)、[Kerckhoff Hall](https://www.asucla.ucla.edu/ucla/history-of-kerckhoff-hall)、[UCLA 校园图集](https://admission.ucla.edu/visit)。各处功能区为游玩做了调整，礼堂细节引用在可步行的画廊中。
-- 源文件：`game-powell.js` 主厅几何、灯光和反射，`game-landmarks.js` 校园外墙与实拍面板，`game-interiors.js` 室内家具、碰撞和座位。对应的 WebP 资产以数据 URI 形式内嵌在 `work/landmarks.json`。
+- 源文件：`game-powell.js` 主厅几何、灯光和反射，`game-landmarks.js` 校园外墙与实拍面板，`game-interiors.js` 室内家具、碰撞和座位。`game-floors.js` 负责 Powell 楼层，`game-study.js` 管理电脑、笔记与计时；`game-commons.js` 细化外围建筑。贴图分别内嵌于 `work/landmarks.json` 和 `work/study.json`。
 
 ## 第一局
 
 - 首页选 Royce Hall，点击「开始漫游」。拖动环顾，按 W 穿过中央庭院。身后的 Powell Library 也可以直接按回车进入。
 - 按 6 看全部活动。试试「西木寻章 → 自动带路」，到达后按 E 拿起金色纪念章。7 枚解锁蓝金相纸。
-- M 打开校园地图，输入 Boelter 2444 或 MS 4000A，可查看公开房间资料，选择「设路线」后按 G 自动跟随。路线到达教学楼外，不能作为实地导航使用。楼名、房号和容量来自 UCLA Registrar；地图共 126 栋可查楼宇，教学目录覆盖 21 栋楼的 190 间普通教室，部分地点指向附近步道。
+- M 打开校园地图，输入 Boelter 2444 或 MS 4000A，可查看公开房间资料，选择「设路线」后按 G 自动跟随。路线到达教学楼外，不能作为实地导航使用。楼名、房号和容量来自 UCLA Registrar；地图共 136 栋可查楼宇，教学目录覆盖 21 栋楼的 190 间普通教室，部分地点指向附近步道。
 - 按 6 进入 Powell 阅览室、Ackerman 学生活动厅、Royce 双塔艺术廊。走近书架、餐吧或台球桌；Royce 右侧有楼梯可以通往二层，M 看楼层图。进出建筑按 Enter，空椅旁按 X 坐下或起身。
 - 按 O 浏览 23 个模拟摊位的 92 件商品。选摊位 → 传送点单 → 加减数量 → 购买。I 打开背包，拿起饮品，空格分三次喝完或 K 收起。余额低于 12 可在背包领取补给。
 
@@ -78,7 +108,7 @@
 
 ## 工程与资料
 
-进入仓库的 `_source/` 目录，或在解压后的源文件目录运行 `python3 work/game-build.py`，生成 `outputs/UCLA-Walk.html`，无须联网安装依赖。用 `node work/play-checks.mjs` 验算球类、水上比赛、楼梯逻辑，用 `python3 work/verify.py` 运行寻路检查（需要 Node.js）。本机预览可用 `python3 -m http.server 4186 --bind 127.0.0.1 --directory outputs`，访问 `http://127.0.0.1:4186/UCLA-Walk.html`。
+源码包解压后在含 work 文件夹的目录运行 `python3 work/game-build.py`，生成 `outputs/UCLA-Walk.html`，无须联网安装依赖。用 `node work/check-library.cjs` 验算馆内六个区域的门、楼梯和座位可达性，用 `node work/play-checks.mjs` 验算球类、水上比赛、楼梯逻辑，用 `python3 work/verify.py` 运行寻路检查（需要 Node.js）。本机预览可用 `python3 -m http.server 4186 --bind 127.0.0.1 --directory outputs`，访问 `http://127.0.0.1:4186/UCLA-Walk.html`。
 
 - `work/previous.html`：原 UCLA 基础 3D 场景及 Three.js；`grounds.json`、`additions.json`、`autumn.json`：校园地图、照片贴图与秋色素材。
 - `game-hub.js`、`start.html`、`west.css`：首页和设置。地图与教学楼目录见 `game-directory.js`、`game-classes.js`。室内、角色、水上和球类分别见 `game-interiors.js`、`game-life.js`、`game-marine.js`、`game-fish.js`、`game-arcade.js` 与 `game-pool.js`。

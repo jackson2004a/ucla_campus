@@ -7,14 +7,14 @@ for(const [u,v,a] of [[-8,9,90],[19,3,-90],[-44,15,90],[-143,19,90],[27,16,-90],
  benchSeats.push({x:u,z:v,a})
 }
 function nearSeat(){let near=interior?.i===1?1.7:interior?2.6:3.6,chosen=null;for(const p of interior?.seats||benchSeats){const d=dist(p,here());if(d<near&&Math.abs((p.h||0)-(interior?floorY():0))<1){near=d;chosen=p}}return chosen}
-function sitAt(k){
+function sitAt(k,assigned){
  if(k!=null){campusReturn();leave();let p=benchSeats[k];relocate(p.x,p.z,p.a,0)}
  if(seat){stand();return}
- let p=k!=null?benchSeats[k]:nearSeat();
+ let p=assigned||(k!=null?benchSeats[k]:nearSeat());
  if(!p)return notice('走近一把空椅子，按 X 坐下');
- if(drone||sea)return;endRoute();setMode('walk');seat={x,z};x=p.x;z=p.z;yaw=p.a*rad;pitch=-.02
+ if(drone||sea)return;endRoute();setMode('walk');seat={x,z,oldPitch:pitch,oldYaw:yaw};x=p.x;z=p.z;yaw=p.a*rad;pitch=-.02;if(p.desk)beginDesk(p)
 }
-function stand(){if(seat){x=seat.x;z=seat.z;seat=null}}
+function stand(){if(seat){endDesk();x=seat.x;z=seat.z;seat=null;lastExtra=""}}
 function buildRoom(i){
  if(i===1)return buildPowellRoom();
  const scene=new T.Scene(),room={i,scene,seats:[],walls:[],books:[],cafe:null,spawn:i===0?[-1,10.8,.13,.14]:[1.2,9.9,-.21,.02]},loft=i===0;
@@ -118,18 +118,27 @@ function buildRoom(i){
  }
  bakeDetails(scene);decorateInterior(room,ceil,loft);return room
 }
-function enterRoom(i){
+function enterRoom(i,wing='main'){
  campusReturn();travel(i);setMode('walk');endRoute();
+ if(i===1)return goWing(wing);
  if(!rooms.has(i))rooms.set(i,buildRoom(i));interior=rooms.get(i);interior.up=false;[x,z,yaw,pitch]=interior.spawn||[0,10.6,0,-.07];vp();updateExtras();
  notice(['右手边上楼 · 二层画廊','靠近书架翻阅 · X 坐下'][i]||'左侧台球 · 右侧餐吧')
 }
 function floorY(u=x,v=z){
+ if(interior?.stairs){
+  const {x,start,l,w,rise}=interior.stairs;
+  return Math.abs(x-u)<w*.5?clamp((start-v)/l,0,1)*rise:0
+ }
  if(interior?.i!==0)return 0;
  if(Math.abs(u-11)<1.86&&v<=9&&v>=-2.55)return clamp((9-v)*4.2/11,0,4.2);
  return v<-2.5&&interior.up?4.2:0
 }
 function roomStep(u,v){
  if(Math.abs(u)>(interior.halfX?interior.halfX-.58:15.37)||Math.abs(v)>(interior.halfZ?interior.halfZ-.69:12.26))return;
+ if(interior.i===1){
+  if(Math.abs(floorY()-floorY(u,v))>.39||interior.walls.some(([a,b,w,d])=>Math.abs(u-a)<w&&Math.abs(v-b)<d))return;
+  x=u;z=v;return
+ }
  const prevY=floorY(),onStairs=interior.i===0&&Math.abs(u-11)<1.86&&v<=9&&v>=-2.55;
  if(onStairs&&Math.abs(prevY-floorY(u,v))>.45)return;
  if(interior.i===0&&prevY>.35&&!onStairs&&(v> -2.5||prevY<3.9))return;
@@ -139,17 +148,25 @@ function roomStep(u,v){
 }
 function campusReturn(){
  stopAct();putAway();stand();land();
- if(interior||sea){const p=places[interior?.i??4];interior=null;if(sea)closeSea();x=p.x;z=p.z;yaw=p.a*rad;pitch=(p.i===1?20:p.b)*rad;setMode('walk');sx=-999}
+ if(interior||sea){const p=places[interior?.i??4];interior=null;document.body.classList.remove('powell');vp();if(sea)closeSea();x=p.x;z=p.z;yaw=p.a*rad;pitch=(p.i===1?20:p.b)*rad;setMode('walk');sx=-999}
 }
 function roomPlan(q){
  const a=interior.halfX||16,b=interior.halfZ||13,span=Math.max(a,b)+3,k=q.canvas.width/(span*2);
  q.save();q.translate(span*k,span*k);q.scale(k,k);q.fillStyle='#eae4cc';q.fillRect(-span,-span,span*2,span*2);q.fillStyle='#ffffef';q.fillRect(-a,-b,2*a,2*b);q.fillStyle='#ab7956';
  for(let [a,b,w,d,h] of interior.walls)if((floorY()>3.9)===(h>3.9))q.fillRect(a-w,b-d,w*2,d*2);
  if(interior.i===0){q.fillStyle='#6891aa';q.fillRect(9.2,-2.55,3.6,11.5)}
- q.fillStyle='#d34224';if(interior.i===1)q.fillRect(a-1.4,-4.4,1.4,8.8);else q.fillRect(-1.7,12,3.4,1);
+ q.fillStyle='#d34224';if(interior.doors){
+  if(interior.stairs){
+   const {x,start,w}=interior.stairs;
+   q.fillStyle='#6b9bbb';q.fillRect(x-w/2,-b,w,b+start)
+  }
+  q.fillStyle='#ae3020';
+  for(let [dest,label,u,v] of interior.doors)q.fillRect(u-.96,v-.96,1.92,1.92)
+ }else if(interior.i===1)q.fillRect(a-1.4,-4.4,1.4,8.8);else q.fillRect(-1.7,12,3.4,1);
  q.translate(x,z);q.rotate(yaw);q.beginPath();q.moveTo(0,-1.5);q.lineTo(1,1.1);q.lineTo(-1,1.1);q.closePath();q.fillStyle='#0072ac';q.fill();q.restore()
 }
-function floorPlan(){
- panel(places[interior.i].name+' · '+(interior.level||(floorY()>=4?'2F':'1F')),'<canvas id="floor" width="600" height="600" style="width:100%;max-height:48vh;object-fit:contain"></canvas><p>红色：出口　蓝色：楼梯或当前位置　棕色：家具</p>'+button('回到校园','outside','gold')+button('校园地图','campus'));
+function floorPlan(plain=false){
+ if(interior.i===1&&plain!==true)return libraryMap();
+ panel(places[interior.i].name+' · '+(interior.level||(floorY()>=4?'2F':'1F')),'<canvas id="floor" width="600" height="600" style="width:100%;max-height:48vh;object-fit:contain"></canvas><p>红色：通道或出口　蓝色：楼梯或当前位置　棕色：家具</p>'+button('回到校园','outside','gold')+button('校园地图','campus'));
  ops.outside=()=>{leave();campusReturn()};ops.campus=()=>openMap(interior.i);bindOps();roomPlan($('floor').getContext('2d'))
 }

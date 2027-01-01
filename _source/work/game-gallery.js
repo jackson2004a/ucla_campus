@@ -56,7 +56,7 @@ function framedLocation(){
  const [name,cn,u,v,a]=photoStops[activeStop];
  return Math.hypot(x-u,z-v)<8&&Math.cos(yaw-a*rad)>.45?name:null
 }
-const previewOrder=[1,0,14,13,61,64,63,62,72,65,67,66,68,69,70,71,54,56,55,57,58,59,60,47,40,12,4,24,2,6,15,48,45,41,43,42,49,44,46,50,51,52,53,9,10,8,3,5,7,11,30,26,27,17,16,23,22,21,28,18,19,25,20,31,29];
+const previewOrder=[1,0,14,13,61,64,63,62,72,32,33,34,35,36,37,38,39,65,67,66,68,69,70,71,54,56,55,57,58,59,60,47,40,12,4,24,2,6,15,48,45,41,43,42,49,44,46,50,51,52,53,9,10,8,3,5,7,11,30,26,27,17,16,23,22,21,28,18,19,25,20,31,29];
 function renderTile(id,out){
  let p=places[id];
  let [a,b,h,v]=photoStops[id]?.slice(2,6)||courtFrames[id]||(id>=16?[p.x,p.z,p.a,p.b]:views[id].slice(1));

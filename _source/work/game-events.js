@@ -61,7 +61,7 @@ function interact(){
  if(!drone&&!shot&&!auto&&!label){
   const i=[1,0,9].find(i=>dist(here(),places[i])<9);
   const ev=[[19,1],[4,1],[20,2]].find(([idx])=>dist(here(),places[idx])<6);
-  if(i!=null&&!(i===1&&chosen===0&&yaw>-1.4&&yaw<1.4)&&!(i===0&&chosen===1&&Math.cos(yaw)<0)){label='进入 '+places[i].name;act=()=>enterRoom(i)}
+  if(i!=null&&!(i===1&&chosen===0&&yaw>-1.4&&yaw<1.4)&&!(i===0&&chosen===1&&Math.cos(yaw)<0)){label='进入 '+places[i].name;act=()=>enterRoom(i,'hall')}
   else if(ev){label=events[ev[1]][1];act=()=>playEvent(ev[1])}
  }
  if(seat||interior||sea)act=null;

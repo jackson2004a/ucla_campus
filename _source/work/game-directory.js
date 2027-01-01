@@ -52,6 +52,15 @@ function directoryMatches(v,filter,choose){
  let items=[],local=filter==='所有';
  const match=a=>tidy(a).includes(v);
  if(local)for(let p of places)if(match(p.alias+p.name)||v===''+(p.i+1))items.push([p.name,()=>choose(p.i),p.i+1]);
+ if(v&&(local||filter==='教学楼'))for(let r of powellDeskRooms){
+  const label='Powell '+r[1];
+  if(match(label+' '+r[2]+' 鲍威尔图书馆')||match('Powell Library '+r[1])){
+   items.push([label+' · '+r[2],()=>{
+    choose(1);const b=document.createElement('button');b.className='gold';
+    b.textContent='进入 '+label;b.onclick=()=>roomVisit(r);$('selected').prepend(b)
+   },powellStops[r[0]][0]])
+  }
+ }
  if(local||filter==='教学楼')for(const [i,p] of directory.entries()){
   const short=p.name.replace(' Hall','').replace(' Building','');
   if(match(p.name+p.code+p.alias))items.push([p.name,()=>showClass(p),'楼']);

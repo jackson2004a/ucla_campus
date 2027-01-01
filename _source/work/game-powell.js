@@ -31,10 +31,10 @@ function detailPlane(o,m,x,y,z,w,h,rx=0,ry=0,rz=0){
 }
 function buildPowellRoom(){
  const scene=new T.Scene(),A=8.5344,B=32.3088,H=10.1,top=14.06;
- const room={i:1,scene,seats:[],walls:[],books:[],cafe:null,halfX:A,halfZ:B,level:'2F',spawn:[0,21.5,0,.201]};
+ const room={i:1,scene,seats:[],walls:[],books:[],cafe:null,halfX:A,halfZ:B,wing:'main',level:'2F · 主厅',spawn:[0,21.5,0,.201]};
  const fittings=group(scene),bones=group(scene),windows=group(scene);
- const walnut=lit('pwWalnut',0x926452,1,1,.35),honey=lit('pwWalnut',0xb18169,1,1,.38),trim=lit('pwWalnut',0x74503f,1,1,.46),ebony=lit('pwWalnut',0x482b23),ironwork=lit(null,0x211a12,.5,1,.42,.39),bronze=lit(null,0xab8051,1,1,.32,.38);
- const cloth=lit('pwCloth',0xadd9be,1,1,.72),enamel=lit(null,0x1f453a,1,1,.29,.08),gilt=lit(null,0xc7a273,1,1,.54,.14),rib=lit('pwWalnut',0x73462b,2,1),coffee=lit(null,0x4b3229),marble=lit('pwTiles',0xf5d0ac,4,4);
+ const walnut=lit('pwWalnut',0x926452,1,1,.35),honey=lit('pwWalnut',0xb18169,1,1,.38),trim=lit('stWoodTrim',0xcea890,1,1,.46),ebony=lit('pwWalnut',0x482b23),ironwork=lit(null,0x211a12,.5,1,.42,.39),bronze=lit(null,0xab8051,1,1,.32,.38);
+ const cloth=lit('stCover',0xbcd6cb,1,1,.72),enamel=lit(null,0x1f453a,1,1,.29,.08),gilt=lit(null,0xc7a273,1,1,.54,.14),rib=lit('pwWalnut',0x73462b,2,1),coffee=lit(null,0x4b3229),marble=lit('pwTiles',0xf5d0ac,4,4);
  const star=lit('pwStars',0xf2d6a4,1,1),lattice=lit('pwRim',0xffe1bf,2,1,.64),motif=lit('pwEmblem',0xf3d7a8),sunlit=simple(photo('pwGlazing'));
  const books=lit('pwStacks',0xfffbef),cab=lit('pwCabinet',0xfaad73),goldLamp=new T.MeshBasicMaterial({color:0xfffbd3,side:T.DoubleSide});
  const volumes=new T.MeshLambertMaterial({color:0xd4bd9f,map:photo('pwRows'),side:T.DoubleSide});
@@ -267,7 +267,7 @@ function buildPowellRoom(){
  for(let s of [-1,1])for(let u of [-5.78,5.78])chandelier(u,s*5.63,6.95,13.76,1.09);
 
  // Solid oak chairs, curved splats, seat pad, lower stretchers and carved crest rail.
- function chair(x,z,s){
+ function chair(x,z,s,high){
   let a=group(fittings,x,0,z);a.rotation.y=s===1?0:PI;
   piece(a,honey,0,.456,0,.516,.059,.481);piece(a,walnut,0,.407,0,.48,.052,.436);
   for(let k of [-1,1]){
@@ -280,7 +280,7 @@ function buildPowellRoom(){
   }
   for(let k of [-1,0,1])piece(a,walnut,.17*k,.953+.014*k*k,.238-.021*k*k,.191,.088,.056).rotation.y=k*.19;
   piece(a,walnut,0,.223,.217,.44,.047,.038);ao(x,z,1.22,1.08);
-  room.seats.push({x,z,a:s===1?0:180,h:0});solid(x,z,.436,.415)
+  room.seats.push({x,z,a:s===1?0:180,h:0,desk:true,top:high?.945:.821});solid(x,z,.436,.415)
  }
  const shaded=new T.MeshBasicMaterial({color:0x5e3523,map:spot,transparent:true,opacity:.75,depthWrite:false});
  const paperStock=lit(null,0xe9dcbc),coverPaint=[0x485c52,0x492720,0x253040,0x945b2a,0x896044].map(k=>lit(null,k));
@@ -309,7 +309,7 @@ function buildPowellRoom(){
     ao(u+a,v+b,.65,.62,.018)
    }
    piece(o,honey,s*(len*.5-.15),.258,0,.132,.13,1.26);
-   for(let j=-1;j<=1;j++)chair(u+1.265*j,v+1.152*s,s)
+   for(let j=-1;j<=1;j++)chair(u+1.265*j,v+1.152*s,s,carrel)
   }
   solid(u,v,len+.06,1.64);
   if(carrel){
@@ -335,16 +335,9 @@ function buildPowellRoom(){
    piece(o,bronze,1.87*s,1.446,0,.027,.157,.268);
    detailPlane(o,lightPool,0,.819,.29*s,5.76,.92,-PI/2)
   }
-  if(index%3!==0)volume(o,-1.2,carrel?.952:.844,.458,index,.217);
-  volume(o,.18,carrel?.952:.844,-.442,index+2,-.128);
-  if(index%4===0&&!carrel){
-   piece(o,paperStock,.12,.818,.45,.52,.002,.324);
-   piece(o,trim,.12,.82,.45,.002,.0021,.309);
-   for(let j=0;j<14;j++)for(let s of [-1,1])piece(o,coffee,.12+s*.128,.82,.312+j*.021,.196-.03*Math.sin(j*3),.001,.002)
-  }
-  if(index%4!==0&&!carrel){
-   pipe(o,cloth,1.49,.892,-.37,.074,.155);pipe(o,paperStock,1.49,.977,-.37,.084,.017)
-  }
+  // Keep the writing area clear at each working seat.
+  if(!carrel&&index%3===0)volume(o,1.821,.847,.503,index,.12)
+
  }
  let idx=0;
  for(let s of [-1,1]){

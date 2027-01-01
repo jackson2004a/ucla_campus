@@ -133,6 +133,7 @@ function campusArchitecture(){
  }
  for(let j=-1;j<=1;j++){
   const u=.113+3.89*j;
+  piece(portal,simple(photo('stPane'+(j+1))),u,8.971,-.224,1,1,1,archGeometry(2.505,6.445));
   const arch=new T.TorusGeometry(1.47,.088,9,50,PI);
   piece(portal,plinth,u,14.14,.049,1,1,1,arch);
   for(let s of [-1,1])plain(portal,fascia,u+1.43*s,11.412,.005,.099,5.42,.153);
@@ -148,6 +149,11 @@ function campusArchitecture(){
   plain(portal,bronze,q*u,.402,1.63,.073,.071,3.044).rotation.x=.402
  }
  const roy=facadeAt(5.5,mast+.85,-23.705,0);
+ detailPlane(roy,simple(photo('stPortico',4,1)),0,.036,-.38,16.95,.788,-PI/2);
+ for(let s of [-1,1]){
+  pic(roy,'stRoyArc',2.726*s,2.722,-.022,.934,5.475);
+  pic(roy,'stRoyBrick',s*5.05,.144,.04,7.11,.272,2,1)
+ }
  for(let u of [-5.52,-.06,5.42]){
   const arc=new T.TorusGeometry(2.131,.092,10,48,PI);
   piece(roy,fascia,u,5.21,0,1,1,1,arc);
@@ -233,8 +239,14 @@ const sourcePhotos={
  27:[['ostin','Ostin Music Center · UCLA Undergraduate Admission']]
 };
 for(const [k,[name,cn,a,b,c,d,ref,credit]] of Object.entries(photoStops))sourcePhotos[k]=[[ref,name+' · '+credit]];
+sourcePhotos[0].push(['stOver','Royce 拱廊向南望 · UCLA Library']);
+sourcePhotos[1].unshift(['stGate','Powell 正门 · UCLA Library / Collins Lozada · Moore Ruble Yudell']);
 sourcePhotos[1].push(['eaveRef','Powell Library · Hon Hoang / UCLA Alumni · 2026.11 上传'],['hillRef','西侧实景 · UCLA Semel Institute']);
 sourcePhotos[6].push(['fowRoofRef','Fowler Museum · UCLA Facilities · 2024.10 报道']);
+for(const [i,n] of [[32,'broad'],[34,'law'],[36,'brad'],[37,'lusk'],[38,'eng'],[39,'tera']])sourcePhotos[i]=[[n+'View',places[i].name+' · UCLA Capital Programs']];
+sourcePhotos[35]=[['covelView','Covel Commons 露台 · UCLA Conferences']];
+(sourcePhotos[12]??=[]).push(['moDay','Moore Hall · UCLA Education']);
+(sourcePhotos[26]??=[]).push(['buDay','Bunche Hall · UCLA Undergraduate Admission']);
 sourcePhotos[30]=[['glowYrlRef','Young Research Library · UCLA Capital Programs']];
 sourcePhotos[59].push(['musicCourtRef','Ostin Music Center · UCLA Capital Programs']);
 sourcePhotos[57].push(['gardenNorth','La Kretz Garden Pavilion · UCLA Botanical Garden · 2022.04.29']);
@@ -253,8 +265,8 @@ function atBuilding(){
 }
 function seeCampus(i=atBuilding(),idx=0){
  if(!sourcePhotos[i])return notice('靠近主校区地标后可查看对应实拍');
- let shots=sourcePhotos[i];
- if(i===1&&pref.light===3&&!interior)shots=[shots[1],shots[0],...shots.slice(2)];
+ let shots=interior?.i===1?(powellShots[interior.wing]||sourcePhotos[1]):sourcePhotos[i];
+ if(i===1&&pref.light===3&&!interior)shots=[shots[2],shots[0],shots[1],...shots.slice(3)];
  const [img,title]=shots[idx];halt();
  panel('校园实拍 · '+(idx+1)+' / '+shots.length,
   '<img class="sitePhoto" alt="'+title+'" src="'+texData[img]+'"><div class="row between"><small>'+title+'</small><div class="row">'+(shots.length>1?'<button class="alt" id="moreRef">下一张</button>':'')+'<button class="gold" id="backRef">回到原位</button></div></div>',true);

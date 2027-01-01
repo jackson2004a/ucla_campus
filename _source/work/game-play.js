@@ -53,6 +53,7 @@ function keyboard(e){
   return
  }
  if(e.repeat)return;
+ if(deskKeys(k)){e.preventDefault();return}
  if(k==='Space')e.preventDefault();
  if(k==='KeyF')return toggleScreen();
  if(k==='KeyH'&&!sprint)return controls();
@@ -80,10 +81,15 @@ function keyboard(e){
   if(k==='KeyN')return character();
   if(k==='KeyY')return actOut(0);
   if(k==='KeyB')return rideMode(mode==='walk'?'bike':mode==='bike'?'low':'walk');
+  if((k==='KeyE'||k==='Enter')&&interior?.i===1){
+   e.preventDefault();const d=libraryDoor();
+   if(d)return goWing(d[0],interior.wing);
+   if(k==='KeyE')return nearSeat()?sitAt():libraryMap()
+  }
   if(k==='Enter'){
    if(interior)return campusReturn();
    let i=[1,9,0].find(i=>dist(places[i],here())<10);
-   if(!sea&&!drone&&i!=null)return enterRoom(i);if(ctxAction)return ctxAction()
+   if(!sea&&!drone&&i!=null)return enterRoom(i,'hall');if(ctxAction)return ctxAction()
   }
   if(/^[12345]$/.test(e.key)){let n=+e.key-1;return n<3?rideMode(rides[n][0]):launch(rides[n][0])}
   if(k==='Space'&&rod)return cast(true);
@@ -145,12 +151,14 @@ function extra(text,fn,act=false){
 function extraStatus(txt){if(!$('liveText'))$('contextBar').insertAdjacentHTML('afterbegin','<output id="liveText"></output>');$('liveText').textContent=txt}
 let lastExtra='';
 function updateExtras(){
+ const wingDoor=libraryDoor();
  let near=nearSeat(),door=[1,9,0].find(i=>dist(places[i],here())<10);
  let loc=interior&&((interior.i===1&&Math.abs(x)>6.45&&Math.abs(z)>8.5||interior.books.some(p=>dist(here(),p)<2.5))?'books':interior.cafe&&dist(here(),interior.cafe)<3.9?'coffee':interior.i===9?x<-6?'pool':'bowling':'');
- const key=[!!seat,near?.x,door,loc,interior?.i,sea?.kind,sea?.race,rod?.phase==='caught',!!rod,carry?.[0],!!drone,!!gesture,!!auto].join(':');
+ const key=[!!seat,near?.x,near?.desk,interior?.wing,wingDoor?.[0],door,loc,interior?.i,sea?.kind,sea?.race,rod?.phase==='caught',!!rod,carry?.[0],!!drone,!!gesture,!!auto].join(':');
  if(lastExtra!==key){
   lastExtra=key;$('contextBar').replaceChildren();
   if(drone||auto)return;
+  if(interior?.i===1)return libraryExtras(near,wingDoor);
   if(rod){
    const b=extra(rod.phase==='caught'?'放流 / 继续':'按住抛竿 / 收线',null,true);
    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);cast(true)};b.onlostpointercapture=()=>cast(false);
@@ -188,7 +196,7 @@ function frame(t){
  if(inHome||document.hidden&&lastPaint>0)return;
 
  // Limit static outdoor views, preserving immediate redraws on movement or setting changes.
- const pose=[x,z,yaw,pitch,zoom,air,mode,shot,seat?.x,interior?.i,pref.light,pref.quality,pref.season,view.width,view.height,!!sea,carry?.[0]].join('/');
+ const pose=[x,z,yaw,pitch,zoom,air,mode,shot,seat?.x,interior?.i,interior?.wing,pref.light,pref.quality,pref.season,view.width,view.height,!!sea,carry?.[0]].join('/');
  const moving=pose!==poseBefore||held.size||trip||drag||stick||auto||sea||gesture||sprint||air||vy||rod;
  if(moving){lastMotion=t;poseBefore=pose}
  else if(!interior&&t-lastMotion>650&&t-lastPaint<(document.hasFocus()?(t-lastMotion>20000?166:66):400))return;
@@ -197,6 +205,11 @@ function frame(t){
  if(breeze)breeze.gain.value=sea ? sea.speed*.004+.029 : interior ? .005 : cycling() ? .025 : .011;
  eye.rotation.set(pitch,-yaw,0,'YXZ');
  eye.position.set(x,drone?drone.y:(interior?floorY():height(x,z)+landingRise(x,z))+air+(seat?1.19:mode==='low'?1.04:mode==='bike'?1.67:1.78),z);
+ if(seat?.desk&&studyState.mode==='book'){
+  const a=seat.facing*rad;
+  eye.position.x+=Math.sin(a)*.411;eye.position.z-=Math.cos(a)*.411;
+  eye.position.y=seat.top+.54
+ }
  if(sea)bayView();
  if(gesture){
   let a=gesture.a,s=clock-gesture.t;
@@ -230,13 +243,13 @@ function frame(t){
   }
  }
  if(eye.parent!==activeScene())activeScene().add(eye);
- const viewState=interior?[interior.i,x,z,air,yaw,pitch,!!seat,zoom,shot,pref.light,pref.quality,view.width,view.height,carry?.[0]].join(':'):'';
+ const viewState=interior?[interior.i,interior.wing,x,z,air,yaw,pitch,!!seat,zoom,shot,pref.light,pref.quality,view.width,view.height,carry?.[0]].join(':'):'';
  if(!interior||idleView!==viewState||t-lastPaint>1200||carry&&clock-hand.userData.last<.36){
   if(interior?.update)interior.update();
   renderer.render(activeScene(),eye);idleView=viewState;lastPaint=t
  }
  if(t-prev>100&&(!interior||t-lastPaint<135||t-prev>450)){
-  $('help').textContent=sea?(rod?'空格抛竿 / 收线　·　L 拟饵　·　J 收竿':'W 前进　·　A / D 掌舵　·　G 导航　·　C 视角　·　T 换舷　·　Z / X 调帆'):interior?'WASD 移动　·　X 坐下　·　M 楼层图　·　回车出门':matchMedia('(pointer:coarse)').matches?'左侧摇杆移动 · 滑动环顾 · 点小地图选地点':'WASD 移动　·　拖动环顾　·　Shift 加速　·　空格跳跃　·　1–5 出行　·　6 活动';
+  $('help').textContent=sea?(rod?'空格抛竿 / 收线　·　L 拟饵　·　J 收竿':'W 前进　·　A / D 掌舵　·　G 导航　·　C 视角　·　T 换舷　·　Z / X 调帆'):interior?.i===1?'WASD 移动　·　X 自习　·　E 通行　·　M 换楼层　·　V 实拍':interior?'WASD 移动　·　X 坐下　·　M 楼层图　·　回车出门':matchMedia('(pointer:coarse)').matches?'左侧摇杆移动 · 滑动环顾 · 点小地图选地点':'WASD 移动　·　拖动环顾　·　Shift 加速　·　空格跳跃　·　1–5 出行　·　6 活动';
   if(!sea&&!interior)refresh();
   else{
    $('location').textContent=sea?'Marina del Rey':places[interior.i].name+' · '+(interior.level||(floorY()>4?'2F':'1F'));
@@ -283,6 +296,7 @@ function initial(){
  if(q.has('room')){
   const d=directory.find(p=>q.get('room').startsWith(p.name));if(d){relocate(d.x,d.z,d.a,d.b);notice(q.get('room'))}
  }else if(mode==='kayak'||mode==='sail')launch(mode);
+ else if(q.get('game')==='library'&&Object.hasOwn(powellStops,q.get('wing')))enterRoom(1,q.get('wing'));
  else if(q.has('game')&&events.some(e=>e[0]===q.get('game')))playEvent(events.findIndex(e=>e[0]===q.get('game')));
  else if(places[i]||place||vista||custom)rideMode(mode==='recumbent'?'low':mode==='bike'?'bike':'walk');
  else showHome()
