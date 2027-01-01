@@ -137,7 +137,7 @@ function deskShortcut(){
  if(interior?.i!==1)enterRoom(1);
  if(seat?.desk)return;
  if(seat)stand();
- const p=interior.seats.filter(q=>q.desk).sort((a,b)=>dist(a,here())-dist(b,here()))[0];
+ const p=interior.seats.filter(q=>q.desk&&!q.occupied).sort((a,b)=>dist(a,here())-dist(b,here()))[0];
  if(!p)return notice('这里没有自习桌，可从楼层图选择阅览室');
  sitAt(null,p)
 }

@@ -357,3 +357,26 @@ endBatch();
  for(let [u,v] of [[117,-331],[140,-362],[191,-355],[242,-357],[321,-21],[387,-8],[-743,-51],[-678,-53],[-323,277],[-188,265]])if(!blocked(u,v))lantern(u,v)
 }
 endBatch();
+// Shelter belts and the denser canopy above the residence halls.
+for(const [ox,oz,w,d,count] of [[-1250,-553,482,759,525],[-1260,215,482,838,272],[-782,-710,1304,238,420],[-731,878,1252,216,174],[409,-442,171,1315,217]]){
+ for(let k=0;k<count;k++){
+  const a=ox+rand()*w,b=oz+rand()*d;
+  if(blocked(a,b)||zones.some(q=>Math.hypot(q.x-a,q.z-b)<20))continue;
+  if(parks.some(([,t,r])=>['pitch','swimming_pool','stadium'].includes(t)&&inside(a,b,r)))continue;
+  if(walkLines.some(([u,v,w,h,r])=>gap(a,b,u,v,w,h)<r+1.48))continue;
+  tree(a,b,3.5+rand()*4.4);
+ }
+}
+endBatch();
+// Place trees and lights beside paths; these positions are also used by navigation.
+for(let [u,v,r] of [
+ [-872,98,5.34],[-839,99,4.74],[-860,94,4.09],[-826,102,5.16],[-840,112,4.42],
+ [-916,-18,4.64],[-885,-21,5.01],[-879,-28,4.62],[-913,2,4.28],
+ [-751,174,4.94],[-715,172,5.42],[-721,181,3.8],[-745,182,3.43],
+ [-1007,-34,5.42],[-1006,2,6.3],[-1013,-27,4.41],[-1017,-4,3.7],
+ [-1010,-79,3.75],[-1052,-101,5.6],[-1076,-104,5.39],[-1084,-86,3.36],
+ [-938,-204,4.83],[-967,-211,4.6],[-954,108,3.88],[-986,116,4.31],
+ [-159,836,4.11],[-232,811,5.7],[-190,806,5.26],[-18,903,4.46],[12,899,4.117]
+])if(!blocked(u,v))tree(u,v,r,r>5?'island_tree_02':'tree_small_02');
+for(let [u,v] of [[-865,93],[-843,92],[-742,181],[-725,181],[-910,-27],[-890,-28],[-1014,-5],[-1014,-39]])lantern(u,v);
+endBatch();

@@ -258,7 +258,8 @@ function frame(t){
  }
  if(eye.parent!==activeScene())activeScene().add(eye);
  const viewState=interior?[interior.i,interior.wing,x,z,air,yaw,pitch,trailCamera.visible,trailCamera.reach,pref.avatar,!!seat,zoom,shot,pref.light,pref.quality,view.width,view.height,carry?.[0]].join(':'):'';
- if(!interior||idleView!==viewState||t-lastPaint>1200||carry&&clock-hand.userData.last<.36){
+ if(!interior||idleView!==viewState||t-lastPaint>(interior?.readers?(seat?.desk&&!trailCamera.visible?138:pref.quality?43:68):1200)||carry&&clock-hand.userData.last<.36){
+  if(interior?.readers)interior.readers.tick(clock,eye.position);
   if(interior?.update)interior.update();
   renderer.render(activeScene(),eye);idleView=viewState;lastPaint=t
  }

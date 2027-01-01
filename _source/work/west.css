@@ -237,3 +237,5 @@ body.onBus :is(#hud,#worldUI,#notice,#joystick,footer){display:none!important}
  .coachFoot{padding:7px;gap:3px}.coachFoot button{font-size:12px;padding:13px 9px}
  #sheet .busItem button{font-size:12px;padding:8px 9px}.busItem{gap:6px}.busItem strong{font-size:14px}
 }
+.chartKey .taken:before{background:#857f84}
+#sheet .chairs button[disabled]{background:#e0dedc;color:#6c6965;box-shadow:none;border:1px solid #cbc4bb;cursor:not-allowed;text-decoration:line-through}

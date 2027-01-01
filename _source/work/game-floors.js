@@ -38,7 +38,7 @@ function goWing(k,from=''){
  leave();stand();release();document.body.classList.add('powell');air=vy=0;zoom=1;
  const id=k==='main'?1:'powell:'+k;
  if(!rooms.has(id))rooms.set(id,k==='main'?buildPowellRoom():powellInterior(k));
- interior=rooms.get(id);[x,z,yaw,pitch]=interior.spawn;
+ interior=rooms.get(id);installReaders(interior);[x,z,yaw,pitch]=interior.spawn;
  if(k==='main'&&from==='dome'){x=6.5;z=0;yaw=-PI/2;pitch=.28}
  if(k==='dome'&&from==='main'){x=-7;z=0;yaw=PI/2;pitch=.24}
  idleView='';lastExtra='';lastPaint=-1000;vp();updateExtras();notice(interior.level+' · M 楼层导览')
@@ -80,11 +80,7 @@ function powellInterior(k){
  function portal(label,dest,x,z,a=0,width=3.8){
   const f=group(root,x,0,z);f.rotation.y=a;
   piece(f,wood,0,1.39,0,width,2.78,.132);
-  for(let side of [-1,1]){
-   piece(f,oak,side*width*.245,1.33,.082,width*.474,2.59,.051);
-   piece(f,slate,side*width*.245,1.698,.115,width*.391,1.545,.037);
-   piece(f,gold,side*.122,1.285,.17,.037,.476,.039)
-  }
+  readingDoor(room,x,z,a,width,oak,slate,gold);
   placard(f,label,0,2.937,.142,width,.461,'#163142','#f9eacd',57);
   room.doors.push([dest,powellStops[dest]?.[1]||'出馆',x+Math.sin(a)*.82,z+Math.cos(a)*.82])
  }

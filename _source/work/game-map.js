@@ -1,6 +1,9 @@
-const base=canvas(2560,2860),g=base.getContext('2d'),X=x=>(820+x)*2,Z=z=>(510+z)*2;
-const panels=[['中心',-68,49,497],['运动区',-467,139,534],['北区',54,-187,550],['南区',-57,365,751],['植物园',74,703,530],['全景',-183,202,1840],['艺术区',160,-337,420],['宿舍区',-627,116,709],['东区',264,38,518]];
+const base=canvas(3740,3700),g=base.getContext('2d'),X=x=>(1300+x)*2,Z=z=>(767+z)*2;
+const panels=[['中心',-68,49,497],['运动区',-467,139,534],['北区',54,-187,550],['南区',-57,365,751],['植物园',74,703,530],['全景',-366,176,2350],['艺术区',160,-384,506],['宿舍区',-718,122,634],['东区',264,38,518],['山坡西区',-980,-43,582],['日落峡谷',-923,-367,640],['医学区',-194,834,765]];
 function region(p){
+ if(p.region==='日落峡谷')return 10;
+ if(p.region==='医学区')return 11;
+ if(p.region==='山坡西区')return 9;
  if(p.x<-613)return 7;
  if(p.x>268&&p.z<245)return 8;
  if(p.z<-319&&p.x>0)return 6;
@@ -15,7 +18,7 @@ function crop(){
  const [,a,b,w]=panels[which];return {u:X(a),v:Z(b),k:600/w}
 }
 g.fillStyle='#dae6ce';g.fillRect(0,0,base.width,base.height);
-for(let [name,kind,p,id] of parks)if(p.length>2)drawLine(g,p,kind==='water'||kind==='fountain'?'#65a8bb':kind==='garden'?'#90bb86':kind==='pitch'?'#95bf85':'#acd59f',1,true);
+for(let [name,kind,p,id] of parks)if(p.length>2)drawLine(g,p,kind==='swimming_pool'||kind==='water'||kind==='fountain'?'#65a8bb':kind==='garden'?'#90bb86':kind==='pitch'?'#95bf85':'#acd59f',1,true);
 g.lineWidth=15;g.strokeStyle='#c57148';g.beginPath();g.roundRect(X(-603),Z(-59),184,357,92);g.stroke();g.lineCap='round';
 function drawLine(g,points,col,w,fill=false){
  g.beginPath();for(let [x,z] of points)g.lineTo(X(x),Z(z));
@@ -104,4 +107,3 @@ function stamp(p){
  if(checks(p.i)||drone)return;
  saveData.visits.push(p.i);saveData.coins+=5;save();notice(saveData.visits.length===places.length?'校园护照已集齐 · '+places.length+' / '+places.length:'打卡 '+p.name+'　+5 金币')
 }
-

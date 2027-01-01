@@ -248,12 +248,19 @@ sourcePhotos[35]=[['covelView','Covel Commons 露台 · UCLA Conferences']];
 (sourcePhotos[12]??=[]).push(['moDay','Moore Hall · UCLA Education']);
 (sourcePhotos[26]??=[]).push(['buDay','Bunche Hall · UCLA Undergraduate Admission']);
 sourcePhotos[30]=[['glowYrlRef','Young Research Library · UCLA Capital Programs']];
-sourcePhotos[59].push(['musicCourtRef','Ostin Music Center · UCLA Capital Programs']);
-sourcePhotos[57].push(['gardenNorth','La Kretz Garden Pavilion · UCLA Botanical Garden · 2022.04.29']);
+sourcePhotos[159].push(['musicCourtRef','Ostin Music Center · UCLA Capital Programs']);
+sourcePhotos[157].push(['gardenNorth','La Kretz Garden Pavilion · UCLA Botanical Garden · 2022.04.29']);
 sourcePhotos[13].push(['kaplanGateRef','Kaplan Hall · UCLA College']);
 sourcePhotos[1].push(['powellGateRef','Powell Library · ASUCLA'],['pwSideRef','Powell Library · Bielski']);
-sourcePhotos[47].push(['paClose','Physics & Astronomy · UCLA 2025–26'],['paNorth','Physics & Astronomy · Bielski']);
-sourcePhotos[40].push(['campLearning','Campbell Hall · UCLA AAP']);
+sourcePhotos[147].push(['paClose','Physics & Astronomy · UCLA 2025–26'],['paNorth','Physics & Astronomy · Bielski']);
+sourcePhotos[140].push(['campLearning','Campbell Hall · UCLA AAP']);
+for(const [i,refs] of [[40,[0]],[41,[1,14]],[42,[2,18,17,19]],[43,[3]],[44,[4]],[45,[5]],[46,[6]],[47,[7]],[48,[8]],[49,[9]],[52,[11,10]],[53,[12]],[35,[13,20,21]]]){
+ for(const j of refs){
+  const tag=['Rieber Hall','Rieber Terrace','De Neve Commons','Hitch Suites','Olympic / Centennial','Hedrick Summit','Centennial Hall','Saxon Commons','Spieker Aquatics Center','Sunset Canyon Recreation Center','Doris Stein','Wasserman Building','Dykstra Hall','Sproul Cove','Rieber Vista','The Tiverton','Easton Stadium','De Neve West','De Neve East','Holly','Canyon Point','Delta Terrace'][j];
+  const by={2:'UCLA Conferences',4:'UCLA Housing',8:'UCLA Athletics',9:'UCLA Recreation',10:'UCLA Health',11:'UCLA Health'}[j]||'UCLA Residential Life';
+  (sourcePhotos[i]??=[]).push(['hillView'+j,tag+' · '+by])
+ }
+}
 function atBuilding(){
  if(interior)return interior.i;
  if(shot||sprint||drone||sea||trip||gesture)return -1;

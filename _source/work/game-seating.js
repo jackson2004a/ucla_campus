@@ -52,6 +52,7 @@ function deskLanding(r,p){
 function chooseDesk(p){
  const r=interior;
  if(!r||r.i!==1||!p?.desk)return;
+ if(p.occupied)return notice('这个位置有人，试试旁边的空座');
  if(sheet.open)leave();
  if(seat?.point===p)return;
  if(seat)stand();
@@ -66,7 +67,7 @@ function returnDesk(k){
  if(interior?.wing!==wing)enterRoom(1,wing);
  const {bySeat,desks}=deskIndex(interior);
  const spot=desks.find(p=>bySeat.get(p).key===k);
- if(!spot)return false;chooseDesk(spot);return true
+ if(!spot||spot.occupied)return false;chooseDesk(spot);return true
 }
 function reserveDeskLink(){
  if(!seat?.point)return;
@@ -84,10 +85,11 @@ function chooseStudySeat(){
  const r=interior;
  if(r?.i!==1)return;
  const {tables,bySeat,desks}=deskIndex(r);
- const last=desks.find(p=>bySeat.get(p).key===saveData.desk);
- let pick=seat?.point||last||desks.reduce((a,p)=>dist(a,here())<dist(p,here())?a:p);
+ const free=desks.filter(p=>!p.occupied);
+ const last=free.find(p=>bySeat.get(p).key===saveData.desk);
+ let pick=seat?.point||last||free.reduce((a,p)=>dist(a,here())<dist(p,here())?a:p);
  const zones=[...new Set(tables.map(t=>t.zone))];
- panel('挑一个座位','<div id="chairGrid"><div class="roomPrint"><div class="row between"><b>'+r.level+'</b><span>'+desks.length+' 席</span></div><canvas width="900" height="740" id="chairPlan" aria-label="图书馆选座平面图"></canvas><div class="chartKey"><span>我的位置</span><span>自习座</span><span>已选</span></div></div><div class="chairChoice"><div class="deskZones">'+zones.map((z,j)=>'<button zoneId="'+j+'">'+z+'</button>').join('')+'</div><div class="deskNumber"><button id="tableBack" aria-label="上一桌">‹</button><b id="tableName"></b><button id="tableForward" aria-label="下一桌">›</button></div><div id="tableSeats"></div><div id="chairInfo"></div><button class="gold" id="toSeat">入座自习</button><div class="row"><button id="seatsByFloor" class="alt">其他楼层</button>'+(last?'<button id="lastChair" class="alt">上次的座位</button>':'')+'</div></div></div>',true);
+ panel('挑一个座位','<div id="chairGrid"><div class="roomPrint"><div class="row between"><b>'+r.level+'</b><span>'+free.length+' / '+desks.length+' 席可选</span></div><canvas width="900" height="740" id="chairPlan" aria-label="图书馆选座平面图"></canvas><div class="chartKey"><span>我的位置</span><span>空座</span><span class="taken">有人</span><span>已选</span></div></div><div class="chairChoice"><div class="deskZones">'+zones.map((z,j)=>'<button zoneId="'+j+'">'+z+'</button>').join('')+'</div><div class="deskNumber"><button id="tableBack" aria-label="上一桌">‹</button><b id="tableName"></b><button id="tableForward" aria-label="下一桌">›</button></div><div id="tableSeats"></div><div id="chairInfo"></div><button class="gold" id="toSeat">入座自习</button><div class="row"><button id="seatsByFloor" class="alt">其他楼层</button>'+(last?'<button id="lastChair" class="alt">上次的座位</button>':'')+'</div></div></div>',true);
  const cv=$('chairPlan'),q=cv.getContext('2d'),rot=r.halfZ/r.halfX>1.7;
  const scale=Math.min(820/((rot?r.halfZ:r.halfX)*2),667/((rot?r.halfX:r.halfZ)*2));
  const map=(u,v)=>[450+scale*(rot?v:u),370+scale*(rot?-u:v)];
@@ -104,10 +106,10 @@ function chooseStudySeat(){
   rect(0,0,r.halfX+.22,r.halfZ+.22,'#9cb6af');rect(0,0,r.halfX,r.halfZ,'#f3eee1');
   for(let [u,v,w,d] of r.walls)if(w>.56||d>.56)rect(u,v,w,d,'#c8b99e');
   for(let b of tables)if(b.box)rect(b.x,b.z,b.box[2],b.box[3],b===t?'#b88438':'#90755b');
-  for(let p of desks)dot(p.x,p.z,Math.max(4,.335*scale),'#237969');
+  for(let p of desks)dot(p.x,p.z,Math.max(4,.335*scale),p.occupied?'#857f84':'#237969');
   for(let [,,u,v]of r.doors||[['dome','',7.85,0]])rect(u,v,.644,.64,'#ce7457');
   if(r.stairs)for(let i=0;i<14;i++)rect(r.stairs.x,r.stairs.start-i*.41,r.stairs.w/2,.124,'#859da8');
-  for(let p of t.entries)dot(p.x,p.z,Math.max(5,.428*scale),'#f0b231');
+  for(let p of t.entries)if(!p.occupied)dot(p.x,p.z,Math.max(5,.428*scale),'#f0b231');
   dot(x,z,13,'#fffeef');dot(x,z,9,'#157ac4');
   q.lineWidth=4;q.strokeStyle='#5b3d1d';q.beginPath();q.arc(...map(pick.x,pick.z),14,0,PI*2);q.stroke();
   $('tableName').textContent='第 '+numberDesk(t.n)+' 桌';
@@ -119,6 +121,7 @@ function chooseStudySeat(){
    if(!choices.length)continue;
    chairs+='<div class="chairs">'+choices.map(p=>{
     const j=t.entries.indexOf(p),name=String.fromCharCode(65+j);
+    if(p.occupied)return '<button disabled aria-label="座位 '+name+' · 有人" title="有人在自习">'+name+'</button>';
     return '<button placeId="'+j+'" aria-pressed="'+(pick===p)+'" aria-label="座位 '+name+'">'+name+'</button>'
    }).join('')+'</div>'
   }
@@ -129,20 +132,20 @@ function chooseStudySeat(){
   $('tableBack').onclick=()=>change(-1);$('tableForward').onclick=()=>change(1)
  }
  function change(step){
-  const t=bySeat.get(pick).table,group=tables.filter(b=>b.zone===t.zone);
+  const t=bySeat.get(pick).table,group=tables.filter(b=>b.zone===t.zone&&b.entries.some(p=>!p.occupied));
   const b=group[(group.indexOf(t)+step+group.length)%group.length];
-  pick=b.entries[Math.min(b.entries.length-1,t.entries.indexOf(pick))];render()
+  const same=b.entries[t.entries.indexOf(pick)];pick=same&&!same.occupied?same:b.entries.find(p=>!p.occupied);render()
  }
  cv.onclick=e=>{
   const b=cv.getBoundingClientRect(),u=(e.clientX-b.left)*900/b.width,v=(e.clientY-b.top)*740/b.height;
   let d=43;
-  for(let p of desks){
+  for(let p of free){
    const [a,b]=map(p.x,p.z),t=Math.hypot(u-a,v-b);
    if(t<d){d=t;pick=p}
   }
   render()
  };
- buttons('zoneId',i=>{pick=tables.find(t=>t.zone===zones[i]).entries[0];render()});
+ buttons('zoneId',i=>{pick=free.find(p=>bySeat.get(p).table.zone===zones[i])||pick;render()});
  if(last)$('lastChair').onclick=()=>{pick=last;render()};
  $('toSeat').onclick=()=>chooseDesk(pick);$('seatsByFloor').onclick=libraryMap;
  render()
@@ -163,7 +166,7 @@ function chairAtPointer(e){
    if(len<best){best=len;spot=p}
   }
  }
- if(!spot)return null;
+ if(!spot||spot.occupied)return null;
  for(let [a,b,w,d] of interior.walls){
   const partition=Math.max(w,d)>2.52&&Math.min(w,d)<.42;
   if(!partition&&Math.max(w,d)<.67)continue;

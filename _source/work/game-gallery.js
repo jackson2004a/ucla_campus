@@ -11,39 +11,39 @@ function courtView(i){
 }
 // Photo locations share navigation and camera controls, but never mint passport entries.
 const photoStops={
- 63:['Powell West','图书馆西山墙',-49.5,43,106,17,'hillRef','UCLA Semel Institute · 远景对照'],
- 64:['Powell Gable','图书馆檐口',4.7,20.5,178,43,'eaveRef','Hon Hoang · UCLA Alumni'],
- 65:['Engineering V','工程五号楼',-141,254,190,14,'fifthRef','UCLA Capital Programs'],
- 66:['Semel Institute','塞梅尔研究所',-259,735,85,17,'semelRef','UCLA Health · 2021.05.18'],
- 67:['Faculty Club','教职工俱乐部',244,217,66,5,'facultyRef','UCLA Facilities'],
- 68:['UCLA Police Station','校警楼',-258,548,271,6.5,'safetyRef','UCLA Capital Programs'],
- 69:['South Campus Cogeneration','南区能源站',-332,591,337,22,'powerRef','UCLA Capital Programs'],
- 70:['Parking 8','八号停车楼',-293,395,164,6,'eighthRef','ASUCLA'],
- 71:['CHS South Tower','健康科学中心南楼',-104,792,11,14,'chsRef','UCLA Capital Programs'],
- 72:['Young Library Entrance','研究图书馆入口',68,-249,0,19,'glowYrlRef','UCLA Capital Programs'],
- 54:['Anderson Courtyard','商学院圆庭',-120,-180,-133,14,'courtyardView','UCLA Anderson'],
- 55:['Cornell Hall','康奈尔厅',-139,-168,48,17,'cornView','UCLA Anderson'],
- 56:['Marion Anderson Hall','安德森大厅',-69,-142,3,11,'briskinView','UCLA Anderson'],
- 57:['La Kretz Garden Pavilion','植物园展亭',78,625,-46,6,'gardenView','Reed · UCLA Life Sciences'],
- 58:['Public Affairs Building','公共事务楼',240,-283,90,17,'publicView','UCLA Luskin'],
- 59:['Ostin Music Center B','奥斯汀音乐中心 B',159,264,12,9,'musicView','UCLA Music'],
- 60:['Orthopaedic Hospital Research Center','骨科研究楼',70,591,0,21,'researchView','Bielski'],
- 61:['Powell Entrance','图书馆门楼',16,17,207,24,'powellGateRef','ASUCLA'],
- 62:['Kaplan Entrance','卡普兰门廊',102,26,178,16,'kaplanGateRef','UCLA College'],
- 40:['Campbell Hall','坎贝尔楼',79,-119,1,14,'campVisit','UCLA AAP'],
- 41:['J.D. Morgan Center','摩根中心',-281,125,183,10,'morganVisit','UCLA Athletics'],
- 42:['Mo Ostin Basketball Center','篮球训练馆',-554,266,197,10,'moVisit','UCLA Athletics'],
- 43:['Wasserman Football Center','橄榄球中心',-432,319,270,6.4,'wassVisit','UCLA Athletics'],
- 44:['Pritzker Hall','普利兹克楼',130,253,165,27,'pritzVisit','UCLA Newsroom'],
- 45:['Ashe Center','学生健康中心',-236,132,0,15,'ashRef','UCLA Student Health'],
- 47:['Physics & Astronomy','物理与天文楼',55.8,122.8,180,19.5,'paOriginal','Ben Caffey'],
- 48:['Collins Center','科林斯中心',-182,-101,-29,14,'collinsRef','Bielski'],
- 49:['Wooden West','伍登西馆',-341,147,0,21,'woodWestRef','Bielski'],
- 50:['Gonda Center','贡达中心',-226,487,184,23,'gondaRef','Bielski'],
- 51:['Strathmore Building','斯特拉斯莫尔楼',-245,451,-86,13,'strathRef','Bielski'],
- 52:['California NanoSystems Institute','纳米科学研究所',-69,421,180,36,'cnsiRef','Bielski'],
- 53:['Neuroscience Research Building','神经科学研究楼',-109,498,173,31,'neuroRef','Bielski'],
- 46:['School of Dentistry','牙科学院',13,634,181,22,'dentalVisit','UCLA Dentistry']
+ 163:['Powell West','图书馆西山墙',-49.5,43,106,17,'hillRef','UCLA Semel Institute · 远景对照'],
+ 164:['Powell Gable','图书馆檐口',4.7,20.5,178,43,'eaveRef','Hon Hoang · UCLA Alumni'],
+ 165:['Engineering V','工程五号楼',-141,254,190,14,'fifthRef','UCLA Capital Programs'],
+ 166:['Semel Institute','塞梅尔研究所',-259,735,85,17,'semelRef','UCLA Health · 2021.05.18'],
+ 167:['Faculty Club','教职工俱乐部',244,217,66,5,'facultyRef','UCLA Facilities'],
+ 168:['UCLA Police Station','校警楼',-258,548,271,6.5,'safetyRef','UCLA Capital Programs'],
+ 169:['South Campus Cogeneration','南区能源站',-332,591,337,22,'powerRef','UCLA Capital Programs'],
+ 170:['Parking 8','八号停车楼',-293,395,164,6,'eighthRef','ASUCLA'],
+ 171:['CHS South Tower','健康科学中心南楼',-104,792,11,14,'chsRef','UCLA Capital Programs'],
+ 172:['Young Library Entrance','研究图书馆入口',68,-249,0,19,'glowYrlRef','UCLA Capital Programs'],
+ 154:['Anderson Courtyard','商学院圆庭',-120,-180,-133,14,'courtyardView','UCLA Anderson'],
+ 155:['Cornell Hall','康奈尔厅',-139,-168,48,17,'cornView','UCLA Anderson'],
+ 156:['Marion Anderson Hall','安德森大厅',-69,-142,3,11,'briskinView','UCLA Anderson'],
+ 157:['La Kretz Garden Pavilion','植物园展亭',78,625,-46,6,'gardenView','Reed · UCLA Life Sciences'],
+ 158:['Public Affairs Building','公共事务楼',240,-283,90,17,'publicView','UCLA Luskin'],
+ 159:['Ostin Music Center B','奥斯汀音乐中心 B',159,264,12,9,'musicView','UCLA Music'],
+ 160:['Orthopaedic Hospital Research Center','骨科研究楼',70,591,0,21,'researchView','Bielski'],
+ 161:['Powell Entrance','图书馆门楼',16,17,207,24,'powellGateRef','ASUCLA'],
+ 162:['Kaplan Entrance','卡普兰门廊',102,26,178,16,'kaplanGateRef','UCLA College'],
+ 140:['Campbell Hall','坎贝尔楼',79,-119,1,14,'campVisit','UCLA AAP'],
+ 141:['J.D. Morgan Center','摩根中心',-281,125,183,10,'morganVisit','UCLA Athletics'],
+ 142:['Mo Ostin Basketball Center','篮球训练馆',-554,266,197,10,'moVisit','UCLA Athletics'],
+ 143:['Wasserman Football Center','橄榄球中心',-432,319,270,6.4,'wassVisit','UCLA Athletics'],
+ 144:['Pritzker Hall','普利兹克楼',130,253,165,27,'pritzVisit','UCLA Newsroom'],
+ 145:['Ashe Center','学生健康中心',-236,132,0,15,'ashRef','UCLA Student Health'],
+ 147:['Physics & Astronomy','物理与天文楼',55.8,122.8,180,19.5,'paOriginal','Ben Caffey'],
+ 148:['Collins Center','科林斯中心',-182,-101,-29,14,'collinsRef','Bielski'],
+ 149:['Wooden West','伍登西馆',-341,147,0,21,'woodWestRef','Bielski'],
+ 150:['Gonda Center','贡达中心',-226,487,184,23,'gondaRef','Bielski'],
+ 151:['Strathmore Building','斯特拉斯莫尔楼',-245,451,-86,13,'strathRef','Bielski'],
+ 152:['California NanoSystems Institute','纳米科学研究所',-69,421,180,36,'cnsiRef','Bielski'],
+ 153:['Neuroscience Research Building','神经科学研究楼',-109,498,173,31,'neuroRef','Bielski'],
+ 146:['School of Dentistry','牙科学院',13,634,181,22,'dentalVisit','UCLA Dentistry']
 };
 let activeStop=-1;
 function walkToView(i){
@@ -56,7 +56,7 @@ function framedLocation(){
  const [name,cn,u,v,a]=photoStops[activeStop];
  return Math.hypot(x-u,z-v)<8&&Math.cos(yaw-a*rad)>.45?name:null
 }
-const previewOrder=[1,0,14,13,61,64,63,62,72,32,33,34,35,36,37,38,39,65,67,66,68,69,70,71,54,56,55,57,58,59,60,47,40,12,4,24,2,6,15,48,45,41,43,42,49,44,46,50,51,52,53,9,10,8,3,5,7,11,30,26,27,17,16,23,22,21,28,18,19,25,20,31,29];
+const previewOrder=[1, 0, 40, 42, 44, 41, 43, 46, 47, 45, 48, 49, 50, 51, 52, 53, 14, 13, 161, 164, 163, 162, 172, 32, 33, 34, 35, 36, 37, 38, 39, 165, 167, 166, 168, 169, 170, 171, 154, 156, 155, 157, 158, 159, 160, 147, 140, 12, 4, 24, 2, 6, 15, 148, 145, 141, 143, 142, 149, 144, 146, 150, 151, 152, 153, 9, 10, 8, 3, 5, 7, 11, 30, 26, 27, 17, 16, 23, 22, 21, 28, 18, 19, 25, 20, 31, 29];
 function renderTile(id,out){
  let p=places[id];
  let [a,b,h,v]=photoStops[id]?.slice(2,6)||courtFrames[id]||(id>=16?[p.x,p.z,p.a,p.b]:views[id].slice(1));
@@ -136,4 +136,3 @@ function sprintTick(t){
   $('rerun').onclick=startSprint;$('explore').onclick=leave
  }
 }
-

@@ -127,6 +127,7 @@ function buildPowellRoom(){
     piece(o,ebony,u,1.62,.095,3.32,3.24,.12);
     piece(o,trim,u,2.87,.11,1,1,1,new T.CircleGeometry(1.54,36,0,PI));
     piece(o,gilt,u,2.87,.34,1,1,1,portal);
+    if(j===0){readingDoor(room,A-.107,0,-PI/2,2.68,walnut,lit('pwWoodpanel',0xc4b198),bronze);continue}
     for(let s of [-1,1]){
      piece(o,walnut,u+.667*s,1.325,.21,1.29,2.65,.1);
      detailPlane(o,cab,u+.667*s,.66,.281,1.14,1.2);
@@ -433,7 +434,7 @@ function buildPowellRoom(){
   }
   if(!pref.quality)return;
   eye.updateMatrixWorld(true);
-  if(!changed&&(lastView.equals(eye.matrixWorld)&&lastProj.equals(eye.projectionMatrix)||performance.now()-lastRender<(pref.quality===1?55:25)))return;
+  if(!changed&&(lastView.equals(eye.matrixWorld)&&lastProj.equals(eye.projectionMatrix)&&(!room.readers||performance.now()-lastRender<240)||performance.now()-lastRender<(pref.quality===1?55:25)))return;
   reflected.projectionMatrix.copy(eye.projectionMatrix);
   reflected.matrix.copy(mirrorCam).multiply(eye.matrixWorld).multiply(reverse);
   reflected.matrixWorldNeedsUpdate=true;

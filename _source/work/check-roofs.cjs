@@ -16,7 +16,7 @@ function triangle(m,a,b,c,uv,roof,floor){
 const caps=s.split('\n').map(q=>q.trim()).filter(q=>/^airCap\((-419,|154,184,|69,-301,|149,-240,|205,-223,)/.test(q));
 assert.equal(caps.length,5);
 const code=piece('const dataset=','const $=')+piece('let seed=','const canvas=')+piece('const flights=','function finish(')+
- 'const noop=()=>{},photo=noop,box=noop,simple=()=>({userData:{}}),baseMat={},walls=[],flush=noop;function tri(...v){triangle(...v,roofAir,courtAir)}'+
+ 'const bin=()=>({}),noop=()=>{},photo=noop,box=noop,simple=()=>({userData:{}}),baseMat={},walls=[],flush=noop;function tri(...v){triangle(...v,roofAir,courtAir)}'+
  piece('const nearby=','const cladding=').replace(' const xs=p.map',' mark(idx);const xs=p.map')+
  caps.map((v,i)=>'mark('+[28,220,161,243,243][i]+');'+v).join('\n')+
  ';return dataset';

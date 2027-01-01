@@ -6,12 +6,12 @@ for(const [u,v,a] of [[-8,9,90],[19,3,-90],[-44,15,90],[-143,19,90],[27,16,-90],
  for(let s of [-1,1])piece(p,0x273332,.8*s,.22,0,.088,.46,.46);
  benchSeats.push({x:u,z:v,a})
 }
-function nearSeat(){let near=interior?.i===1?1.7:interior?2.6:3.6,chosen=null;for(const p of interior?.seats||benchSeats){const d=dist(p,here());if(d<near&&Math.abs((p.h||0)-(interior?floorY():0))<1){near=d;chosen=p}}return chosen}
+function nearSeat(){let near=interior?.i===1?1.7:interior?2.6:3.6,chosen=null;for(const p of interior?.seats||benchSeats){if(p.occupied)continue;const d=dist(p,here());if(d<near&&Math.abs((p.h||0)-(interior?floorY():0))<1){near=d;chosen=p}}return chosen}
 function sitAt(k,assigned){
  if(k!=null){campusReturn();leave();let p=benchSeats[k];relocate(p.x,p.z,p.a,0)}
  if(seat){stand();return}
  let p=assigned||(k!=null?benchSeats[k]:nearSeat());
- if(!p)return notice('走近一把空椅子，按 X 坐下');
+ if(!p||p.occupied)return notice('走近一把空椅子，按 X 坐下');
  if(drone||sea)return;endRoute();setMode('walk');seat={x,z,oldPitch:pitch,oldYaw:yaw};x=p.x;z=p.z;yaw=p.a*rad;pitch=-.02;if(p.desk)beginDesk(p)
 }
 function stand(){if(seat){endDesk();x=seat.x;z=seat.z;seat=null;lastExtra=""}}

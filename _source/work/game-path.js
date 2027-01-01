@@ -45,10 +45,14 @@ function lineFree(a,b){
  return true
 }
 
-const prevNode=new Int32Array(N),score=new Float64Array(N),seen=new Uint8Array(N);
+const prevNode=new Int32Array(N),score=new Float32Array(N),seen=new Uint16Array(N);
+let searchRound=0;
 function path(from,to,cycling=false){
  const src=nearestCell(from.x,from.z),end=nearestCell(to.x,to.z);
- prevNode[src]=-1;score.fill(Infinity);seen.fill(0);
+ // Odd marks are open cells, even marks are closed. Avoid clearing the full campus on every route.
+ if(searchRound>=65534){seen.fill(0);searchRound=0}
+ const open=++searchRound,closed=++searchRound;
+ prevNode[src]=-1;seen[src]=open;
  const heap=[];
  function push(id,f){
   let i=heap.length;while(i&&heap[(i-1)>>1][1]>f){heap[i]=heap[(i-1)>>1];i=(i-1)>>1}
@@ -70,17 +74,17 @@ function path(from,to,cycling=false){
  score[src]=0;push(src,0);
  while(heap.length){
   let i=pop();if(i===end)break;
-  if(seen[i])continue;seen[i]=1;
+  if(seen[i]===closed)continue;seen[i]=closed;
   for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
    let k=i+a+b*W;
-   if(!cost[k]||seen[k]||(a&&b&&(!cost[i+a]||!cost[i+b*W])))continue;
+   if(!cost[k]||seen[k]===closed||(a&&b&&(!cost[i+a]||!cost[i+b*W])))continue;
    const g=score[i]+(a&&b?1.414:1)*cost[k]*(cycling&&stair[k]?2.1:1);
-   if(g>=score[k])continue;
+   if(seen[k]===open&&g>=score[k])continue;seen[k]=open;
    const dx=Math.abs(gx(k)-gx(end)),dz=Math.abs(gz(k)-gz(end));
    score[k]=g;prevNode[k]=i;push(k,g+1.86*(Math.max(dx,dz)+.414*Math.min(dx,dz)))
   }
  }
- if(!isFinite(score[end]))return null;
+ if(seen[end]!==open)return null;
  let pts=[];
  for(let i=end;i>=0;i=prevNode[i])pts.push({x:gx(i),z:gz(i)});
  pts.reverse();pts.unshift(from);pts.push({x:to.x,z:to.z});
@@ -155,4 +159,3 @@ function guideTick(dt){
  $('direction').style.transform='rotate('+wrap(ang-yaw)+'rad)';
  $('meters').textContent=Math.ceil(lengthOf(line))+' m · '+(auto?'自动跟随中':'沿箭头前进')
 }
-
