@@ -16,14 +16,33 @@ function studyDuration(){
  const n=Math.floor((t.elapsed+(t.started?Date.now()-t.started:0))/1000);
  return [Math.floor(n/60),n%60].map(t=>String(Math.max(0,t)).padStart(2,'0')).join(':')
 }
+// Shallow occlusion at the point of contact, feathered out onto the writing surface.
+function deskContact(parent,x,z,w,d,alpha){
+ const pad=canvas(288,192),g=pad.getContext('2d');
+ g.fillStyle='#0e0905';g.shadowColor='#130e08';g.shadowBlur=13;g.shadowOffsetY=6;
+ g.beginPath();g.roundRect(23,22,242,148,13);g.fill();
+ const shade=new T.MeshBasicMaterial({map:texture(pad),transparent:true,opacity:alpha,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1});
+ return detailPlane(parent,shade,x,.001,z,w*1.21,d*1.31,-PI/2)
+}
+
+
 function makeDesk(){
  const root=new T.Group(),laptop=group(root),book=group(root),steel=lit(null,0xb2b5bb,1,1,.36,.32),ink=lit(null,0x24272b),brass=lit(null,0xc19b5e);
  const screen=canvas(1200,740),page=canvas(1520,1000);
  const screenMap=texture(screen),pageMap=texture(page);
+ deskContact(laptop,0,-.651,.509,.328,.51);
+ deskContact(book,.002,-.674,.589,.38,.42);
+ deskContact(root,-.435,-.716,.27,.176,.41).rotation.set(-PI/2,.12,0,'YXZ');
  const lid=group(laptop,0,.018,-.807);lid.rotation.x=-.247;
  piece(laptop,steel,0,.011,-.654,.496,.019,.319);
+ piece(laptop,ink,0,.0052,-.653,.485,.005,.314);
+ piece(laptop,0x8d8b86,0,.017,-.493,.079,.004,.003);
+ for(let s of [-1,1]){
+  cyl(laptop,ink,.166*s,.023,-.8,.026,.089,.026).rotation.z=PI/2;
+  for(let j=0;j<4;j++)piece(laptop,ink,.248*s,.01,-.766+.03*j,.0016,.005,.018)
+ }
  piece(laptop,ink,0,.018,-.693,.46,.009,.186);
- detailPlane(laptop,simple(photo('stKeyboard')),0,.0238,-.696,.457,.173,-PI/2);
+ detailPlane(laptop,simple(photo('plKey')),0,.0238,-.696,.457,.173,-PI/2);
  piece(laptop,0x91979a,0,.021,-.557,.172,.002,.089);
  piece(laptop,steel,0,.022,-.557,.166,.002,.082);
  piece(lid,steel,0,.168,0,.496,.339,.013);
@@ -38,8 +57,11 @@ function makeDesk(){
  const pen=group(book,.338,.018,-.65);pen.rotation.x=PI/2;pen.rotation.z=.12;
  cyl(pen,0x16416a,0,0,0,.018,.211,.018);cyl(pen,brass,0,-.079,0,.019,.016,.019);cyl(pen,ink,0,.111,0,.012,.025,.012);
  const caseBox=group(root,-.437,.012,-.723);caseBox.rotation.y=.12;
- piece(caseBox,0x182631,0,0,0,.248,.023,.261);
- detailPlane(caseBox,simple(photo('stSleeve')),0,.013,0,.225,.076,-PI/2);
+ const cloth=lit('plTextile',0x83858d,3,2,.75);
+ piece(caseBox,cloth,0,0,0,.266,.023,.172);
+ for(let s of [-1,1])cyl(caseBox,cloth,s*.129,.001,0,.024,.169,.022).rotation.x=PI/2;
+ piece(caseBox,brass,.118,.006,.067,.014,.004,.046);
+ detailPlane(caseBox,simple(photo('plZip')),0,.013,0,.261,.164,-PI/2);
  root.visible=false;
  return {root,laptop,book,monitor,writing,screen,page,screenMap,pageMap}
 }
@@ -100,7 +122,7 @@ function paintDesk(){
 
 function setDeskMode(mode){
  studyState.mode=mode;rememberDesk();
- pitch=mode==='book'?-1.165:seat.top>.9?-.202:-.365;zoom=mode==='book'?1.56:1.354;
+ pitch=mode==='book'?-1.165:seat.top>.9?-.202:-.326;zoom=mode==='book'?1.56:1.215;
  yaw=seat.facing*rad;vp();paintDesk();syncDesk()
 }
 function turnPage(dir){studyState.page=(studyState.page+dir+3)%3;rememberDesk();paintDesk();syncDesk()}

@@ -1,6 +1,8 @@
 # ucla_campus · Westwood in autumn
 
-[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae) · [De Neve 广场](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&start=DeNevePlaza) · [Olympic Hall](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&start=OlympicHall) · [主阅览室](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&game=library&wing=main) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&game=study) · [U1 校巴](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&game=bus&line=U1) · [U2 校巴](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&game=bus&line=U2) · [羽毛球](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&game=badminton) · [主厅 18-D](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&game=study&seat=main-18-4) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-50551189ae&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-50551189ae)
+[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97) · [De Neve 广场](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&start=DeNevePlaza) · [Olympic Hall](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&start=OlympicHall) · [主阅览室](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&game=library&wing=main) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&game=study) · [U1 校巴](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&game=bus&line=U1) · [U2 校巴](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&game=bus&line=U2) · [羽毛球](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&game=badminton) · [主厅 18-D](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&game=study&seat=main-18-4) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-cdc4de2e97&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-cdc4de2e97)
+
+![Powell 主厅彩绘、绿灯书桌、圆厅与夜间自习厅](UCLA-Powell-Life.jpg)
 
 ![De Neve、Olympic Hall、Powell 主厅和同桌自习](UCLA-Campus-Life.jpg)
 
@@ -13,6 +15,14 @@
 仓库根目录的 `index.html` 是 GitHub Pages 单机版，可下载后直接打开。源码在 `_source/work/`。在 `_source/` 运行 `python3 work/game-build.py` 可以生成同版本离线文件；网页版另有图标、分享信息与版本标记。
 
 用支持 WebGL 2 的桌面浏览器打开 UCLA-Walk.html。离线单机、无需账号。可两人使用一台设备轮流玩部分活动。浏览器保存护照、金币、背包、衣橱、寻章和最佳成绩；隐私窗口、文件路径变化或清除浏览器数据可能影响存档。
+
+## Powell · 修缮后的阅览室
+
+打开 `?game=library&wing=main` 站在二层主厅。按 **V** 依次对照修缮项目的全景、八角穹顶、星形木格和历史高窗照片；按 **M** 可去圆厅或其他楼层。平桌用单盏绿灯，斜面书桌用长条灯，坐下按 **C** 看桌面或自己。
+
+- [Colins Lozada / Moore Ruble Yudell · Powell Library Seismic Improvements](https://www.moorerubleyudell.com/project/ucla-powell-library-seismic-improvements/)：[主厅](https://www.moorerubleyudell.com/wp-content/uploads/2025/07/598-Pow_0039.jpg)、[穹顶](https://www.moorerubleyudell.com/wp-content/uploads/2025/07/598-Pow_0044.jpg)、[木格](https://www.moorerubleyudell.com/wp-content/uploads/2025/07/598-Pow_0049.jpg)。2025-07 是上传路径，非已核实拍摄日。
+- [UCLA Newsroom · Powell Library Reading Room](https://newsroom.ucla.edu/file?fid=52e858e5f6091d782f0016cd)：原图 5616 × 3744，EXIF 2013-11-22，用于高窗、灰泥和局部木作。圆厅和设备照片来自 UCLA Library，见取材册。
+- `work/powell-detail.json` 包含新贴图、表面细节及原图对照；`game-powell.js` 负责主厅、书架、绿灯和光照。拱窗、地砖、彩绘与设备取自照片，重复区域经透视矫正和拼接，尺寸、家具与光线部分为模拟。
 
 ## The Hill 与图书馆里的同学
 
@@ -91,7 +101,7 @@
 
 从首页点「全部活动 → Powell 主阅览室」，或使用预览地址 `/UCLA-Walk.html?game=library`。沿主通道走到中庭，拖动鼠标抬头看穹顶。按 X 坐下，按 V 对照多张 UCLA 实拍，M 打开楼层导览，选择「回到校园」出馆。需要提高帧率时，可在「环境设置」选择流畅画质，关闭室内地板反射。
 
-- 主阅览室在二楼。长宽高依据 [UCLA Library 的建筑指南（第 2 页）](https://static.library.ucla.edu/craftassetsprod/documents/PowellArchitecture.pdf) 中的 212 × 56 英尺及穹顶顶高 63 英尺设定。灯罩、窗格、书脊、桌板、柜面材质取自真实照片，经裁切、校色和透视校正。地砖、八角星纹、木梁细节、家具排布和光照为游戏重建，未作现场扫描。按键进出主厅，未模拟从一层到二层的完整路线。
+- 主阅览室在二楼。长宽高依据 [UCLA Library 的建筑指南（第 2 页）](https://static.library.ucla.edu/craftassetsprod/documents/PowellArchitecture.pdf) 中的 212 × 56 英尺及穹顶顶高 63 英尺设定。灯罩、窗格、书脊、桌板、柜面材质取自真实照片，经裁切、校色和透视校正。黑红地砖和八角星纹以实拍校正，家具排布和光照为游戏重建，未作现场扫描。按键进出主厅，未模拟从一层到二层的完整路线。
 - 参考与材质：[UCLA 招生办主阅览室](https://admission.ucla.edu/sites/default/files/slider-mid/04-library-interior%402x.jpg)、[UCLA Magazine 图集](https://newsroom.ucla.edu/magazine/memories-of-powell)、[UCLA 新闻室](https://newsroom.ucla.edu/search?q=powell+reading+room)、[UCLA Library](https://www.library.ucla.edu/visit/locations/powell-library/)。
 - 其他地标：[Royce Hall 官方摄影](https://roycehall.org/about/gallery/)、[Ackerman Union](https://www.asucla.ucla.edu/ucla/ucla-ackerman-union-1)、[ASUCLA 活动室照片](https://www.asucla.ucla.edu/ucla/ucla-ackerman-union)、[Kerckhoff Hall](https://www.asucla.ucla.edu/ucla/history-of-kerckhoff-hall)、[UCLA 校园图集](https://admission.ucla.edu/visit)。各处功能区为游玩做了调整，礼堂细节引用在可步行的画廊中。
 - 源文件：`game-powell.js` 主厅几何、灯光和反射，`game-landmarks.js` 校园外墙与实拍面板，`game-interiors.js` 室内家具、碰撞和座位。`game-floors.js` 负责 Powell 楼层，`game-study.js` 管理电脑、笔记与计时；`game-commons.js` 细化外围建筑。贴图分别内嵌于 `work/landmarks.json` 和 `work/study.json`。

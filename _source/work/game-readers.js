@@ -252,6 +252,7 @@ function installReaders(r,reserved=new URL(location.href).searchParams.get('seat
   const actor=scholar(cast,123+j+7*n,false);
   walkers.push(studentRoute(actor,route,[.266,.682,.047][j]));
  }
+ for(const pc of r.workstations||[])if(pc.spot.occupied)pc.monitor.material=pc.awakeScreen;
  const redraw=studentBatch(r.scene,cast);
  studentBatch(r.scene,staticProps)();
  r.readers={total,walkers,tick(t,cam){

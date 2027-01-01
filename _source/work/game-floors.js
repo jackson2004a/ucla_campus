@@ -3,12 +3,12 @@
 const powellStops={
  hall:['1F','夜间自习厅','Night Powell · 6 间小组室','stStair'],
  lab:['1F','电脑区 145','CLICC Lab · 设备借用','stLoan'],
- main:['2F','主阅览室','Main Reading Room','pwRoomPhoto'],
+ main:['2F','主阅览室','Main Reading Room','plReading'],
  dome:['2F','圆厅与期刊区','Rotunda · Rose Gilbert','stRound'],
  media:['2F','影音室 270','Instructional Media Lab','stMedia'],
  upper:['3F','技术教室','307 · 320B · 320 · 330','stRoom']
 };
-const powellShots={hall:[['stStair','Powell 楼梯 · UCLA Facilities 修复记录'],['stLoan','CLICC 借用柜台 · UCLA Library']],lab:[['stLoan','CLICC · UCLA Library'],['stBag','CLICC · UCLA Library']],media:[['stMedia','Powell 270 · UCLA Library'],['stSide','影音室工位 · UCLA Library']],upper:[['stRoom','Powell 307 · Kelly Ma / UCLA Library'],['stBag','CLICC 设备 · UCLA Library']],main:[['pwRoomPhoto','Powell 主阅览室 · UCLA Newsroom'],['stDay','Powell 自习桌 · UCLA Library · 2025.04 文件名'],['pwReference','Powell · UCLA Magazine']],dome:[['stRound','Powell 圆厅 · UCLA Library'],['stStair','楼梯间 · UCLA Facilities'],['pwReference','Powell 馆内 · UCLA Magazine']]};
+const powellShots={hall:[['stStair','Powell 楼梯 · UCLA Facilities 修复记录'],['stLoan','CLICC 借用柜台 · UCLA Library']],lab:[['stLoan','CLICC · UCLA Library'],['stBag','CLICC · UCLA Library']],media:[['stMedia','Powell 270 · UCLA Library'],['stSide','影音室工位 · UCLA Library']],upper:[['stRoom','Powell 307 · Kelly Ma / UCLA Library'],['stBag','CLICC 设备 · UCLA Library']],main:[['plReading','主阅览室 · Colins Lozada / Moore Ruble Yudell'],['plCeiling','八角穹顶彩绘 · Colins Lozada / Moore Ruble Yudell'],['plRoof','雕花与木格 · Colins Lozada / Moore Ruble Yudell'],['plHistoric','阅览室高窗 · UCLA Newsroom · 2013.11.22'],['stDay','Powell 自习桌 · UCLA Library · 2025.04 文件名'],['pwReference','Powell · UCLA Magazine']],dome:[['stRound','Powell 圆厅 · UCLA Library'],['stStair','楼梯间 · UCLA Facilities'],['pwReference','Powell 馆内 · UCLA Magazine']]};
 const powellDeskRooms=[
  ['hall','Night Powell','夜间自习 小组室 讨论室'],
  ['lab','145','电脑区 CLICC Lab'],['main','Main Reading Room','主阅览室 主厅'],
@@ -64,13 +64,14 @@ function powellInterior(k){
  scene.background=new T.Color(0xd3c8b2);
  const hemi=new T.HemisphereLight(0xfff8e9,0xc5bfb8,1.95),sun=new T.DirectionalLight(0xfff4da,1.17);
  sun.position.set(-11,17,7);scene.add(hemi,sun);
- const oak=lit('pwWalnut',0xba9378,1,1,.48),metal=lit(null,0x494c50),gold=lit(null,0xb49658),slate=lit(null,0x20465d),cream=lit(null,0xeee7d9);
+ const oak=roomOak(0xe2c4aa),metal=lit(null,0x494c50),gold=lit(null,0xb49658),slate=lit(null,0x20465d),cream=lit(null,0xeee7d9);
  const traditional=isHall||circle;
- const finish=traditional?lit('stPlaster',0xfff8e5,4,3):lit('stWall',0xd2dade,1,1);
- const white=lit(null,0xe6e4de),seatPaint=traditional?oak:lit(null,0x47687f);
+ const finish=circle?finishMaterial('plClay',0xf9eadf,5,5,'plBrickRelief',.37,.77):isHall?finishMaterial('plLime',0xf8f1e6,6,1,'plLimeRelief',.26,.91):lit('stWall',0xd2dade,1,1);
+
+ const white=lit(null,0xe6e4de);
  const plaster=traditional?finish:white,wood=traditional?oak:metal;
- const chairSeat=lit('pwUpholstery',traditional?0xb27643:0x43657c);
- const neon=new T.MeshBasicMaterial({color:0xfff7dc}),windowMat=simple(photo('stArch')),blue=simple(photo('stBlue')),glass=simple(photo('stGlass'));
+ const chairSeat=traditional?roomOak(0xd3b49b):lit('plTextile',0xb9cbdd,3,3);
+ const neon=new T.MeshBasicMaterial({color:0xfff7dc}),windowMat=simple(photo('stArch')),blue=simple(photo('stBlue')),glass=simple(photo('plBlindSide'));
  const box=(m,x,h,z,w,b,d)=>piece(root,m,x,h,z,w,b,d);
  const barrier=(x,z,w,d)=>room.walls.push([x,z,w*.5+.2,d*.5+.2,0]);
  const solid=(m,x,z,w,d,h)=>{box(m,x,h*.5,z,w,h,d);barrier(x,z,w,d)};
@@ -84,17 +85,47 @@ function powellInterior(k){
   placard(f,label,0,2.937,.142,width,.461,'#163142','#f9eacd',57);
   room.doors.push([dest,powellStops[dest]?.[1]||'出馆',x+Math.sin(a)*.82,z+Math.cos(a)*.82])
  }
+ const swivelBack=lit('plTextile',0x8697aa,3,1),metalLeg=lit(null,0x49505a,1,1,.38,.56);
+ const wheels=lit(null,0x292a2d),woodSide=roomOak(0x9e7960,false),cushion=lit('plTextile',0x919faa,3,3);
+ const backArc=new T.CylinderGeometry(.437,.425,1,14,1,true,-.59,1.18);
  function seatAt(x,z,s,desk=true,h=.81){
-  box(wood,x,.471,z,.5,.074,.504);box(chairSeat,x,.525,z,.482,.054,.476);
-  box(seatPaint,x,.811,z+s*.221,.504,.547,.074);
-  for(let a of [-1,1])for(let b of [-1,1])box(wood,x+a*.191,.239,z+b*.19,.043,.478,.043);
+  const seat=group(root,x,0,z);seat.rotation.y=s===1?0:PI;
+  if(traditional){
+   piece(seat,oak,0,.477,0,.508,.069,.491);
+   piece(seat,chairSeat,0,.514,0,.485,.032,.457);
+   for(let k of [-1,1]){
+    piece(seat,woodSide,k*.215,.508,.212,.049,.996,.048).rotation.x=.059;
+    piece(seat,woodSide,k*.211,.232,-.184,.051,.449,.051);
+    piece(seat,oak,k*.203,.211,0,.032,.034,.424)
+   }
+   for(let k=-3;k<=3;k++)piece(seat,oak,k*.059,.738,.248-k*k*.003,.032,.451,.032).rotation.x=.041;
+   piece(seat,woodSide,0,.987,-.171,1,.088,1,backArc);
+   piece(seat,oak,0,.156,.204,.422,.039,.041)
+  }else{
+   cyl(seat,metalLeg,0,.267,0,.068,.413,.068);
+   cyl(seat,wheels,0,.397,0,.128,.142,.128);
+   for(let k=0;k<5;k++){
+    const arm=group(seat);arm.rotation.y=k*PI*.4;
+    piece(arm,metalLeg,0,.092,.133,.038,.038,.28).rotation.x=.14;
+    cyl(arm,wheels,0,.048,.256,.084,.054,.084).rotation.z=PI/2
+   }
+   orb(seat,wheels,0,.455,0,.566,.104,.518);
+   orb(seat,cushion,0,.497,0,.551,.103,.505);
+   for(let k of [-1,1])piece(seat,metalLeg,k*.203,.672,.221,.025,.437,.036).rotation.x=.102;
+   for(let j=0;j<6;j++)piece(seat,swivelBack,0,.718+.059*j,-.163+.006*j,1,.041,1,backArc);
+   piece(seat,wheels,0,1.066,-.124,1,.059,1,backArc)
+  }
+  shade(x,z,1.14,1.16);
   barrier(x,z,.448,.447);room.seats.push({x,z,a:s===1?0:180,h:0,desk,top:h+.009})
  }
- const floor=traditional?lit('stLanding',0xf0dccd,Math.round(A/1.11),Math.round(B/1.11)):lit('stFloor',0xb7c0c8,6,6);
+
+ const floor=traditional?finishMaterial('plTile',0xffefdb,A*.52,B*.52,'plRelief',.22,.495):finishMaterial('plCarpet',0xe7e1d4,A*.58,B*.58,'plCarpetRelief',.386,.74);
  const beam=lit('stTimber',0xd7af9a,4,1),band=lit('stBand',0xe3c1aa,3,1);
- const ceiling=traditional?lit('pwStars',0xffe5bc,14,12):lit('stCeil',0xf5f7fa,12,10);
- const deskWood=lit('pwDeskTop',traditional?0xffe0b1:0xe9c899,2,1,.31);
- const divider=lit('stPanel',0xe98d60),display=simple(photo('stMonitor')),boards=lit('stBoard',0xffffff),shelves=lit('pwStacks',0xfff3db);
+ const ceiling=traditional?lit('plCoffer',0xffebd2,12,9):lit('plCeil',0xecf0f2,14,13);
+ const deskWood=finishMaterial('plOak',traditional?0xffecd4:0xfde6ce,2,1,'plWoodRelief',.23,.398);
+ const booksAlong=stacksForRoom(),readingLamp=readingLampParts();
+ const mediaBack=lit('plPCBack',0xfffbf6),felt=finishMaterial('plFelt',0xfff5dd,2,1,'plFeltRelief',.28,.46);
+ const divider=lit('plCubicle',0xfbc7b2),display=simple(photo('stMonitor')),boards=lit('stBoard',0xffffff),shelves=lit('plPanel',0xb9a186);
  const shadowMap=canvas(128,128),ctx=shadowMap.getContext('2d'),grad=ctx.createRadialGradient(64,64,0,64,64,64);
  for(let [i,o] of [[0,.72],[.45,.44],[.8,.12],[1,0]])grad.addColorStop(i,'rgba(19,11,5,'+o+')');
  ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
@@ -102,6 +133,7 @@ function powellInterior(k){
  const shade=(x,z,w,d)=>detailPlane(root,soft,x,.013,z,w,d,-PI/2);
  function table(x,z,n=2,double=true,pc=false,step=1.31){
   const w=n*step-.072,d=double?1.52:1.42;
+  if(traditional)box(felt,x,.8105,z,w-.105,.003,d-.114);
   box(deskWood,x,.769,z,w,.082,d);box(wood,x,.68,z,w-.128,.1,d-.19);
   barrier(x,z,w-.084,d-.15);shade(x,z,w+1.75,3.8);
   for(let i of [-1,1])for(let j of [-1,1])box(wood,x+i*(w*.5-.114),.363,z+j*(d/2-.128),.088,.725,.088);
@@ -113,7 +145,16 @@ function powellInterior(k){
     box(metal,u,.837,z-.409,.373,.047,.242);
     box(metal,u,1.053,z-.421,.068,.422,.061);
     box(0x202226,u,1.269,z-.4,.741,.473,.063);
-    detailPlane(root,display,u,1.27,z-.365,.697,.419);
+    const monitor=detailPlane(root,quietScreen,u,1.27,z-.365,.697,.419);
+    monitor.userData.dynamic=true;
+    room.workstations.push({spot:room.seats.at(-1),monitor,awakeScreen});
+    box(0xaab2a5,u+.26,1.048,z-.363,.019,.004,.007);
+    detailPlane(root,soft,u,.813,z-.186,.815,.823,-PI/2);
+    detailPlane(root,soft,u,.814,z+.361,.765,.427,-PI/2);
+    detailPlane(root,mediaBack,u,1.269,z-.434,.725,.451,0,PI);
+    box(0x333943,u,.828,z+.348,.423,.026,.194);
+    detailPlane(root,computerKeys,u,.844,z+.348,.408,.17,-PI/2);
+    orb(root,metal,u+.318,.842,z+.35,.074,.045,.127);
     if(media){
      box(divider,u,1.09,z-.673,step,.622,.047);
      for(let s of [-1,1])box(divider,u+s*(step/2-.019),1.09,z-.053,.039,.613,1.23);
@@ -121,8 +162,7 @@ function powellInterior(k){
     }
    }else if(traditional&&double&&j<n-1){
     const a=u+step/2;
-    cyl(root,gold,a,.839,z,.198,.053,.198);cyl(root,gold,a,1.024,z,.027,.4,.027);
-    box(0x205348,a,1.208,z,.467,.124,.179);box(neon,a,1.142,z,.407,.014,.142)
+    readingLamp(root,a,.817,z);detailPlane(root,lampLight,a,.814,z,1.31,1.362,-PI/2)
    }
   }
  }
@@ -136,13 +176,19 @@ function powellInterior(k){
   piece(o,oak,0,1.24,0,w,2.48,.45);
   for(let i=0,n=Math.ceil(w/1.2);i<n;i++){
    let u=(i+.5)*w/n-w/2;
-   detailPlane(o,shelves,u,1.2,.231,w/n-.05,2.21);
-   for(let j=0;j<6;j++)piece(o,oak,u,.124+j*.439,.242,w/n,.037,.097)
+   detailPlane(o,shelves,u,1.2,.227,w/n-.05,2.21);
+   for(let j=0;j<5;j++)booksAlong(o,(i+3)*311+j+Math.floor(z*4),u,.147+j*.439,.269,w/n-.094,.42);
+   piece(o,oak,u-w/(2*n),1.23,.266,.056,2.365,.179);
+   for(let j=0;j<6;j++)piece(o,oak,u,.124+j*.439,.282,w/n,.037,.183)
   }
   piece(o,oak,0,2.467,0,w+.099,.116,.569);
   if(a)barrier(x,z,.46,w);else barrier(x,z,w,.46);
   room.books.push({x,z})
  }
+ const computerKeys=simple(photo('plKey'));
+ const quietScreen=simple(photo('plSleep'),0x8395ab),awakeScreen=simple(photo('plMedia'),0xc6d2de);
+ const lampLight=new T.MeshBasicMaterial({map:texture(shadowMap),color:0xfad892,transparent:true,opacity:.26,depthWrite:false,blending:T.AdditiveBlending});
+ room.workstations=[];
  const phones=new T.TorusGeometry(.104,.014,7,17,PI);
  box(floor,0,-.092,0,2*A,.184,2*B);
  for(let s of [-1,1]){
@@ -159,7 +205,7 @@ function powellInterior(k){
   for(let v=-B+1.2;v<B;v+=1.2)box(white,0,H-.018,v,A*2,.033,.027);
   for(let u=-A+2.4;u<A-1;u+=4.8)for(let v=-B+2.4;v<B-1;v+=4.8)box(neon,u,H-.042,v,1.14,.033,1.14)
  }
- const stone=lit('pwTiles',0xdfbda1,1,1),star=lit('pwStars',0xffd9ac);
+ const stone=lit('plLime',0xd8bc9e,1,1),star=lit('plBoss',0xffd9ac);
  const shaft=new T.CylinderGeometry(.39,.418,1,8);
  function pillar(x,z){
   piece(root,finish,x,H*.5,z,1,H,1,shaft);
@@ -264,19 +310,26 @@ function powellInterior(k){
   }
   shape.holes.push(hole);
   piece(root,finish,0,H,0,1,1,1,new T.ShapeGeometry(shape)).rotation.x=PI/2;
-  const brick=lit('stBrick',0xfae3ce,3,6),mosaic=lit('stMosaic',0xfff5e6,3,1);
-  const vault=lit('stCoat',0xfff5df,3,3),cove=lit('stCove',0xffe8cf,3,1);
-  const clerestory=archGeometry(1.04,2.51),light=simple(photo('stFrame'));
+  const brick=finishMaterial('plClay',0xfff0e7,2,3,'plBrickRelief',.44,.78),mosaic=lit('plBrickwork',0xffe9d9,1,1);
+  const vault=finishMaterial('plLime',0xffceb1,4,3,'plLimeRelief',.334,.936);
+  const well=lit('plRotundaTrim',0xffedd8,5,1);
+  const cove=lit('plRotundaTrim',0xffe8cf,4,1),border=lit('plRim',0xffebd8,3,1);
+  const clerestory=archGeometry(1.04,2.51),light=simple(photo('plRotundaPane'));
   const molding=new T.TorusGeometry(.547,.09,9,26,PI);
   piece(root,vault,0,top,0,1,1,1,new T.CircleGeometry(corner+.025,8,PI/8)).rotation.x=PI/2;
-  detailPlane(root,lit('stStar',0xfff5df),0,top-.017,0,3.7,3.7,PI/2);
+  const roseGeo=new T.CircleGeometry(1.67,16,PI/16);
+  piece(root,lit('plRose',0xffeed7),0,top-.034,0,1,1,1,roseGeo).rotation.x=PI/2;
+  const terracotta=lit('plLime',0xb85c43),creamTrim=lit('plLime',0xffe0c5),keystone=lit('plBrickwork',0x824434);
+  const voussoir=new T.RingGeometry(.513,.629,4,1,0,PI/13);
   for(let j=0;j<8;j++){
    const t=sector*j,g=group(root,-Math.sin(t)*R,0,-Math.cos(t)*R);
    g.rotation.y=t;
    piece(g,brick,0,(base+H)/2,-.081,edge+.161,base-H+.29,.188);
    piece(g,vault,0,(top+base)/2,-.09,edge+.146,top-base,.218);
    piece(g,cove,0,top-.19,.044,edge,.391,.189);
-   piece(g,mosaic,0,base-.654,.052,edge,1.026,.165);
+   piece(g,mosaic,0,base-.759,.052,edge,1.004,.165);
+   piece(g,border,0,base-.121,.19,edge,.247,.056);
+   piece(g,well,0,H+.139,.165,edge,.279,.042);
    for(let h of [base-.024,base-1.212,H+.178])piece(g,brick,0,h,.077,edge,.148,.183);
    // Five lights on each cardinal wall, two on each diagonal.
    for(let u of j%2?[-.69,.69]:[-2.535,-1.273,0,1.273,2.535]){
@@ -284,7 +337,12 @@ function powellInterior(k){
     piece(g,stone,u,base+2.251,.159,1,1,1,molding);
     for(let s of [-1,1])piece(g,stone,u+s*.53,base+1.251,.135,.106,2.021,.13);
     piece(g,metal,u,base+1.388,.155,.023,2.204,.043);
-    piece(g,metal,u,base+1.288,.158,1.045,.021,.042)
+    piece(g,metal,u,base+1.288,.158,1.045,.021,.042);
+    for(let b=0;b<13;b++)piece(g,b%2?terracotta:creamTrim,u,base+2.251,.268,1,1,1,voussoir).rotation.z=PI*b/13;
+    for(let b=0;b<7;b++){
+     const phi=PI*(b+.5)/7;
+     piece(g,keystone,u+.7*Math.cos(phi),base+2.251+.7*Math.sin(phi),.14,.16,.085,.046).rotation.z=phi
+    }
    }
   }
   const iron=lit(null,0x302632),diffuser=simple(photo('stLampBelow'));
@@ -294,7 +352,9 @@ function powellInterior(k){
   }
   cyl(root,iron,0,12.15,0,.053,3.12,.053);
   cyl(root,iron,0,10.56,0,.219,.267,.219);
-  cyl(root,neon,0,pendantY,0,3.125,.674,3.125);
+  const shadeWall=simple(photo('plDrum',10,1),0xe0d8d1);
+  cyl(root,shadeWall,0,pendantY,0,3.125,.674,3.125);
+  for(let r of [.47,.824,1.254])piece(root,iron,0,pendantY-.392,0,1,1,1,new T.TorusGeometry(r,.021,6,48)).rotation.x=PI/2;
   piece(root,diffuser,0,pendantY-.361,0,1,1,1,new T.CircleGeometry(1.58,64)).rotation.x=PI/2;
   for(let j=0;j<20;j++){
    const a=j*PI/10,u=Math.cos(a)*1.567,v=Math.sin(a)*1.567;
@@ -306,14 +366,16 @@ function powellInterior(k){
   }
   piece(root,oak,0,.015,0,1,1,1,new T.TorusGeometry(3.9,.025,8,70)).rotation.x=PI/2;
   const lanternLight=new T.PointLight(0xffe9c2,52,18,1.83);lanternLight.position.set(0,7,0);scene.add(lanternLight);
-  const rose=lit('pwEmblem',0xffe4b3);
+  const rose=lit('plBoss',0xffe4b3);
   piece(root,rose,0,.012,0,6.94,6.94,1,new T.CircleGeometry(.5,64)).rotation.x=-PI/2;
   const span=new T.TorusGeometry(3.35,.193,12,42,PI);
+  const archStone=new T.RingGeometry(3.181,3.551,3,1,0,PI/31-.004);
   for(let j=0;j<8;j++){
    const t=j*PI/4;
    const frame=group(root,-Math.sin(t)*R,0,-Math.cos(t)*R);
    frame.rotation.y=t;
    piece(frame,brick,0,2.75,0,1,1,1,span);
+   for(let b=0;b<31;b++)piece(frame,b%2?brick:finish,0,2.75,.199,1,1,1,archStone).rotation.z=b*PI/31;
    for(let s of [-1,1])piece(frame,brick,3.35*s,1.38,0,.392,2.77,.386);
    pillar(-Math.sin(t+PI/8)*9.475,-Math.cos(t+PI/8)*9.475);
    if(j%2){
@@ -328,7 +390,7 @@ function powellInterior(k){
    for(let j of [10.25,14.68])pendant(s*4.346,j);
    detailPlane(root,windowMat,s*5.162,3.296,B-.216,4.01,4.136,0,PI)
   }
-  room.spawn=[0,7.428,0,.518];
+  room.spawn=[0,7.428,0,.635];
   deskCounter(-6.196,-10.807,'CIRCULATION');
   print('ROSE GILBERT    /    PERIODICALS',0,3.24,B-.214,5.806,.526,PI);
   steps(1.76,-9.345,'upper');
