@@ -54,3 +54,4 @@ for(let i of [2,3,5,223]){
 // Ground clearance at the Faculty Club planter, the P8 sign and Semel palms.
 for(const [x,z,r] of [[251.825,212.27,1.03],[-290.51,405.75,.73],[-245.9,723.6,.29],[-245.9,726,.29],[-245.9,728.5,.29]])blockRound(x,z,r);
 for(let j=-2;j<=2;j++)blockRound(249.644,214.13+j*3.426,.16);
+const youngPass=(x,z)=>x>-8.1&&x<11.1&&Math.abs(z-581.78)<5.26;

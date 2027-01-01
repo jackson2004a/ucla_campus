@@ -24,6 +24,7 @@ for(let i=0;i<N;i++){
 for(const [a,b,c,d,p] of walls)paint(a,b,c,d,2,(u,v,i)=>{
  if(inside(u,v,p)||inside(u+.87,v,p)||inside(u-.87,v,p)||inside(u,v+.87,p)||inside(u,v-.87,p))cost[i]=0
 });
+paint(-8,577,11,587,0,(u,v,i)=>{if(youngPass(u,v))cost[i]=Math.abs(v-581.78)<3?1.17:1.38});
 for(let [a,b,r] of props)paint(a,b,a,b,1,(u,v,i)=>{if(Math.hypot(u-a,v-b)<r+.42)cost[i]=0});
 for(let s of [-1,1])for(let v of [-23,37])paint(5.5+11*s,v,5.5+34*s,v,1,(u,z,i)=>cost[i]=0);
 for(const [a,b] of flights)for(let v of [2,12])paint(a,v,b,v,0,(u,z,i)=>cost[i]=0);

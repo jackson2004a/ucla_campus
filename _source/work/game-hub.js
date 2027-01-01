@@ -58,6 +58,7 @@ function controls(){panel('操作指南',[
 ['生活','O 商店 · I 背包 · 空格吃喝 · K 收起 · E 互动 · J 钓鱼 · U 球桌旁打台球'],
 ['拍摄','U 无人机 · Q / E 升降 · P 取景 · 滚轮变焦 · 点按对焦 · L 取消或居中对焦 · Enter 保存'],
 ['海湾','W 开船 · A / D 转向 · T 换舷 · Z / X 收放帆 · R 自动调帆 · C 视角 · 空格停船 · M 航线'],
+['校巴','活动 → BruinBus · E 或回车按铃，C 切换靠窗，空格加速。'],
 ['视角','C 键或右上角人像键 · 第一 / 第三人称。自习时用「看自己」切换。'],
 ['图书馆','点击空椅或平面图选座 · M 选楼层 · 靠近门按 E · X 坐下或起身 · T 切换电脑与笔记本 · ← → 翻页 · E 写笔记'],
 ['菜单','Esc 暂停 / 返回 · H 帮助 · F 全屏']].map(([t,v])=>'<h3>'+t+'</h3><p>'+v+'</p>').join('')+button('知道了','back','gold'));bindOps()}
@@ -85,7 +86,8 @@ const events=[
  ['passport','校园护照','看看还差几个地标',-2,passport,'stamp'],
  ['cards','明信片取景','选择机位拍照',-2,oldActivities,'camera'],
  ['study','图书馆自习','Powell · 电脑、笔记与专注计时',1,()=>{leave();deskShortcut()},'stamp'],
- ['badminton','羽毛球','John Wooden Center · Pardee Gym · 练习或单打',8,shuttleMenu,'ball']
+ ['badminton','羽毛球','John Wooden Center · Pardee Gym · 练习或单打',8,shuttleMenu,'ball'],
+ ['bus','BruinBus 校园巴士','U1 南行 · U2 北行 · 靠窗看校园',-2,()=>busMenu(),'flag']
 ];
 function playEvent(i){if(inHome)beginPlay();if(shot)cam();events[i][4]()}
 function activities(){
@@ -93,7 +95,7 @@ function activities(){
  buttons('eventid',playEvent)
 }
 $('quests').onclick=activities;
-$('favorites').innerHTML=[events.findIndex(e=>e[0]==='study'),events.findIndex(e=>e[0]==='badminton'),4,5].map((i,k)=>'<button eventid="'+i+'" style="--cover:url('+texData[['pwRoomPhoto','woodOriginal','poolGame','fishGame'][k]]+')">'+events[i][1]+'</button>').join('');
+$('favorites').innerHTML=[events.findIndex(e=>e[0]==='study'),events.findIndex(e=>e[0]==='badminton'),events.findIndex(e=>e[0]==='bus'),5].map((i,k)=>'<button eventid="'+i+'" style="--cover:url('+texData[['pwRoomPhoto','woodOriginal','busRef','fishGame'][k]]+')">'+events[i][1]+'</button>').join('');
 binds('eventid',i=>playEvent(+i),$('favorites'));
 $('startMenu').style.setProperty('--cover','url('+texData.westwood+')');
 const origin=$('origin');

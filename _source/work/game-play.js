@@ -20,6 +20,7 @@ let tap=null;
 view.addEventListener('pointerdown',e=>tap=[e.clientX,e.clientY]);
 view.addEventListener('pointerup',e=>{
  if(!tap||Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>6)return;
+ if(busRide)return;
  if(shot){focusAt({x:e.clientX/innerWidth,y:e.clientY/innerHeight});return}
  if(interior?.i===1){
   if(seat?.desk)return pageTouch(e);
@@ -58,6 +59,7 @@ function keyboard(e){
  }
  if(e.repeat)return;
  if(interior?.i===1)clearChairHint();
+ if(busRide){e.preventDefault();return busKeys(k)}
  if(deskKeys(k)){e.preventDefault();return}
  if(k==='Space')e.preventDefault();
  if(k==='KeyF')return toggleScreen();
@@ -211,6 +213,7 @@ function frame(t){
  if(moving){lastMotion=t;poseBefore=pose}
  else if(!interior&&t-lastMotion>650&&t-lastPaint<(document.hasFocus()?(t-lastMotion>20000?166:66):400))return;
  const elapsed=Math.min(.42,(t-last)/1000);last=t;clock+=elapsed;
+ if(busRide){transitFrame(dt);return}
  if(trip)tourTick(dt);else movement(dt);
  if(breeze)breeze.gain.value=sea ? sea.speed*.004+.029 : interior ? .005 : cycling() ? .025 : .011;
  eye.rotation.set(pitch,-yaw,0,'YXZ');
@@ -309,10 +312,11 @@ function initial(){
  if(q.has('room')){
   const d=directory.find(p=>q.get('room').startsWith(p.name));if(d){relocate(d.x,d.z,d.a,d.b);notice(q.get('room'))}
  }else if(mode==='kayak'||mode==='sail')launch(mode);
+ else if(q.get('game')==='bus'&&['U1','U2'].includes(q.get('line')))boardBus(busLines[q.get('line')==='U2'?1:0].stations[0]);
  else if(q.get('game')==='library'&&Object.hasOwn(powellStops,q.get('wing')))enterRoom(1,q.get('wing'));
  else if(q.has('game')&&events.some(e=>e[0]===q.get('game')))playEvent(events.findIndex(e=>e[0]===q.get('game')));
  else if(places[i]||place||vista||custom)rideMode(mode==='recumbent'?'low':mode==='bike'?'bike':'walk');
  else showHome()
 }
-window.addEventListener('resize',vp);window.addEventListener('hashchange',()=>{if(shot)cam();if(sprint)clearSprint();stopTour();if(inHome)beginPlay();initial()});
+window.addEventListener('resize',vp);window.addEventListener('hashchange',()=>{if(busRide){busRide.hold=1;alight()}if(shot)cam();if(sprint)clearSprint();stopTour();if(inHome)beginPlay();initial()});
 initial();frame(0);

@@ -53,7 +53,9 @@ function interact(){
  if(!drone&&!shot&&!auto){
   let token=hunts.find(p=>saveData.tour&&!saveData.found.includes(p.id)&&dist(p,here())<3.3);
   const s=stalls.find(s=>dist(here(),places[s.i])<8);
+  const stop=nearestBus();
   if(token){label='收集「'+token.label+'」';act=()=>take(token)}
+  else if(stop){label='上车 · '+stop.line+' '+stop.name;act=()=>boardBus(stop)}
   else if(dist(here(),places[8])<9){label='羽毛球 · Pardee Gym';act=shuttleMenu}
   else if(s){label=s.name+' · 点单';act=()=>shop(s)}
   else if(nearHoop()){label='五球挑战 · 开始';act=courtMenu}

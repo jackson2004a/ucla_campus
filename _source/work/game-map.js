@@ -23,6 +23,7 @@ function drawLine(g,points,col,w,fill=false){
 }
 for(let [type,p,n,area] of dataset.ways)drawLine(g,p,type==='steps'?'#dda878':'#fffdf2',n?13:7,area||n==='Bruin Plaza');
 for(let [i,[name,h,p,id]] of dataset.buildings.entries()){drawLine(g,p,overhead(i)?'#ebddca':name==='Powell Library'||name==='Royce Hall'?'#c88660':'#c9b79a',0,true);drawLine(g,p,'#b1937a',2);for(let r of dataset.patios[id]||[]){drawLine(g,r,'#dae6ce',0,true);drawLine(g,r,'#b1937a',1.3)}}
+drawLine(g,[[-7.22,581.8],[10.31,581.5]],'#fffdf2',16);
 let selected=0;
 function drawMap(big=false){
  const c=$(big?'bigmap':'mini');if(!c)return;

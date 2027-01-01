@@ -205,3 +205,35 @@ body:has(#sheet[open] #rallyBox) :is(#hud,#startMenu,#worldUI,#joystick,footer,#
  #rallyBox #shuttleBand{left:23px;transform:none;bottom:111px;min-width:195px;font-size:13px}
  #rallyBox .courtHeading{min-width:187px}
 }
+
+body.onBus :is(#hud,#worldUI,#notice,#joystick,footer){display:none!important}
+#busPoster{border-radius:17px;background:linear-gradient(180deg,transparent 5%,#0b1e2b75 58%,#0c253c),var(--photo) center 53%/cover;padding:83px 16px 16px;display:flex;flex-direction:column;gap:5px}
+#busPoster b{font:bold 24px Georgia,system-ui;color:#fff}
+#sheet #busPoster small{font:bold 11px system-ui;letter-spacing:.13em;color:#ffda70}
+.busTabs{margin:14px 0}
+.busItem{display:flex;gap:11px;align-items:center;position:relative;padding:13px 0;border-bottom:1px solid #dfdfd5}
+.busItem>div{flex:1;min-width:0;line-height:1.18}
+.busItem strong,.busItem small{display:block}
+.busDot{background:#153b5e;border-radius:50%;width:25px;height:25px;z-index:1;text-align:center;color:#ffd85b;font:600 13px/25px system-ui}
+.busItem:not(:last-child):after{content:"";position:absolute;top:50%;width:3px;left:11px;height:100%;background:#3d6c88}
+#coachPanel{position:fixed;inset:0;z-index:27;pointer-events:none;font-family:system-ui;color:#fffffb}
+.coachTop,.coachFoot{position:absolute;background:#0b2439ed;backdrop-filter:blur(17px);border-radius:21px;border:1px solid #ffffff35;box-shadow:0 9px 24px #091d312a;display:flex;gap:10px;align-items:center}
+.coachTop{top:max(24px,env(safe-area-inset-top));left:24px;padding:16px 22px 20px 15px;overflow:hidden;gap:14px}
+#coachNumber{font:bold 27px/54px system-ui;background:#ffda5c;color:#122e4a;min-width:57px;border-radius:13px;text-align:center}
+.coachTop small,.coachTop span,.coachTop b{display:block}
+.coachTop b{font-size:18px;letter-spacing:-.02em}
+.coachTop small{font:bold 11px system-ui;color:#ffda71;letter-spacing:.16em}
+.coachTop span{font-size:13px;color:#dae2ed}
+.rideGauge{position:absolute;bottom:0;left:0;width:100%;height:5px;background:#3c5970}
+#busFill{height:100%;background:#ffda68}
+.coachFoot{pointer-events:auto;bottom:max(25px,env(safe-area-inset-bottom));padding:10px;left:50%;transform:translateX(-50%);gap:6px;white-space:nowrap}
+.coachFoot button{line-height:1.3;background:#ffffff14;border-radius:13px;font:600 14px system-ui;color:inherit;padding:13px 17px}
+.coachFoot button:hover{background:#ffffff2b}
+.coachFoot #exitBus{background:#ffda65;color:#142e41}
+.coachFoot #exitBus[aria-pressed=true]{background:#b94332;color:white}
+@media(max-width:580px){
+ .coachTop{top:max(12px,env(safe-area-inset-top));left:12px;padding:11px 14px 12px}
+ .coachTop b{font-size:16px}#coachNumber{font-size:22px;min-width:45px;line-height:45px}
+ .coachFoot{padding:7px;gap:3px}.coachFoot button{font-size:12px;padding:13px 9px}
+ #sheet .busItem button{font-size:12px;padding:8px 9px}.busItem{gap:6px}.busItem strong{font-size:14px}
+}

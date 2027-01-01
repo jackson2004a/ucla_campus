@@ -52,6 +52,13 @@ function directoryMatches(v,filter,choose){
  let items=[],local=filter==='所有';
  const match=a=>tidy(a).includes(v);
  if(local)for(let p of places)if(match(p.alias+p.name)||v===''+(p.i+1))items.push([p.name,()=>choose(p.i),p.i+1]);
+ if(v&&local)for(let stop of busStations)if(match(stop.line+stop.name+stop.cn+'校巴 BruinBus')){
+  items.push([stop.name,()=>{
+   choose(stop.near);const el=$('selected');
+   el.innerHTML='<h3>'+stop.line+' · '+stop.name+'</h3><p>'+stop.cn+'　/　Charles E. Young Dr.</p><div class="row"><button class="gold" id="stopNav">步行去站台</button><button class="alt" id="routeTimes">站点与乘车</button></div>';
+   $('stopNav').onclick=()=>guideTo(stop,true);$('routeTimes').onclick=()=>busMenu(stop.line==='U2'?1:0)
+  },stop.line])
+ }
  if(v&&(local||filter==='教学楼'))for(let r of powellDeskRooms){
   const label='Powell '+r[1];
   if(match(label+' '+r[2]+' 鲍威尔图书馆')||match('Powell Library '+r[1])){

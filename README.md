@@ -1,10 +1,12 @@
 # ucla_campus · Westwood in autumn
 
-[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd&game=study) · [羽毛球](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd&game=badminton) · [主厅 18-D](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd&game=study&seat=main-18-4) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-c6ab9476bd)
+[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-526735c72c) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-526735c72c&game=study) · [U1 校巴](https://jackson2004a.github.io/ucla_campus/?v=powell-526735c72c&game=bus&line=U1) · [U2 校巴](https://jackson2004a.github.io/ucla_campus/?v=powell-526735c72c&game=bus&line=U2) · [羽毛球](https://jackson2004a.github.io/ucla_campus/?v=powell-526735c72c&game=badminton) · [主厅 18-D](https://jackson2004a.github.io/ucla_campus/?v=powell-526735c72c&game=study&seat=main-18-4) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-526735c72c&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-526735c72c)
 
 ![自习选座、第三人称和羽毛球](UCLA-Bruin-Views.jpg)
 
 ![Powell 图书馆实机画面](UCLA-Study-Views.jpg)
+
+![BruinBus 两条校内路线](UCLA-Bus-Views.jpg)
 
 仓库根目录的 `index.html` 是 GitHub Pages 单机版，可下载后直接打开。源码在 `_source/work/`。在 `_source/` 运行 `python3 work/game-build.py` 可以生成同版本离线文件；网页版另有图标、分享信息与版本标记。
 
@@ -107,6 +109,19 @@
 | 空格 / Enter | 拍照预览并下载 JPG / 取景时保存 PNG |
 | N / Y | 角色衣橱与动作 / 挥手 |
 | F | 全屏（视浏览器权限而定） |
+
+## BruinBus · 两条校园区间线
+
+首页「BruinBus 校园巴士」、活动菜单和地图都可以打开线路。地图输入校巴、U1、U2 或站名可找站台。步行到站牌附近按 **E** 上车，也可以在巴士卡片上选一个途经站直接乘车。
+
+| 线路 | 游戏内站序 | 直达参数 |
+| --- | --- | --- |
+| U1 南行 | Wyton South → Murphy Hall South → Molecular Science → Gonda | `?game=bus&line=U1` |
+| U2 北行 | Botany → Parking Structure 2 → Murphy Hall North → Wyton North | `?game=bus&line=U2` |
+
+- **C** 切换车内靠窗和跟车镜头，拖动画面可环顾；空格或 **1× / 2×** 加速。行驶时按 **E** 或 **Enter** 预约在下一站下车，再按一次取消。停站时可以当场下车；终点自动下车。想跳过路程可用「直达下一站」。
+- 站序参考 [UCLA Transportation · BruinBus](https://transportation.ucla.edu/getting-around-campus/bruinbus)，仅呈现校内区间，站位、乘车和停站时间为游戏估算，不是实时班表。车身、窗格、轮毂与灯箱取自 UCLA Transportation 公开的[车头与右侧](https://transportation.ucla.edu/sites/default/files/media/images/Electrified%2BRoad_Bruin%2BBus%2B1200_hero.jpg)、[前门与轮毂](https://transportation.ucla.edu/sites/default/files/styles/sf_landscape_16x9/public/media/images/BruinBus%20operators.png?h=281d5b0b&itok=GyzpO9MM)及[车尾](https://transportation.ucla.edu/sites/default/files/styles/sf_landscape_16x9/public/media/images/Alexis%20Powell%20-%20BruinBus%20Operator.jpg?h=bdbd4510&itok=0Mi3WUo5)照片。
+- `game-transit.js` 负责车身建模、站点、道路标线与行车控制。先运行 `python3 work/verify.py`，再运行 `node work/check-bus.cjs`，即可检查实际站台、车身通行和按铃下车。
 
 ## John Wooden Center · 羽毛球
 

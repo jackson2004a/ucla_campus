@@ -59,6 +59,13 @@ for(const [idx,[name,h,p,id]] of dataset.buildings.entries()){
    box(cap,a,top-.125,b,l+.114,.27,.4,rot);
   }
  }
+ if(idx===171){
+  box(0xa9a098,1.632,base+5.719,581.78,16.43,.26,14.04);
+  for(let side of [-1,1]){
+   box(0x988774,1.64,base+2.84,581.78+side*5.79,16.242,5.73,.324);
+   for(let k of [-5,0,5])box(0xffe6bd,1.64+k,base+5.483,581.78+side*3.22,2.417,.104,.314)
+  }
+ }
  if(idx===11){
   box(0xbba893,xc,4.73,zc,14.64,.5,3.91);
   box(0x947159,xc,top-.21,zc,14.64,.4,3.96);
@@ -82,8 +89,11 @@ for(const [idx,[name,h,p,id]] of dataset.buildings.entries()){
  for(let i=1;i<p.length;i++){
   let [x,z]=p[i-1],[X,Z]=p[i],l=Math.hypot(x-X,z-Z);
   if(l<.01)continue;
-  const u=l/6,v=(top+3)/6;
-  tri(baseMat,[x,-3,z],[X,-3,Z],[X,top,Z],[0,0,u,0,u,v]);tri(baseMat,[X,top,Z],[x,top,z],[x,-3,z],[u,v,0,v,0,0]);
+  // Life Sciences spans the Young Dr South right-of-way. Leave the lower deck passable.
+  const under=idx===171&&Math.max(z,Z)>575.8&&Math.min(z,Z)<587.8;
+  const bottom=under?base+5.72:-3;
+  const u=l/6,v=(top-bottom)/6;
+  tri(baseMat,[x,bottom,z],[X,bottom,Z],[X,top,Z],[0,0,u,0,u,v]);tri(baseMat,[X,top,Z],[x,top,z],[x,bottom,z],[u,v,0,v,0,0]);
   const a=(x+X)*.5,b=(z+Z)*.5;
   if((idx===29&&b<151)||(idx===33&&b<50)||(idx===10&&Math.min(z,Z)<149.1&&a>-206&&a<-178)||(idx===23&&Math.max(z,Z)<180)||
      (idx===32&&b>-31)||(idx===30&&b<43)||(idx===17&&b>-27)||(idx===18&&b<40.1&&a>72)||
@@ -91,7 +101,7 @@ for(const [idx,[name,h,p,id]] of dataset.buildings.entries()){
   if(idx===2&&i>=4&&i<=12||idx===3&&i>=2&&i<=10||idx===5&&(i<=3||i>=22)||idx===223&&i>=2&&i<=15||idx===245&&i===3)continue;
   if(l<1.25)continue;
   const angle=Math.atan2(z-Z,X-x)+(ccw?PI:0),sx=Math.sin(angle),sz=Math.cos(angle);
-  const y0=Math.min(height(x,z),height(X,Z)),rise=top-y0;
+  const y0=under?bottom:Math.min(height(x,z),height(X,Z)),rise=top-y0;
   const n=Math.max(1,Math.round(l/width)),f=story===0?1:Math.max(1,Math.round((rise-.8)/story));
   const side=sz>.72?0xfff9f3:sx<-.5?0xf1ebe4:sz<-.52?0xd1d5dc:0xe1dfe1;
   const foot=Math.min(1.24,Math.max(.42,(rise-1)*.061));
