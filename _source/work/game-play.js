@@ -108,6 +108,7 @@ function keyboard(e){
   }else{
    if(k==='KeyE'&&!drone&&ctxAction)return ctxAction();
    if(k==='KeyX')return sitAt();
+   if(k==='KeyR'&&interior?.i===1)return chooseStudySeat();
    if(k==='KeyR')return cycling()?fx(1120,.52,.13,1410):$('dash').click();
    if(k==='KeyC')return ctxAction&&saveData.tour&&$('action').textContent.startsWith('收集')?ctxAction():flipPerspective();
    if(k==='Space'&&!cycling()&&!air&&!drone&&!seat)vy=5.5
@@ -159,11 +160,15 @@ function updateExtras(){
  const wingDoor=libraryDoor();
  let near=nearSeat(),door=[1,9,0].find(i=>dist(places[i],here())<10);
  let loc=interior&&((interior.i===1&&Math.abs(x)>6.45&&Math.abs(z)>8.5||interior.books.some(p=>dist(here(),p)<2.5))?'books':interior.cafe&&dist(here(),interior.cafe)<3.9?'coffee':interior.i===9?x<-6?'pool':'bowling':'');
- const key=[!!seat,near?.x,near?.desk,interior?.wing,wingDoor?.[0],door,loc,interior?.i,sea?.kind,sea?.race,rod?.phase==='caught',!!rod,carry?.[0],!!drone,!!gesture,!!auto].join(':');
+ const key=[!!seat,near?.x,near?.desk,!interior&&dist(here(),places[8])<9,interior?.wing,wingDoor?.[0],door,loc,interior?.i,sea?.kind,sea?.race,rod?.phase==='caught',!!rod,carry?.[0],!!drone,!!gesture,!!auto].join(':');
  if(lastExtra!==key){
   lastExtra=key;$('contextBar').replaceChildren();
   if(drone||auto)return;
   if(interior?.i===1)return libraryExtras(near,wingDoor);
+  if(!interior&&!sea&&!seat&&dist(here(),places[8])<9){
+   extra('五球投篮',courtMenu);
+   const cafe=stalls.find(s=>s.i===8);if(cafe)extra('果汁吧',()=>shop(cafe))
+  }
   if(rod){
    const b=extra(rod.phase==='caught'?'放流 / 继续':'按住抛竿 / 收线',null,true);
    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);cast(true)};b.onlostpointercapture=()=>cast(false);

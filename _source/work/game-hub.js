@@ -84,7 +84,8 @@ const events=[
  ['tour','校园导览','途中随时下车',-2,startTour,'camera'],
  ['passport','校园护照','看看还差几个地标',-2,passport,'stamp'],
  ['cards','明信片取景','选择机位拍照',-2,oldActivities,'camera'],
- ['study','图书馆自习','Powell · 电脑、笔记与专注计时',1,()=>{leave();deskShortcut()},'stamp']
+ ['study','图书馆自习','Powell · 电脑、笔记与专注计时',1,()=>{leave();deskShortcut()},'stamp'],
+ ['badminton','羽毛球','John Wooden Center · Pardee Gym · 练习或单打',8,shuttleMenu,'ball']
 ];
 function playEvent(i){if(inHome)beginPlay();if(shot)cam();events[i][4]()}
 function activities(){
@@ -92,7 +93,7 @@ function activities(){
  buttons('eventid',playEvent)
 }
 $('quests').onclick=activities;
-$('favorites').innerHTML=[events.findIndex(e=>e[0]==='study'),2,4,5].map((i,k)=>'<button eventid="'+i+'" style="--cover:url('+texData[['pwRoomPhoto','kickGame','poolGame','fishGame'][k]]+')">'+events[i][1]+'</button>').join('');
+$('favorites').innerHTML=[events.findIndex(e=>e[0]==='study'),events.findIndex(e=>e[0]==='badminton'),4,5].map((i,k)=>'<button eventid="'+i+'" style="--cover:url('+texData[['pwRoomPhoto','woodOriginal','poolGame','fishGame'][k]]+')">'+events[i][1]+'</button>').join('');
 binds('eventid',i=>playEvent(+i),$('favorites'));
 $('startMenu').style.setProperty('--cover','url('+texData.westwood+')');
 const origin=$('origin');

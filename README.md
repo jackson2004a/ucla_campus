@@ -1,6 +1,8 @@
 # ucla_campus · Westwood in autumn
 
-[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-72d40f82d6) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-72d40f82d6&game=study) · [主厅 18-D](https://jackson2004a.github.io/ucla_campus/?v=powell-72d40f82d6&game=study&seat=main-18-4) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-72d40f82d6&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-72d40f82d6)
+[在线试玩](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd) · [直接自习](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd&game=study) · [羽毛球](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd&game=badminton) · [主厅 18-D](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd&game=study&seat=main-18-4) · [Powell 圆厅](https://jackson2004a.github.io/ucla_campus/?v=powell-c6ab9476bd&game=library&wing=dome) · [照片取材册](https://jackson2004a.github.io/ucla_campus/UCLA-Photo-Atlas.html?v=powell-c6ab9476bd)
+
+![自习选座、第三人称和羽毛球](UCLA-Bruin-Views.jpg)
 
 ![Powell 图书馆实机画面](UCLA-Study-Views.jpg)
 
@@ -105,6 +107,14 @@
 | 空格 / Enter | 拍照预览并下载 JPG / 取景时保存 PNG |
 | N / Y | 角色衣橱与动作 / 挥手 |
 | F | 全屏（视浏览器权限而定） |
+
+## John Wooden Center · 羽毛球
+
+首页「羽毛球」、地图搜索「Pardee」、活动菜单及 John Wooden Center 门口都能进入。可用链接 `?game=badminton`。地点依据 [UCLA Recreation · John Wooden Center](https://recreation.ucla.edu/facilities/john-wooden-center) 与 [Open Rec Hours](https://recreation.ucla.edu/openrec)，球馆内部、比赛时段及计分是单机游戏设定。
+
+- 蓝方自动跑位，方向键或点对方半场瞄准。按 J 发球；对方回球后，按住 J 高远、K 吊球或 L 扣杀，等两个圆环重叠松开。也可点击下方按钮。按 Esc 暂停。
+- 三种难度，练习不限分数；比赛可选 7、11、15 或 21 分，平分后需领先 2 分，到目标分加 9 封顶。赢球得 5 金币。最长回合和胜场存在本机，未打完的对局在本次页面内可继续。
+- `game-badminton.js` 包含球馆、击球、自动跑位与计分。执行 `node work/check-shuttle.cjs` 检查回合、落点及赛点。地图上原有的五球投篮仍能从球馆旁或活动列表进入。
 
 ## 球类与海湾
 

@@ -52,7 +52,7 @@ function panel(title,content,wide=false){
  sheet.classList.toggle('wide',wide);
  if(!sheet.open)sheet.showModal();sheet.scrollTop=0
 }
-$('close').onclick=leave;sheet.oncancel=e=>{e.preventDefault();leave()};
+$('close').onclick=leave;sheet.oncancel=e=>{e.preventDefault();if(game?.pause&&!shuttleMatch?.over)game.pause();else leave()};
 sheet.onclick=e=>{if(e.target===sheet){let r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)leave()}};
 $('about').onclick=()=>{release();$('info').showModal()};
 const buttons=(selector,fn)=>body.querySelectorAll('['+selector+']').forEach(el=>el.onclick=()=>fn(+el.getAttribute(selector)));

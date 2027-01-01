@@ -158,3 +158,50 @@ body.studying #studyBar:not([hidden]){box-shadow:0 6px 19px #0c151b42}
  #studyBar:not([hidden]){width:min(96vw,480px)}
  #studyBar .study-clock{min-width:49px}
 }
+
+.birdieCover{border-radius:15px;padding:64px 18px 19px;background:linear-gradient(160deg,#2840591c,#092438d4),var(--shot) 50% 54%/cover;color:#fff}
+#sheet .birdieCover small{display:block;color:#ffda7f;font:bold 11px system-ui;letter-spacing:.15em}
+.birdieCover b{display:block;font:500 28px Georgia}
+body:has(#sheet[open] #rallyBox) :is(#hud,#startMenu,#worldUI,#joystick,footer,#notice){display:none!important}
+#sheet[open]:has(#rallyBox){inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;overflow:hidden;box-shadow:none;border:0;border-radius:0;outline:none;margin:0}
+#sheet:has(#rallyBox)::backdrop{background:transparent;backdrop-filter:none}
+#sheet:has(#rallyBox) #sheetTop{display:none}
+#rallyBox{position:fixed;inset:0;color:white;user-select:none;touch-action:none;cursor:crosshair}
+#rallyBox :is(.courtHeading,.courtScore,#pauseShuttle,#shuttleBand,#courtInputs>div){position:absolute;background:#0d273af0;border:1px solid #dbe2d52e;border-radius:18px;box-shadow:0 6px 18px #12212a22;backdrop-filter:blur(13px)}
+#rallyBox .courtHeading{top:24px;left:24px;display:grid;gap:4px;padding:14px 20px;font:500 13px system-ui}
+.courtHeading b{color:#ffe093;letter-spacing:.14em}
+#rallyBox .courtScore{display:grid;gap:2px 22px;grid-template-columns:auto auto auto;justify-items:center;align-items:center;top:21px;left:50%;transform:translateX(-50%);padding:11px 22px;font:500 14px system-ui}
+#rallyBox .courtScore strong{font:600 29px Georgia;color:#ffdb78;white-space:nowrap}
+#rallyBox #rallyCount{color:#dfe9ee;grid-column:1/-1;font-size:12px;margin:0}
+#rallyBox #pauseShuttle{right:26px;top:24px;padding:13px 21px;background:#193348ec;color:white}
+#rallyBox #shuttleBand{bottom:31px;left:50%;transform:translateX(-50%);text-align:center;padding:13px 19px;white-space:nowrap;min-width:229px;pointer-events:none}
+#rallyHint{font:600 14px system-ui}
+.rallyMeter{margin-top:8px;background:#527384;height:5px;border-radius:9px;overflow:hidden}
+.rallyMeter:before{content:"";height:100%;display:block;background:#85e2ff;width:var(--remaining)}
+.inTime .rallyMeter:before{background:#ffda6f}
+#rallyBox #courtInputs>div{bottom:27px;display:flex;gap:5px;align-items:center;padding:8px;cursor:default}
+#aimShots{left:22px}#returnShots{right:22px}
+#rallyBox #courtInputs button{background:#284358;border-radius:11px;color:#fff;padding:15px;font-size:16px;min-width:52px;min-height:49px;touch-action:none}
+#rallyBox #returnShots button:first-child{background:#ffdb7c;color:#142e42}
+#rallyBox #courtInputs button:active{background:#e3ae47;color:#10283f;transform:scale(.94)}
+#rallyBox #courtInputs small{font:600 12px Georgia;margin-right:7px;color:inherit}
+#courtWait:not([hidden]){position:absolute;inset:0;background:#0f21394c;backdrop-filter:blur(6px);display:grid;place-items:center;cursor:default}
+#courtWait>div{background:#fff9e9;color:#17374e;text-align:center;padding:31px 24px;border-radius:22px;max-width:94vw}
+#courtWait strong{font-size:25px}
+#courtWait button{margin:5px}
+@media(max-width:940px){
+ #rallyBox #shuttleBand{bottom:96px;padding:9px;min-width:195px}#courtInputs small{display:none}
+ #rallyBox #courtInputs button{font-size:14px;min-width:40px;min-height:44px;padding:10px}
+ #rallyBox #aimShots{left:8px}#rallyBox #returnShots{right:8px}
+ #rallyBox #courtInputs>div{padding:5px;bottom:16px;gap:3px}
+ #rallyBox .courtHeading{display:none}
+ #rallyBox .courtScore{left:12px;transform:none;top:12px;gap:3px 14px;padding:8px 16px}
+ #rallyBox #pauseShuttle{right:12px;top:12px}
+}
+@media(max-height:550px){#rallyBox #shuttleBand{bottom:12px;min-width:158px}#rallyBox #rallyHint{font-size:12px}}
+
+@media(min-width:941px){
+ #rallyBox .courtScore{left:24px;top:104px;transform:none;gap:2px 14px;padding:11px 17px}
+ #rallyBox #shuttleBand{left:23px;transform:none;bottom:111px;min-width:195px;font-size:13px}
+ #rallyBox .courtHeading{min-width:187px}
+}
